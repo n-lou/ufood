@@ -1,0 +1,355 @@
+{
+  "items": [
+    {
+      "opening_hours": {
+        "sunday": null,
+        "monday": "11:30-22:00",
+        "tuesday": "11:30-22:00",
+        "wednesday": "11:30-22:00",
+        "thursday": "11:30-22:00",
+        "friday": "11:30-22:00",
+        "saturday": "17:00-22:00"
+      },
+      "pictures": [
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/f541212b-cbae-4f20-90e3-0186850465e3.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/e2719731-6bca-422c-8854-309bf000515f.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/dff134a2-7817-46f8-bf04-05d76a2e5e27.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/24d1e449-f19e-4eb2-9b7b-4c0435632cae.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/76c55829-e1ae-46ad-afea-eba5690cdf81.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/a7cffddc-3a22-405c-8986-17f478886473.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/052d9406-552b-4b60-963b-3a2a731590ff.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/92ff992c-8ed5-4914-b7de-317ed01ae526.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/3df15061-d69e-4d48-b048-d8adefe1dc19.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/aa22c4bc-8863-4f2e-b67e-51ff88e289bf.jpg"
+      ],
+      "name": "Restaurant Le Tpe Food",
+      "place_id": "ChIJh4gGX00ayUwR0ihOf5Kf8Ys",
+      "tel": "(514) 379-6079",
+      "address": "1246 R. Saint-Denis, Montréal, QC H2X 3J6, Canada",
+      "rating": 4.155652330104909,
+      "genres": ["asiatique"],
+      "location": {
+        "coordinates": [-73.5595263, 45.51319180000001],
+        "type": "Point"
+      },
+      "price_range": 5,
+      "id": "5f3200cbe4657c2040ba0e39"
+    },
+    {
+      "opening_hours": {
+        "sunday": "17:00-19:00",
+        "monday": "11:00-13:00",
+        "tuesday": "11:00-13:00",
+        "wednesday": "11:00-13:00",
+        "thursday": "11:00-13:00",
+        "friday": "11:00-13:00",
+        "saturday": "17:00-19:00"
+      },
+      "pictures": [
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/add06176-e488-45b1-a722-a5d106f0c9cb.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/ab968b47-564c-4b1d-a78d-4e660dbc5564.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/f825b4ba-a454-4f04-99af-8a1c71af0024.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/1b015cc3-62ff-4327-896c-c9a0874e8ca3.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/d459f36d-e929-4925-9823-2b905ff1779d.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/af0f4ae2-d258-4c36-ab75-7ee5c9714171.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/c6f089bf-becd-4cbd-8961-4adccd7a2cc5.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/93ee6deb-0aa0-4cc0-8125-a3af7b75202c.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/2eb91f87-797e-4427-ae05-03cc8374ca49.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/79a52f38-acc1-4365-a6e2-64f145c256a8.jpg"
+      ],
+      "name": "Chanchai",
+      "place_id": "ChIJ99Mg6w-zt0wRnpI1O--sSMY",
+      "tel": "(819) 569-2666",
+      "address": "11 Rue Wellington N, Sherbrooke, QC J1H 5A9, Canada",
+      "price_range": 1,
+      "rating": 4.282069936862511,
+      "genres": ["asiatique", "ambiance"],
+      "location": {
+        "coordinates": [-71.8906404, 45.40166540000001],
+        "type": "Point"
+      },
+      "id": "5f32026be4657c2040ba0e70"
+    },
+    {
+      "opening_hours": {
+        "sunday": null,
+        "monday": "09:15-17:45",
+        "tuesday": "09:15-17:45",
+        "wednesday": "09:15-17:45",
+        "thursday": "09:15-17:45",
+        "friday": "09:15-17:45",
+        "saturday": null
+      },
+      "pictures": [
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/2a07a030-3104-482e-8f94-af18b4a04ee7.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/d5c7cb28-0db0-4a5b-b3cc-3293521fa0b0.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/8bf99cf6-b368-42c2-aaaa-badfb528b933.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/11a1f42c-37c1-47fe-ae21-f7b85acbe316.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/634ecfb6-8e42-46e1-9b57-982d3fb065d7.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/fcca040d-5f5e-4fe7-ba3c-8969e0fb8df6.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/d6fa22fe-6634-4915-a2e9-2fc38218d06e.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/6f5ae815-1ae6-4d50-98e7-055567a2ef92.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/4342c22d-a285-48c2-8f58-2b79eef0349c.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/f7ce24cb-6faa-49ff-893c-aba347627626.jpg"
+      ],
+      "name": "Cuisine D'Hélène",
+      "place_id": "ChIJ90PE3_6yt0wRg3bbyYNBATw",
+      "tel": "(819) 829-0725",
+      "address": "950 Rue du Conseil, Sherbrooke, QC J1G 1L8, Canada",
+      "rating": 2.287508132155757,
+      "genres": ["bistro"],
+      "location": {
+        "coordinates": [-71.86822310000001, 45.403565],
+        "type": "Point"
+      },
+      "price_range": 4,
+      "id": "5f32208789c8e521b0db1fe9"
+    },
+    {
+      "opening_hours": {
+        "sunday": null,
+        "monday": "11:00-21:00",
+        "tuesday": "11:00-21:00",
+        "wednesday": "11:00-21:00",
+        "thursday": "11:00-21:00",
+        "friday": "11:00-21:00",
+        "saturday": "11:00-21:00"
+      },
+      "pictures": [
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/706f2ccf-51e2-42f2-93e5-82d1efdf064f.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/9a409029-6290-42d9-86aa-7a947d6c4c67.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/af64e83b-aa28-49ef-9388-012f98308ed7.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/116f3eb4-331c-48be-9bfe-52b522681667.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/a2efc288-6891-4aee-96e2-f142758493de.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/4ee745cf-4c57-4ea2-b813-efa4c5c70398.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/0a786d41-e672-4fb9-b49d-edede2bcda59.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/feab2f35-7755-4a48-b98e-3d549f5cdae7.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/270fa3dd-0f01-4383-82ec-661ddbc78b3e.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/f12daa3a-8840-4c9d-b623-4acb506d1a85.jpg"
+      ],
+      "name": "Restaurant Rima",
+      "place_id": "ChIJkWrtU0Wzt0wR7tkzBVKx9lM",
+      "tel": "(819) 340-3119",
+      "address": "2128 Rue Galt O, Sherbrooke, QC J1K 1K3, Canada",
+      "price_range": 1,
+      "rating": 3.1923809523809528,
+      "genres": ["libanais"],
+      "location": {
+        "coordinates": [-71.925623, 45.3868041],
+        "type": "Point"
+      },
+      "id": "5f320220e4657c2040ba0e60"
+    },
+    {
+      "opening_hours": {
+        "sunday": "11:00-20:00",
+        "monday": "11:00-20:00",
+        "tuesday": "11:00-20:00",
+        "wednesday": "11:00-20:00",
+        "thursday": "11:00-21:00",
+        "friday": "11:00-21:00",
+        "saturday": "11:00-20:00"
+      },
+      "pictures": [
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/ae54b9f0-af10-4545-9ea3-e5f5d029ddc4.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/79205531-7cfd-492c-92cb-a3e989232716.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/2b51ba7e-8780-41ef-a567-aab1c81a892d.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/0f07201e-c658-473d-a2da-a525abede24c.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/5ddefe9b-fbc9-4556-8270-d358967c6160.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/08151d12-a5b9-4f55-892b-5fe419ba9403.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/15cebc27-da3e-41e4-ae2c-6a0eaa1f4fe4.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/a8e2ff39-e247-4876-8aaa-47acab73cb78.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/a7823e24-6fe6-44f1-9d4b-fa79e7aaf68d.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/1c686301-08ce-476b-9415-d355dcdf21a4.jpg"
+      ],
+      "name": "Louis Restaurant",
+      "place_id": "ChIJ41rrZAezt0wRiMHFuLibEB4",
+      "tel": "(819) 563-5581",
+      "address": "386 Rue King E, Sherbrooke, QC J1G 1B4, Canada",
+      "price_range": 1,
+      "rating": 3.52,
+      "genres": ["fast-food", "hamburgers"],
+      "location": {
+        "coordinates": [-71.88022099999999, 45.407854],
+        "type": "Point"
+      },
+      "id": "5f320252e4657c2040ba0e6b"
+    },
+    {
+      "opening_hours": {
+        "sunday": "11:00-20:00",
+        "monday": "11:00-20:00",
+        "tuesday": "11:00-20:00",
+        "wednesday": "11:00-20:00",
+        "thursday": "11:00-20:00",
+        "friday": "11:00-20:00",
+        "saturday": "11:00-20:00"
+      },
+      "pictures": [
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/908b531d-8e82-40a8-9374-edc026f0c01f.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/b780a4b1-e07c-4a76-95b6-f2e56737cb58.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/13e011a8-1638-406e-baf4-564bcc912c9a.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/143f2c1f-1dd8-443f-a189-14f411de1ac1.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/b8c04928-7d96-4b0c-8981-a1482aec4eeb.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/657995e0-4bce-450a-bdbe-6191bdc7df3c.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/72a6aaca-d84a-4c8b-946c-c2ace8d9434d.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/7faf40a8-4e79-4673-a7d8-12463d8e27cf.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/58b9a6d7-9e6b-4923-8215-27ce6612df2a.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/cd39e3bf-3614-48f0-a3c6-8d4e2422a41a.jpg"
+      ],
+      "name": "Aux Anciens Canadiens",
+      "place_id": "ChIJgyEbDtyVuEwRM2pJnmh1zKM",
+      "tel": "(418) 692-1627",
+      "address": "34 Rue St - Louis, Québec, QC G1R 4P3, Canada",
+      "price_range": 2,
+      "rating": 3.301071428571429,
+      "genres": ["ambiance"],
+      "location": {
+        "coordinates": [-71.20738899999999, 46.811747],
+        "type": "Point"
+      },
+      "id": "5f31fcf255d7790550c08b1e"
+    },
+    {
+      "opening_hours": {
+        "sunday": null,
+        "monday": null,
+        "tuesday": "17:30-22:00",
+        "wednesday": "17:30-22:00",
+        "thursday": "17:30-22:00",
+        "friday": "17:30-22:00",
+        "saturday": "17:30-22:00"
+      },
+      "pictures": [
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/60785823-0278-4f51-8d32-bd1b6c86505e.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/7aaa2b07-d33d-4d2a-9d2f-043773493ab2.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/0fb4d75a-7f5e-4623-8e52-ca2e57fcfcfe.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/ea06e25e-feec-4f11-a298-253b2b4956bb.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/9d3d3f19-9093-4c97-8809-321dfb12e962.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/a42e7192-7f38-46c5-b17d-b3a41ae1a193.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/ced99420-88e4-4c81-9cea-bd64c9f1e569.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/ecd0a62f-61ae-486d-8193-86d9bb82cd4a.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/176d4f48-995b-4163-b3ac-41a8b922b45f.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/9d6b8401-e268-4707-b5c4-279f5b442b25.jpg"
+      ],
+      "name": "La Planque",
+      "place_id": "ChIJR-_R8RaWuEwRsdDvLiqjtkU",
+      "tel": "(418) 914-8780",
+      "address": "1027 3e Ave, Quebec City, QC G1L 2X3, Canada",
+      "price_range": 3,
+      "rating": 4.115037593984963,
+      "genres": ["happy hour", "ambiance"],
+      "location": {
+        "coordinates": [-71.23023599999999, 46.826646],
+        "type": "Point"
+      },
+      "id": "5f32204389c8e521b0db1fdc"
+    },
+    {
+      "opening_hours": {
+        "sunday": null,
+        "monday": null,
+        "tuesday": null,
+        "wednesday": "11:00-15:00",
+        "thursday": "11:00-15:00",
+        "friday": "11:00-15:00",
+        "saturday": "11:00-15:00"
+      },
+      "pictures": [
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/ed9bb468-fa33-470f-8c50-ec0911c0bf3b.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/9152af50-9136-415e-8f4d-65a8a2d1b2e6.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/ebd18aca-f241-4a94-8aa5-f70cb99f9583.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/cff0fad5-077e-40f3-bf7b-e954214bb108.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/ae6252cf-f0ed-4400-b721-825ae73a7197.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/d5435bc5-272a-4651-adc7-6719dd05391d.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/10b26da4-ca0d-4ed5-a6e2-0ac5fd159e8b.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/c0082a59-8ceb-444a-bda3-e5e130cd21ba.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/532c918c-b09c-4f2e-905c-1744af954f51.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/59267ebc-35c3-40b5-8e10-9a213abbc285.jpg"
+      ],
+      "name": "L'Îlot - Galerie Art'chipel",
+      "place_id": "ChIJmT5P57uVuEwRtgn07xeUIgk",
+      "tel": "(418) 254-2545",
+      "address": "5743 Rue Saint-Louis, Lévis, QC G6V 4E2, Canada",
+      "price_range": 2,
+      "rating": 3.7881826137074976,
+      "genres": ["ambiance", "café"],
+      "location": {
+        "coordinates": [-71.18319009999999, 46.8057709],
+        "type": "Point"
+      },
+      "id": "5f31fc8f55d7790550c08b09"
+    },
+    {
+      "opening_hours": {
+        "sunday": "11:00-17:00",
+        "monday": "11:00-19:00",
+        "tuesday": "11:00-19:00",
+        "wednesday": "11:00-19:00",
+        "thursday": "11:00-19:00",
+        "friday": "11:00-19:00",
+        "saturday": "11:00-17:00"
+      },
+      "pictures": [
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/ae73aeca-06c1-444b-b002-0c769e2b92a5.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/cfc15ed7-7787-4f9d-816a-b7801fd42b49.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/bd8cb77f-b756-4e8f-b3f9-4a28b1c599ab.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/60bec56c-7ea5-43c2-9f7c-89340ce09b99.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/475274da-303f-41a9-b67d-3d31b26babcb.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/e1f960a0-54bc-4990-a755-c7951dbb8963.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/19a25f56-cc64-41cc-91c2-2fb051d2ccc5.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/e69cc88c-09c0-4389-b02c-c191331e1b59.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/785bc00a-f03c-475d-a412-bb56d3216032.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/3a22be6c-b364-418d-be4e-5c0fc976b512.jpg"
+      ],
+      "name": "Teriyaki Experience",
+      "place_id": "ChIJU06wIkQayUwRYtkRkwZXbuE",
+      "tel": "(514) 288-8228",
+      "address": "705 Rue Sainte-Catherine O, Montréal, QC H3B 4G5, Canada",
+      "rating": 4.15166264827409,
+      "genres": ["asiatique"],
+      "location": {
+        "coordinates": [-73.57130409999999, 45.50246599999999],
+        "type": "Point"
+      },
+      "price_range": 5,
+      "id": "5f320120e4657c2040ba0e48"
+    },
+    {
+      "opening_hours": {
+        "sunday": "16:30-20:00",
+        "monday": "16:30-20:00",
+        "tuesday": "11:00-14:00",
+        "wednesday": "11:00-14:00",
+        "thursday": "11:00-14:00",
+        "friday": "11:00-14:00",
+        "saturday": "16:30-21:00"
+      },
+      "pictures": [
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/17131044-dd1c-4ce9-812e-30fd906b38cb.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/4bb6867b-e86d-4162-9d39-a37de9fbe868.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/41369811-aa10-4f00-8f14-977060bd4009.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/7dc7e205-d067-4c8c-bb2e-04f273efc2e6.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/ae12006c-5079-4a16-a39a-50252cc81613.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/7fc06031-fe5d-4bc5-9800-3b22a044d545.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/246e0c4a-1eb7-4d05-a8fa-6840b8758639.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/f4616d4a-f608-4182-9984-3014bb65e70d.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/b10ae251-da32-420c-8ce4-932ae046f22b.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/d0907ed9-7a44-4830-89b9-ce65205f6bb6.jpg"
+      ],
+      "name": "Au Coin du Vietnam",
+      "place_id": "ChIJX0zAgkezt0wR5s9yNDQov1E",
+      "tel": "(819) 566-8383",
+      "address": "1530 Rue Galt O, Sherbrooke, QC J1H 2B4, Canada",
+      "price_range": 2,
+      "rating": 4.20613749754014,
+      "genres": ["vietnamien", "asiatique"],
+      "location": {
+        "coordinates": [-71.912897, 45.386698],
+        "type": "Point"
+      },
+      "id": "5f320200e4657c2040ba0e5a"
+    }
+  ],
+  "total": 130
+}
