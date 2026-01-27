@@ -1,6 +1,68 @@
 @import 'tailwindcss';
 @plugin "daisyui";
 
+@theme {
+  --color-watermelon-50: oklch(94.84% 0.027 357.18);
+  --color-watermelon-100: oklch(89.59% 0.056 358.52);
+  --color-watermelon-200: oklch(79.91% 0.114 0.98);
+  --color-watermelon-300: oklch(71.44% 0.174 3.63);
+  --color-watermelon-400: oklch(65.08% 0.222 8.51);
+  --color-watermelon-500: oklch(61.65% 0.243 15.78);
+  --color-watermelon-600: oklch(52.19% 0.205 15.15);
+  --color-watermelon-700: oklch(42.29% 0.165 14.14);
+  --color-watermelon-800: oklch(31.76% 0.122 12.95);
+  --color-watermelon-900: oklch(20.43% 0.077 8.31);
+  --color-watermelon-950: oklch(16.75% 0.059 5.72);
+
+  --color-dust-grey-50: oklch(96.21% 0.003 67.78);
+  --color-dust-grey-100: oklch(92.67% 0.008 73.74);
+  --color-dust-grey-200: oklch(85.14% 0.015 74.41);
+  --color-dust-grey-300: oklch(77.31% 0.023 69.71);
+  --color-dust-grey-400: oklch(69.45% 0.03 70.78);
+  --color-dust-grey-500: oklch(61.46% 0.039 71.08);
+  --color-dust-grey-600: oklch(52.32% 0.032 70.53);
+  --color-dust-grey-700: oklch(42.83% 0.026 69.28);
+  --color-dust-grey-800: oklch(32.95% 0.018 74.03);
+  --color-dust-grey-900: oklch(22.06% 0.011 73.33);
+  --color-dust-grey-950: oklch(18.47% 0.008 67.32);
+
+  --color-bone-50: oklch(96.68% 0.005 95.1);
+  --color-bone-100: oklch(93.46% 0.012 106.63);
+  --color-bone-200: oklch(86.66% 0.024 101.72);
+  --color-bone-300: oklch(79.9% 0.037 103.72);
+  --color-bone-400: oklch(72.81% 0.048 103.46);
+  --color-bone-500: oklch(65.86% 0.063 103.67);
+  --color-bone-600: oklch(55.92% 0.051 103.77);
+  --color-bone-700: oklch(45.83% 0.041 104.33);
+  --color-bone-800: oklch(34.89% 0.03 102.47);
+  --color-bone-900: oklch(23.19% 0.017 107.62);
+  --color-bone-950: oklch(19.32% 0.013 107.6);
+
+  --color-muted-teal-50: oklch(96.48% 0.004 134.85);
+  --color-muted-teal-100: oklch(92.83% 0.011 136.56);
+  --color-muted-teal-200: oklch(85.52% 0.022 136.61);
+  --color-muted-teal-300: oklch(77.97% 0.03 135.63);
+  --color-muted-teal-400: oklch(70.37% 0.042 136);
+  --color-muted-teal-500: oklch(62.6% 0.055 136.28);
+  --color-muted-teal-600: oklch(53.31% 0.045 136.11);
+  --color-muted-teal-700: oklch(43.6% 0.035 135.82);
+  --color-muted-teal-800: oklch(33.46% 0.027 136.8);
+  --color-muted-teal-900: oklch(22.3% 0.015 136.75);
+  --color-muted-teal-950: oklch(18.64% 0.009 137.85);
+
+  --color-ink-black-50: oklch(98.1% 0.027 193.91);
+  --color-ink-black-100: oklch(96.42% 0.052 191.88);
+  --color-ink-black-200: oklch(93.64% 0.096 191.6);
+  --color-ink-black-300: oklch(91.68% 0.129 190.31);
+  --color-ink-black-400: oklch(90.57% 0.149 189.59);
+  --color-ink-black-500: oklch(90.12% 0.157 188.22);
+  --color-ink-black-600: oklch(76.19% 0.132 188.54);
+  --color-ink-black-700: oklch(61.55% 0.107 188.27);
+  --color-ink-black-800: oklch(46.01% 0.08 188.92);
+  --color-ink-black-900: oklch(28.94% 0.05 188.51);
+  --color-ink-black-950: oklch(23.48% 0.041 189.33);
+}
+
 .map {
   height: 500px;
   width: 100%;
