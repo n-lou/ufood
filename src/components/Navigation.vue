@@ -1,5 +1,5 @@
 <template>
-  <nav class="bg-dust-grey-500 p-4">
+  <nav class="bg-secondary-content text-secondary p-4">
     <ul class="flex justify-left gap-6">
       <li>
         <router-link to="/">Accueil</router-link>

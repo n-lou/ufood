@@ -2,7 +2,7 @@
   <div>
     <Header></Header>
     <Navigation></Navigation>
-    <router-view class="p-3"></router-view>
+    <router-view class="bg-base-100 p-3"></router-view>
   </div>
 </template>
 
