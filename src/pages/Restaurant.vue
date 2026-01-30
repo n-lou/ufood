@@ -12,7 +12,7 @@
 
     <h3>La carte</h3>
 
-    <div ref="map" class="map"></div>
+    <div ref="map" class="map w-lg h-[20rem]"></div>
 
     <!-- Liste des restaurants -->
     <ul>
