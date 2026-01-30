@@ -1,7 +1,10 @@
 <script setup>
 import { ref } from 'vue'
 const userImg = ref('https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp')
-const isLogin = false /*si true affiche logout si false affiche login*/
+let isLogin = ref(true)
+const login = () => {
+  isLogin.value = !isLogin.value
+} /*si true affiche logout si false affiche login*/
 </script>
 <template>
   <nav class="bg-base-200 text-primary">
@@ -34,7 +37,7 @@ const isLogin = false /*si true affiche logout si false affiche login*/
           </div>
           <ul
             tabindex="-1"
-            class="menu menu-sm dropdown-content bg-secondary-content rounded-box z-1 mt-3 w-52 p-2 shadow"
+            class="menu menu-sm dropdown-content bg-base-200 rounded-box z-1 mt-3 w-52 p-2 shadow"
           >
             <li>
               <a class="justify-between">
@@ -45,8 +48,8 @@ const isLogin = false /*si true affiche logout si false affiche login*/
               <a>Settings</a>
             </li>
             <li>
-              <a v-if="isLogin">Logout</a>
-              <a v-else>Login</a>
+              <a v-if="isLogin" @click="login">Logout</a>
+              <a v-else @click="login">Login</a>
             </li>
           </ul>
         </div>
