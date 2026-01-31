@@ -18,32 +18,37 @@
     </div>
 
     <div class="flex gap-5">
-      <!-- Restaurant contact info -->
+      <!-- Restaurant pictures -->
+      <RestaurantCarousel :pictures="restaurantTest.pictures" />
 
-      <!-- Opening hours -->
-      <RestaurantHours :hours="restaurantTest.opening_hours" />
+      <div class="flex gap-5 flex-col">
+        <!-- Carte -->
+        <div ref="map" class="map w-lg h-80"></div>
+
+        <!-- Liste des restaurants -->
+        <ul>
+          <li v-for="resto in restaurants" :key="resto.name">
+            <strong>{{ resto.name }}</strong
+            ><br />
+            {{ resto.address }}<br />
+            <a
+              :href="`https://www.openstreetmap.org/directions?from=&to=${resto.lat},${resto.lng}`"
+              target="_blank"
+            >
+              Itinéraire
+            </a>
+          </li>
+        </ul>
+        <!-- End carte -->
+
+        <div class="flex justify-between">
+          <!-- Restaurant contact info -->
+          <RestaurantContact :address="restaurantTest.address" :tel="restaurantTest.tel" />
+          <!-- Opening hours -->
+          <RestaurantHours :hours="restaurantTest.opening_hours" />
+        </div>
+      </div>
     </div>
-
-    <!-- Carte -->
-
-    <h3>La carte</h3>
-
-    <div ref="map" class="map w-lg h-80"></div>
-
-    <!-- Liste des restaurants -->
-    <ul>
-      <li v-for="resto in restaurants" :key="resto.name">
-        <strong>{{ resto.name }}</strong
-        ><br />
-        {{ resto.address }}<br />
-        <a
-          :href="`https://www.openstreetmap.org/directions?from=&to=${resto.lat},${resto.lng}`"
-          target="_blank"
-        >
-          Itinéraire
-        </a>
-      </li>
-    </ul>
   </div>
 </template>
 
@@ -53,6 +58,8 @@ import RestaurantRating from '@/components/restaurant/RestaurantRating.vue'
 import RestaurantGenres from '@/components/restaurant/RestaurantGenres.vue'
 import RestaurantPriceRange from '@/components/restaurant/RestaurantPriceRange.vue'
 import RestaurantHours from '@/components/restaurant/RestaurantHours.vue'
+import RestaurantCarousel from '@/components/restaurant/RestaurantCarousel.vue'
+import RestaurantContact from '@/components/restaurant/RestaurantContact.vue'
 import { onMounted, ref } from 'vue'
 import leaflet from 'leaflet'
 import 'leaflet/dist/leaflet.css'
