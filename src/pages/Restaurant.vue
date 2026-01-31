@@ -17,7 +17,12 @@
       <RestaurantPriceRange :priceRange="restaurantTest.price_range" />
     </div>
 
-    <RestaurantHours :hours="restaurantTest.opening_hours" />
+    <div class="flex gap-5">
+      <!-- Restaurant contact info -->
+
+      <!-- Opening hours -->
+      <RestaurantHours :hours="restaurantTest.opening_hours" />
+    </div>
 
     <!-- Carte -->
 
