@@ -1,0 +1,352 @@
+{
+  "items": [
+    {
+      "opening_hours": {
+        "sunday": "09:00-02:00",
+        "monday": "09:00-02:00",
+        "tuesday": "09:00-02:00",
+        "wednesday": "09:00-02:00",
+        "thursday": "09:00-02:00",
+        "friday": null,
+        "saturday": "09:00-02:00"
+      },
+      "pictures": [
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/f0e194e8-f7f9-4429-bbf3-a7effc4b4147.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/b72d8546-8564-4783-a309-11738cc2bb9e.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/6b6fc3d0-79e5-4357-a213-f68b42d34998.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/78cb482c-0954-4c44-ae72-9788da25714e.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/8f2fcd92-761e-48e7-b44d-259c25d56bd1.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/00057602-6fc4-465e-9707-2c3994164ca8.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/020c0649-7aca-40b0-8282-9c805496b5ed.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/09832560-26a7-491c-8d89-4162a9b43336.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/ec0d21bf-a106-415d-a6b1-e040ee1f9474.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/c3a38f53-0940-4258-8c06-1014ba22f1cb.jpg"
+      ],
+      "name": "Central Sweets & Food-Hub",
+      "place_id": "ChIJy1ornnUZyUwRWEDFGhxVZxI",
+      "tel": "(514) 543-7222",
+      "address": "624 Rue Jarry O, Montréal, QC H3N 1G2, Canada",
+      "rating": 3.9907717518724053,
+      "genres": ["asiatique"],
+      "location": {
+        "coordinates": [-73.635661, 45.53114970000001],
+        "type": "Point"
+      },
+      "price_range": 5,
+      "id": "5f3200b2e4657c2040ba0e34"
+    },
+    {
+      "opening_hours": {
+        "sunday": null,
+        "monday": null,
+        "tuesday": null,
+        "wednesday": "11:00-15:00",
+        "thursday": "11:00-15:00",
+        "friday": "11:00-15:00",
+        "saturday": "11:00-15:00"
+      },
+      "pictures": [
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/ed9bb468-fa33-470f-8c50-ec0911c0bf3b.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/9152af50-9136-415e-8f4d-65a8a2d1b2e6.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/ebd18aca-f241-4a94-8aa5-f70cb99f9583.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/cff0fad5-077e-40f3-bf7b-e954214bb108.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/ae6252cf-f0ed-4400-b721-825ae73a7197.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/d5435bc5-272a-4651-adc7-6719dd05391d.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/10b26da4-ca0d-4ed5-a6e2-0ac5fd159e8b.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/c0082a59-8ceb-444a-bda3-e5e130cd21ba.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/532c918c-b09c-4f2e-905c-1744af954f51.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/59267ebc-35c3-40b5-8e10-9a213abbc285.jpg"
+      ],
+      "name": "L'Îlot - Galerie Art'chipel",
+      "place_id": "ChIJmT5P57uVuEwRtgn07xeUIgk",
+      "tel": "(418) 254-2545",
+      "address": "5743 Rue Saint-Louis, Lévis, QC G6V 4E2, Canada",
+      "price_range": 2,
+      "rating": 3.7881826137074976,
+      "genres": ["ambiance", "café"],
+      "location": {
+        "coordinates": [-71.18319009999999, 46.8057709],
+        "type": "Point"
+      },
+      "id": "5f31fc8f55d7790550c08b09"
+    },
+    {
+      "opening_hours": {
+        "sunday": null,
+        "monday": "11:00-21:00",
+        "tuesday": "11:00-21:00",
+        "wednesday": "11:00-21:00",
+        "thursday": "11:00-21:00",
+        "friday": "11:00-21:00",
+        "saturday": "11:00-21:00"
+      },
+      "pictures": [
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/d9eee8ae-f1e4-4365-ab3e-581ec1d89650.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/e169cbfd-da53-41c4-aab8-82f46775934f.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/6823b4bb-5e08-4d98-8e6d-3e123d3b3faa.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/48d30d17-eef6-4538-945d-ffb1ec6e1fa6.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/45f07f52-cc8b-47e0-b18f-a08b33caef7d.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/5868b5f5-7524-40ae-b0cf-ae5eed07037a.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/02ff789d-7282-4770-86fd-ce09129da665.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/d14999e4-4238-473d-8ff1-278f78498206.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/3368b560-4ce4-4843-a18a-6698c768ebdc.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/aaf41a94-b1f1-474e-8a27-5e424f67a5df.jpg"
+      ],
+      "name": "Quesada Burritos & Tacos",
+      "place_id": "ChIJXR2Xfrm9uEwR2ls87UlaTgo",
+      "tel": "(418) 666-8226",
+      "address": "2831 Avenue St David, Québec, QC G1C 0J3, Canada",
+      "price_range": 1,
+      "rating": 2.6383705316397346,
+      "genres": ["mexicain"],
+      "location": {
+        "coordinates": [-71.2168202, 46.8649151],
+        "type": "Point"
+      },
+      "id": "5f31fc8655d7790550c08b07"
+    },
+    {
+      "opening_hours": {
+        "sunday": "11:00-17:00",
+        "monday": "11:00-19:00",
+        "tuesday": "11:00-19:00",
+        "wednesday": "11:00-19:00",
+        "thursday": "11:00-19:00",
+        "friday": "11:00-19:00",
+        "saturday": "11:00-17:00"
+      },
+      "pictures": [
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/ae73aeca-06c1-444b-b002-0c769e2b92a5.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/cfc15ed7-7787-4f9d-816a-b7801fd42b49.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/bd8cb77f-b756-4e8f-b3f9-4a28b1c599ab.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/60bec56c-7ea5-43c2-9f7c-89340ce09b99.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/475274da-303f-41a9-b67d-3d31b26babcb.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/e1f960a0-54bc-4990-a755-c7951dbb8963.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/19a25f56-cc64-41cc-91c2-2fb051d2ccc5.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/e69cc88c-09c0-4389-b02c-c191331e1b59.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/785bc00a-f03c-475d-a412-bb56d3216032.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/3a22be6c-b364-418d-be4e-5c0fc976b512.jpg"
+      ],
+      "name": "Teriyaki Experience",
+      "place_id": "ChIJU06wIkQayUwRYtkRkwZXbuE",
+      "tel": "(514) 288-8228",
+      "address": "705 Rue Sainte-Catherine O, Montréal, QC H3B 4G5, Canada",
+      "rating": 4.15166264827409,
+      "genres": ["asiatique"],
+      "location": {
+        "coordinates": [-73.57130409999999, 45.50246599999999],
+        "type": "Point"
+      },
+      "price_range": 5,
+      "id": "5f320120e4657c2040ba0e48"
+    },
+    {
+      "opening_hours": {
+        "sunday": "06:00-21:00",
+        "monday": "06:00-21:00",
+        "tuesday": "06:00-21:00",
+        "wednesday": "06:00-21:00",
+        "thursday": "06:00-21:00",
+        "friday": "06:00-22:00",
+        "saturday": "06:00-22:00"
+      },
+      "pictures": [
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/87e99a56-9228-4ed6-ab0e-7433261be79a.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/c0456c95-7f23-44b6-b3af-7e85c2b61792.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/782cb079-a4ee-4e88-9c7c-a0959ffbb2f7.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/475ca57e-0ac4-4417-aeb9-f6889d002d9d.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/572f2a11-57b0-4d7b-8b50-5b96bbb3331a.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/80354e7f-767a-4432-8170-64c7456e12d6.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/af837f3f-7b20-445f-8a00-8331037350bb.jpg"
+      ],
+      "name": "McDonald’s",
+      "place_id": "ChIJW5U6rr-RuEwR7CwlkZ2vgsc",
+      "tel": "(418) 831-1720",
+      "address": "390 Rte Marie-Victorin, Saint-Nicolas, QC G7A 2X5, Canada",
+      "price_range": 1,
+      "rating": 2.8111233450792428,
+      "genres": ["fast-food", "hamburgers"],
+      "location": {
+        "coordinates": [-71.31098089999999, 46.7286235],
+        "type": "Point"
+      },
+      "id": "5f31fcb555d7790550c08b13"
+    },
+    {
+      "opening_hours": {
+        "sunday": null,
+        "monday": null,
+        "tuesday": null,
+        "wednesday": "17:00-23:00",
+        "thursday": "17:00-23:00",
+        "friday": "17:00-23:00",
+        "saturday": "17:00-23:00"
+      },
+      "pictures": [
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/e5a7eaf9-242d-44d7-ab34-4d650e5c736d.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/75dd5ed6-a1b4-4101-831d-2ffeae9e830b.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/cdba7033-d74d-48fd-bd4b-343c691e2898.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/93cf05f6-579c-4097-8711-7527a47604c6.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/545fcd1c-c340-4fd1-aba4-5986ae280784.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/2f4e19ab-af93-4258-bb02-ff53fa663f88.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/3bc0b80c-b44b-44ff-b72a-3811823eca69.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/7ce1b029-aca5-4a67-80d7-47379eb32622.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/10cf6ca1-37ce-4043-9461-a14b66479e25.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/53f153d0-accd-4c2c-964c-145da934dcf5.jpg"
+      ],
+      "name": "Restaurant Battuto",
+      "place_id": "ChIJ1yV0DnCWuEwRfRQWl1lNqhQ",
+      "tel": "(418) 614-4414",
+      "address": "527 Boulevard Langelier, Québec, QC G1K 5P7, Canada",
+      "price_range": 3,
+      "rating": 3.1962507870370374,
+      "genres": ["italien"],
+      "location": {
+        "coordinates": [-71.2298721, 46.8103922],
+        "type": "Point"
+      },
+      "id": "5f31fcab55d7790550c08b10"
+    },
+    {
+      "opening_hours": {
+        "sunday": "15:00-21:00",
+        "monday": "15:00-21:30",
+        "tuesday": "15:00-21:30",
+        "wednesday": "15:00-21:30",
+        "thursday": "15:00-21:30",
+        "friday": "15:00-22:00",
+        "saturday": "15:00-22:00"
+      },
+      "pictures": [
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/68c0ddb4-6438-46d6-ba6e-f9f5e11ed5c7.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/2f5ce7ef-7645-4e0a-8fae-723a6d17dc89.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/25a2a307-e3d1-41fa-8f72-9acbca807a20.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/60dff91b-b29c-47ba-8570-399eb010b64d.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/18d88ead-81cd-4c70-a705-c61508e10815.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/5d2bb793-dc5e-4110-bbda-1bb4dff56eae.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/4b230340-8b55-4e6f-b523-aee309e17cb5.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/65b4eee9-b3f0-4a8e-8996-2a4eb10f3b9a.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/00698389-0001-4e62-a15f-60e52733b91b.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/0655f618-30c9-4979-b726-194b4d6345f5.jpg"
+      ],
+      "name": "Burger de Ville",
+      "place_id": "ChIJkexFf34ZyUwRL2792jCF98M",
+      "tel": "(514) 507-5050",
+      "address": "5282 Boul St-Laurent, Montréal, QC H2T 1S5, Canada",
+      "price_range": 1,
+      "rating": 3.3591836734693876,
+      "genres": ["hamburgers"],
+      "location": {
+        "coordinates": [-73.5960833, 45.5243972],
+        "type": "Point"
+      },
+      "id": "5f3200c6e4657c2040ba0e38"
+    },
+    {
+      "opening_hours": {
+        "sunday": null,
+        "monday": "11:30-22:00",
+        "tuesday": "11:30-22:00",
+        "wednesday": "11:30-22:00",
+        "thursday": "11:30-22:00",
+        "friday": "11:30-22:00",
+        "saturday": "17:00-22:00"
+      },
+      "pictures": [
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/f541212b-cbae-4f20-90e3-0186850465e3.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/e2719731-6bca-422c-8854-309bf000515f.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/dff134a2-7817-46f8-bf04-05d76a2e5e27.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/24d1e449-f19e-4eb2-9b7b-4c0435632cae.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/76c55829-e1ae-46ad-afea-eba5690cdf81.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/a7cffddc-3a22-405c-8986-17f478886473.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/052d9406-552b-4b60-963b-3a2a731590ff.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/92ff992c-8ed5-4914-b7de-317ed01ae526.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/3df15061-d69e-4d48-b048-d8adefe1dc19.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/aa22c4bc-8863-4f2e-b67e-51ff88e289bf.jpg"
+      ],
+      "name": "Restaurant Le Tpe Food",
+      "place_id": "ChIJh4gGX00ayUwR0ihOf5Kf8Ys",
+      "tel": "(514) 379-6079",
+      "address": "1246 R. Saint-Denis, Montréal, QC H2X 3J6, Canada",
+      "rating": 4.155652330104909,
+      "genres": ["asiatique"],
+      "location": {
+        "coordinates": [-73.5595263, 45.51319180000001],
+        "type": "Point"
+      },
+      "price_range": 5,
+      "id": "5f3200cbe4657c2040ba0e39"
+    },
+    {
+      "opening_hours": {
+        "sunday": "13:00-21:00",
+        "monday": null,
+        "tuesday": "17:00-21:30",
+        "wednesday": "13:00-21:30",
+        "thursday": "13:00-21:30",
+        "friday": "13:00-22:30",
+        "saturday": "14:00-23:30"
+      },
+      "pictures": [
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/3ddf90dd-0efb-4a33-b2f5-6dc5aa549a94.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/1accd0cc-4ade-4977-bccc-667895ea7e07.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/0d2117b2-f806-4963-bcdd-d30def776dff.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/a70b7a30-3f0e-4f6c-9fba-cf2aad328543.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/11274e6e-4156-47b5-821e-7dfb4d80d439.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/e882dabf-3a59-4553-a42e-f292198eff62.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/c313d9c0-886d-4ac7-99f9-52eee193a6c8.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/9ecbd767-9e5e-436c-a959-36fecdfdc369.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/0d6dc72b-c455-405b-af7d-f8f4080b09f2.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/81faa0c2-e757-4af5-b100-8e5482746bee.jpg"
+      ],
+      "name": "Mamaia Resto Lounge Bar",
+      "place_id": "ChIJuZMIlWsayUwRi8uCUn1x4rs",
+      "tel": "(514) 824-3336",
+      "address": "4727 R. Saint-Denis, Montréal, QC H2J 2L5, Canada",
+      "price_range": 2,
+      "rating": 3.128418901660281,
+      "genres": ["ambiance"],
+      "location": {
+        "coordinates": [-73.5856934, 45.5254391],
+        "type": "Point"
+      },
+      "id": "5f320154e4657c2040ba0e51"
+    },
+    {
+      "opening_hours": {
+        "sunday": "11:00-20:00",
+        "monday": "11:00-20:00",
+        "tuesday": "11:00-20:00",
+        "wednesday": "11:00-20:00",
+        "thursday": "11:00-21:00",
+        "friday": "11:00-21:00",
+        "saturday": "11:00-20:00"
+      },
+      "pictures": [
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/194b7e95-5671-49d4-93e0-be83fafe1885.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/d15f7668-499e-4f31-8012-0c632b7dd56e.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/2527ae0b-cbd2-4d91-b950-95849f83a077.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/9766a4ac-dba4-4e65-aa6f-c45fe5073fe8.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/ccef6659-e9d4-4589-9b9b-e9dd978d80f9.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/2b1de27f-6417-4440-b045-72cba310249e.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/b08359ab-c192-44fd-aba4-9276701f2043.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/042e5a57-69c0-4234-ac3d-e8db8be7a67e.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/ee18e7fe-07f4-4755-948d-bd4b204438b7.jpg",
+        "https://ufood.s3-us-west-2.amazonaws.com/pictures/93d0f680-911c-46ef-9a9d-fa5ef31996f9.jpg"
+      ],
+      "name": "Louis Luncheonette",
+      "place_id": "ChIJG_0wRGazt0wRcUGynb7OUsY",
+      "tel": "(819) 564-8221",
+      "address": "1875 Rue King Ouest, Sherbrooke, QC J1J 2E3, Canada",
+      "price_range": 1,
+      "rating": 4.187179487179489,
+      "genres": ["fast-food", "hamburgers"],
+      "location": {
+        "coordinates": [-71.92027780000001, 45.3987583],
+        "type": "Point"
+      },
+      "id": "5f3201e0e4657c2040ba0e54"
+    }
+  ],
+  "total": 130
+}
