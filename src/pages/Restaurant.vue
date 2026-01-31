@@ -54,7 +54,7 @@
       </div>
     </div>
   </div>
-  <div class="flex h-64 w-full items-center justify-center">
+  <div class="flex h-64 w-full items-center justify-center" v-else>
     <span class="loading loading-ring loading-lg text-primary"></span>
   </div>
 </template>
