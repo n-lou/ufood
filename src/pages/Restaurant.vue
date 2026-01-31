@@ -3,12 +3,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   </head>
-  <div class="mx-20">
+  <div class="mx-20" v-if="restaurant">
     <!-- Restaurant name title -->
-    <h1 class="text-5xl font-bold text-primary my-4" v-if="restaurant">{{ restaurant.name }}</h1>
+    <h1 class="text-5xl font-bold text-primary my-4">{{ restaurant.name }}</h1>
 
     <!-- Restaurant tags -->
-    <div class="flex flex-wrap gap-5 items-center my-4 mb-8" v-if="restaurant">
+    <div class="flex flex-wrap gap-5 items-center my-4 mb-8">
       <!-- Rating stars -->
       <RestaurantRating :rating="restaurant.rating" />
       <!-- Genres -->
@@ -19,7 +19,7 @@
 
     <div class="flex gap-5">
       <!-- Restaurant pictures -->
-      <RestaurantCarousel :pictures="restaurant.pictures" v-if="restaurant" />
+      <RestaurantCarousel :pictures="restaurant.pictures" />
 
       <div class="flex gap-5 flex-col">
         <!-- Carte -->
@@ -41,7 +41,7 @@
         </ul>
         <!-- End carte -->
 
-        <div class="flex justify-between" v-if="restaurant">
+        <div class="flex justify-between">
           <!-- Restaurant contact info -->
           <RestaurantContact
             :address="restaurant.address"
@@ -53,6 +53,9 @@
         </div>
       </div>
     </div>
+  </div>
+  <div class="flex h-64 w-full items-center justify-center">
+    <span class="loading loading-ring loading-lg text-primary"></span>
   </div>
 </template>
 
@@ -98,8 +101,8 @@ const restaurants = [
   },
 ]
 
-onMounted(() => {
-  loadRestaurantData()
+onMounted(async () => {
+  await loadRestaurantData()
   const leafletMap = leaflet.map(map.value).setView([46.78008805239253, -71.27655913471872], 13)
 
   leaflet
