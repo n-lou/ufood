@@ -5,21 +5,21 @@
   </head>
   <div class="mx-20">
     <!-- Restaurant name title -->
-    <h1 class="text-5xl font-bold text-primary my-4">{{ restaurantTest.name }}</h1>
+    <h1 class="text-5xl font-bold text-primary my-4" v-if="restaurant">{{ restaurant.name }}</h1>
 
     <!-- Restaurant tags -->
-    <div class="flex flex-wrap gap-5 items-center my-4 mb-8">
+    <div class="flex flex-wrap gap-5 items-center my-4 mb-8" v-if="restaurant">
       <!-- Rating stars -->
-      <RestaurantRating :rating="restaurantTest.rating" />
+      <RestaurantRating :rating="restaurant.rating" />
       <!-- Genres -->
-      <RestaurantGenres :genres="restaurantTest.genres" />
+      <RestaurantGenres :genres="restaurant.genres" />
       <!-- Price level -->
-      <RestaurantPriceRange :priceRange="restaurantTest.price_range" />
+      <RestaurantPriceRange :priceRange="restaurant.price_range" />
     </div>
 
     <div class="flex gap-5">
       <!-- Restaurant pictures -->
-      <RestaurantCarousel :pictures="restaurantTest.pictures" />
+      <RestaurantCarousel :pictures="restaurant.pictures" v-if="restaurant" />
 
       <div class="flex gap-5 flex-col">
         <!-- Carte -->
@@ -41,11 +41,15 @@
         </ul>
         <!-- End carte -->
 
-        <div class="flex justify-between">
+        <div class="flex justify-between" v-if="restaurant">
           <!-- Restaurant contact info -->
-          <RestaurantContact :address="restaurantTest.address" :tel="restaurantTest.tel" />
+          <RestaurantContact
+            :address="restaurant.address"
+            :tel="restaurant.tel"
+            :coordinates="restaurant.location.coordinates"
+          />
           <!-- Opening hours -->
-          <RestaurantHours :hours="restaurantTest.opening_hours" />
+          <RestaurantHours :hours="restaurant.opening_hours" />
         </div>
       </div>
     </div>
@@ -53,27 +57,38 @@
 </template>
 
 <script setup>
-import restaurantTest from '@/data/restaurant.json'
 import RestaurantRating from '@/components/restaurant/RestaurantRating.vue'
 import RestaurantGenres from '@/components/restaurant/RestaurantGenres.vue'
 import RestaurantPriceRange from '@/components/restaurant/RestaurantPriceRange.vue'
 import RestaurantHours from '@/components/restaurant/RestaurantHours.vue'
 import RestaurantCarousel from '@/components/restaurant/RestaurantCarousel.vue'
 import RestaurantContact from '@/components/restaurant/RestaurantContact.vue'
+import { getRestaurant } from '@/services/restaurants.service.js'
 import { onMounted, ref } from 'vue'
 import leaflet from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 
+//const props = defineProps(['id']);
+//Temporary ID for testing
+const tempId = '5f31fcab55d7790550c08b10'
+const restaurant = ref(null)
+const loading = ref(true)
 const map = ref(null)
 
+const loadRestaurantData = async () => {
+  try {
+    loading.value = true
+    // const response = await getRestaurant(props.id);
+    const response = await getRestaurant(tempId)
+    restaurant.value = response.data
+  } catch (error) {
+    console.error('Failed to load restaurant:', error)
+  } finally {
+    loading.value = false
+  }
+}
+
 const restaurants = [
-  {
-    name: 'La Binerie chez Dâvid',
-    lat: 46.87141725877916,
-    lng: -71.44132959999173,
-    address: '301-1688 Boul Pie-XI Nord',
-    description: 'Offre spéciale: repas gratuit si vous remportez le concours de flatulences!',
-  },
   {
     name: 'Le Sanctuaire des Maxi-Croques',
     lat: 46.78008805239253,
@@ -84,6 +99,7 @@ const restaurants = [
 ]
 
 onMounted(() => {
+  loadRestaurantData()
   const leafletMap = leaflet.map(map.value).setView([46.78008805239253, -71.27655913471872], 13)
 
   leaflet

@@ -1,6 +1,6 @@
 <script setup>
 import { MapPin, Phone } from 'lucide-vue-next'
-defineProps(['address', 'tel'])
+defineProps(['address', 'tel', 'coordinates'])
 </script>
 
 <template>
@@ -8,11 +8,16 @@ defineProps(['address', 'tel'])
     <div class="card-body text-primary break-words w-60">
       <div class="flex items-start gap-3">
         <MapPin :size="18" class="mt-0.5 flex-shrink-0" />
-        <p class="text-sm">{{ address }}</p>
+        <a
+          :href="`https://www.openstreetmap.org/directions?from=&to=${coordinates[1]},${coordinates[0]}`"
+          target="_blank"
+          class="text-sm link"
+          >{{ address }}</a
+        >
       </div>
       <div class="flex items-center gap-3 mt-3">
         <Phone :size="18" class="flex-shrink-0" />
-        <a :href="`tel:${tel}`" class="text-sm">{{ tel }}</a>
+        <a :href="`tel:${tel}`" class="text-sm link">{{ tel }}</a>
       </div>
     </div>
   </div>
