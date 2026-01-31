@@ -16,39 +16,8 @@
       <!-- Price level -->
       <RestaurantPriceRange :priceRange="restaurantTest.price_range" />
     </div>
-    <div class="card w-96 bg-secondary shadow-sm">
-      <div class="card-body">
-        <h1 class="card-title">Opening Hours</h1>
-        <div class="flex justify-between">
-          <span>Monday</span>
-          <span>9:00 AM - 10:00 PM</span>
-        </div>
-        <div class="flex justify-between">
-          <span>Tuesday</span>
-          <span>9:00 AM - 10:00 PM</span>
-        </div>
-        <div class="flex justify-between">
-          <span>Wednesday</span>
-          <span>9:00 AM - 10:00 PM</span>
-        </div>
-        <div class="flex justify-between">
-          <span>Thursday</span>
-          <span>9:00 AM - 10:00 PM</span>
-        </div>
-        <div class="flex justify-between">
-          <span>Friday</span>
-          <span>9:00 AM - 11:00 PM</span>
-        </div>
-        <div class="flex justify-between">
-          <span>Saturday</span>
-          <span>10:00 AM - 11:00 PM</span>
-        </div>
-        <div class="flex justify-between">
-          <span>Sunday</span>
-          <span>10:00 AM - 9:00 PM</span>
-        </div>
-      </div>
-    </div>
+
+    <RestaurantHours :hours="restaurantTest.opening_hours" />
 
     <!-- Carte -->
 
@@ -78,6 +47,7 @@ import restaurantTest from '@/data/restaurant.json'
 import RestaurantRating from '@/components/restaurant/RestaurantRating.vue'
 import RestaurantGenres from '@/components/restaurant/RestaurantGenres.vue'
 import RestaurantPriceRange from '@/components/restaurant/RestaurantPriceRange.vue'
+import RestaurantHours from '@/components/restaurant/RestaurantHours.vue'
 import { onMounted, ref } from 'vue'
 import leaflet from 'leaflet'
 import 'leaflet/dist/leaflet.css'
