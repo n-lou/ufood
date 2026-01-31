@@ -11,8 +11,21 @@ const routes = [
   },
   {
     path: '/restaurant',
+    redirect: {
+      name: 'Home',
+    },
+  },
+  {
+    path: '/restaurant/:id',
     name: 'Restaurant',
     component: Restaurant,
+    props: true,
+    beforeEnter: (to) => {
+      if (!to.params.id || to.params.id === 'undefined' || !to.params) {
+        console.log('No id provided')
+        return { name: 'Home' }
+      }
+    },
   },
   {
     path: '/user',
