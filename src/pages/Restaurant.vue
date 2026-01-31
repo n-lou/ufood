@@ -1,12 +1,54 @@
 <template>
   <head>
     <meta charset="UTF-8" />
-    <title>Carte des Restaurants</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   </head>
-  <div>
-    <h1>Restaurant</h1>
-    <div>GLO-3102 Restaurant page</div>
+  <div class="mx-20">
+    <!-- Restaurant name title -->
+    <h1 class="text-5xl font-bold text-primary my-4">{{ restaurantTest.name }}</h1>
+
+    <!-- Restaurant tags -->
+    <div class="flex flex-wrap gap-5 items-center my-4 mb-8">
+      <!-- Rating stars -->
+      <RestaurantRating :rating="restaurantTest.rating" />
+      <!-- Genres -->
+      <RestaurantGenres :genres="restaurantTest.genres" />
+      <!-- Price level -->
+      <RestaurantPriceRange :priceRange="restaurantTest.price_range" />
+    </div>
+    <div class="card w-96 bg-secondary shadow-sm">
+      <div class="card-body">
+        <h1 class="card-title">Opening Hours</h1>
+        <div class="flex justify-between">
+          <span>Monday</span>
+          <span>9:00 AM - 10:00 PM</span>
+        </div>
+        <div class="flex justify-between">
+          <span>Tuesday</span>
+          <span>9:00 AM - 10:00 PM</span>
+        </div>
+        <div class="flex justify-between">
+          <span>Wednesday</span>
+          <span>9:00 AM - 10:00 PM</span>
+        </div>
+        <div class="flex justify-between">
+          <span>Thursday</span>
+          <span>9:00 AM - 10:00 PM</span>
+        </div>
+        <div class="flex justify-between">
+          <span>Friday</span>
+          <span>9:00 AM - 11:00 PM</span>
+        </div>
+        <div class="flex justify-between">
+          <span>Saturday</span>
+          <span>10:00 AM - 11:00 PM</span>
+        </div>
+        <div class="flex justify-between">
+          <span>Sunday</span>
+          <span>10:00 AM - 9:00 PM</span>
+        </div>
+      </div>
+    </div>
 
     <!-- Carte -->
 
@@ -32,6 +74,10 @@
 </template>
 
 <script setup>
+import restaurantTest from '@/data/restaurant.json'
+import RestaurantRating from '@/components/restaurant/RestaurantRating.vue'
+import RestaurantGenres from '@/components/restaurant/RestaurantGenres.vue'
+import RestaurantPriceRange from '@/components/restaurant/RestaurantPriceRange.vue'
 import { onMounted, ref } from 'vue'
 import leaflet from 'leaflet'
 import 'leaflet/dist/leaflet.css'
