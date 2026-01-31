@@ -27,7 +27,7 @@ const currentRating = computed(() => {
         :key="n"
         type="radio"
         name="rating-11"
-        class="mask mask-star-2 bg-orange-400 cursor-default"
+        class="mask mask-star-2 bg-secondary cursor-default"
         :class="n % 2 !== 0 ? 'mask-half-1' : 'mask-half-2'"
         :checked="currentRating === n / 2"
         disabled

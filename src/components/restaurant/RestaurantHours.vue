@@ -3,8 +3,8 @@ defineProps(['hours'])
 </script>
 
 <template>
-  <div class="card w-fit bg-secondary shadow-sm">
-    <div class="card-body">
+  <div class="card w-fit shadow-sm">
+    <div class="card-body text-primary">
       <h1 class="card-title">Heures d'ouverture</h1>
       <div class="grid grid-cols-2 gap-y-1 gap-x-3">
         <!-- <template v-for="(hour, day) in hours" :key="day">
