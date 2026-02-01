@@ -22,24 +22,19 @@
       <RestaurantCarousel :pictures="restaurant.pictures" />
 
       <div class="flex gap-5 flex-col">
-        <!-- Carte -->
-        <div ref="map" class="map w-lg h-80"></div>
+        <!-- Map -->
+        <div ref="mapContainer" class="map w-lg h-80"></div>
 
-        <!-- Liste des restaurants -->
+        <!-- Restaurant informations -->
         <ul>
           <strong>{{ restaurant.name }}</strong
           ><br />
           {{
             restaurant.address
           }}<br />
-          <a
-            :href="`https://www.openstreetmap.org/directions?from=&to=${restaurant.location.coordinates[1]},${restaurant.location.coordinates[0]}`"
-            target="_blank"
-          >
-            Itinéraire
-          </a>
+          <button class="text-primary underline link" @click="showRoute">Itinéraire</button>
         </ul>
-        <!-- End carte -->
+        <!-- End map -->
 
         <div class="flex justify-between">
           <!-- Restaurant contact info -->
@@ -66,16 +61,22 @@ import RestaurantPriceRange from '@/components/restaurant/RestaurantPriceRange.v
 import RestaurantHours from '@/components/restaurant/RestaurantHours.vue'
 import RestaurantCarousel from '@/components/restaurant/RestaurantCarousel.vue'
 import RestaurantContact from '@/components/restaurant/RestaurantContact.vue'
+
 import { getRestaurant } from '@/services/restaurants.service.js'
 import { onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import leaflet from 'leaflet'
 import 'leaflet/dist/leaflet.css'
+import 'leaflet-routing-machine'
+import 'leaflet-routing-machine/dist/leaflet-routing-machine.css'
 
 const restaurant = ref(null)
 const route = useRoute()
 const loading = ref(true)
-const map = ref(null)
+
+const mapContainer = ref(null)
+const leafletMap = ref(null)
+const routingControl = ref(null)
 
 const loadRestaurantData = async () => {
   try {
@@ -92,26 +93,60 @@ const loadRestaurantData = async () => {
 onMounted(async () => {
   await loadRestaurantData()
 
-  const coordinates = [
+  const restaurantCoordinates = [
     restaurant.value.location.coordinates[1],
     restaurant.value.location.coordinates[0],
   ]
 
-  const leafletMap = leaflet.map(map.value).setView(coordinates, 13)
+  leafletMap.value = leaflet.map(mapContainer.value).setView(restaurantCoordinates, 13)
 
   leaflet
     .tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
       attribution: 'OpenStreetMap',
     })
-    .addTo(leafletMap)
+    .addTo(leafletMap.value)
 
-  console.log(restaurant.value.location.coordinates[0])
-
-  const marker = leaflet.marker(coordinates).addTo(leafletMap)
-  marker.bindPopup(`
+  leaflet.marker(restaurantCoordinates).addTo(leafletMap.value).bindPopup(`
       <b>${restaurant.value.name}</b><br>
-      ${restaurant.value.address}<br>
+      ${restaurant.value.address}
     `)
 })
+
+const showRoute = () => {
+  if (!navigator.geolocation) {
+    alert('Geolocation is not supported')
+    return
+  }
+
+  navigator.geolocation.getCurrentPosition(
+    (position) => {
+      const userLatLng = leaflet.latLng(position.coords.latitude, position.coords.longitude)
+
+      const restaurantLatLng = leaflet.latLng(
+        restaurant.value.location.coordinates[1],
+        restaurant.value.location.coordinates[0],
+      )
+
+      // Delete the old route
+      if (routingControl.value) {
+        leafletMap.value.removeControl(routingControl.value)
+      }
+
+      routingControl.value = leaflet.Routing.control({
+        waypoints: [userLatLng, restaurantLatLng],
+        addWaypoints: false,
+        draggableWaypoints: false,
+        routeWhileDragging: false,
+        show: false,
+        lineOptions: {
+          styles: [{ color: '#2563eb', weight: 5 }],
+        },
+      }).addTo(leafletMap.value)
+    },
+    () => {
+      alert('Unable to get your location')
+    },
+  )
+}
 </script>
