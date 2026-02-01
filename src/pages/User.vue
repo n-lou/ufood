@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 import restaurantsJSON from '../data/restaurants.json'
 import user from '../data/user.json'
-// restaurantsJSON.items = []
+// restaurantsJSON.items = [] // aucun restaurant
 const restaurants = ref(restaurantsJSON.items)
 
 const autoScrollSpeed = 100 // pixels per second
@@ -54,24 +54,27 @@ const resetScroll = (element) => {
 </script>
 <template>
   <div class="bg-base-100 text-base-content main-page">
-    <div class="user-info-container">
-      <div class="flex flex-row gap-2 items-center">
-        <div class="avatar">
-          <div class="size-16 rounded-full">
-            <img src="../assets/macron.svg" alt="user's profile picture" />
-          </div>
+    <div
+      class="user-info-container flex flex-row gap-2 items-center w-full rounded-full bg-linear-to-r/longer from-blue-100 to-yellow-500 p-2 justify-between"
+    >
+      <div class="flex items-center gap-2">
+        <div class="avatar shrink-0" style="user-select: none">
+          <img
+            class="rounded-full size-16"
+            src="../assets/macron.svg"
+            alt="user's profile picture"
+          />
         </div>
-        <p class="text-2xl" style="height: fit-content">{{ user.name }}</p>
+        <span class="text-2xl text-wrap min-w-0 w-fit">{{ user.name }}</span>
       </div>
-      <p>Score: {{ user.rating }}</p>
+      <div class="font-semibold w-fit text-right flex items-center">{{ user.rating }}pts</div>
     </div>
     <div class="divider divider-vertical divider-primary"></div>
     <div
-      class="visited-restaurant-container grid gap-4 grid-cols-[repeat(auto-fit,minmax(15rem,1fr))] justify-center"
+      class="visited-restaurant-container grid gap-4 grid-cols-[repeat(auto-fit,minmax(16rem,1fr))] justify-center"
     >
       <template v-if="restaurants.length > 0">
         <div
-          class="indicator"
           style="width: 100%; height: 100%"
           v-for="{
             opening_hours,
@@ -86,8 +89,10 @@ const resetScroll = (element) => {
           } in restaurants"
           :key="id"
         >
-          <!-- <span class="indicator-item indicator-middle indicator-center badge badge-accent ">12 visites!</span> -->
-          <div class="restaurant-card card bg-base-100 shadow-lg">
+          <div
+            class="restaurant-card card bg-base-100 shadow-lg"
+            @click="$router.push('/restaurants/' + id)"
+          >
             <figure class="card-image-container">
               <img :src="pictures[0]" :alt="`image of ${name}`" />
             </figure>
@@ -114,18 +119,15 @@ const resetScroll = (element) => {
                 </div>
               </div>
               <div>
-                <div
-                  class="grid grid-cols-[1fr_repeat(5,min-content)_1fr] items-center text-center"
-                >
-                  <div></div>
-                  <div class="min-w-min">
+                <div class="flex justify-around items-center text-center">
+                  <div class="w-min">
                     {{ rating.toString().match(/^-?\d+(?:\.\d{0,2})?/)[0] }}
-                    {{ '⭐'.repeat(rating) }}
+                    <span style="user-select: none">{{ '⭐'.repeat(rating) }}</span>
                   </div>
-                  <div class="divider divider-horizontal divider-black min-w-min"></div>
-                  <div class="min-w-min">~{{ price_range }}$</div>
-                  <div class="divider divider-horizontal divider-black min-w-min"></div>
-                  <div class="min-w-min">
+                  <div class="divider divider-horizontal divider-black w-min m-0"></div>
+                  <div class="w-min">~{{ price_range }}$</div>
+                  <div class="divider divider-horizontal divider-black w-min m-0"></div>
+                  <div class="w-min">
                     {{
                       opening_hours[
                         [
@@ -142,7 +144,6 @@ const resetScroll = (element) => {
                         .join('\r') || 'Fermer'
                     }}
                   </div>
-                  <div></div>
                 </div>
                 <p
                   class="overflow-x-auto no-scrollbar whitespace-nowrap"
@@ -153,11 +154,23 @@ const resetScroll = (element) => {
                 </p>
                 <p>tél.: {{ tel }}</p>
               </div>
+              <span
+                class="absolute bottom-0 right-0 flex items-center justify-center font-bold p-0 h-fit w-fit origin-right"
+                style="user-select: none"
+              >
+                121
+                <img src="../assets/visits.svg" alt="Le nombre de visites" class="w-8 h-8" />
+              </span>
             </div>
           </div>
         </div>
       </template>
-      <div v-else>There is nothing here!</div>
+      <div v-else>
+        <div class="text-center text-lg">
+          <p class="text-center font-semibold text-lg">Il n’y a rien ici…</p>
+          <a href="/" class="text-primary hover:underline text-sm"> Retour à l’accueil </a>
+        </div>
+      </div>
     </div>
     <!--
       This page requires the user's name, the user's score, list of recent restaurants and manage
@@ -167,30 +180,44 @@ const resetScroll = (element) => {
 </template>
 
 <style>
-.user-info-container {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: 100%;
-}
-
 .visited-restaurant-container {
   width: 100%;
 }
 
 .restaurant-card {
+  display: flex;
+  flex-direction: column;
   height: 100%;
-  width: 100%;
+  max-height: 25rem;
+  max-width: 100%;
   cursor: pointer;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+.restaurant-card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.4);
+}
+@keyframes restaurant-hover {
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(4);
+  }
 }
 
 .restaurant-card figure img {
   width: 100%;
   height: 100%;
+  object-fit: cover;
 }
 
 .card-image-container {
-  max-height: 60%;
+  flex: 1 1 auto;
+  min-height: 0;
 }
 
 .no-scrollbar {
@@ -201,8 +228,7 @@ const resetScroll = (element) => {
 .card-body {
   padding: 1rem;
   width: 100%;
-  min-height: 40%;
-  height: fit-content;
+  flex: 0 0 auto;
 }
 
 .main-page {
