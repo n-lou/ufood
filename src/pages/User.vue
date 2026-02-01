@@ -32,18 +32,14 @@ const startScrollLoop = (element) => {
       waiting += edgeDelay
     }
     if (scrollLooping.get(element)) {
-      console.log('scrolled!')
       element.scrollLeft = scrollX
       requestAnimationFrame(animate)
-    } else {
-      console.log('skiped!')
     }
   }
   requestAnimationFrame(animate)
 }
 
 const resetScroll = (element) => {
-  console.log('reset scroll', element)
   element.scrollTo({
     top: 0,
     left: 0,
@@ -141,7 +137,7 @@ const resetScroll = (element) => {
                         ].at(new Date().getDay())
                       ]
                         ?.split('-', 2)
-                        .join('\r') || 'Fermer'
+                        .join('\r') || 'Fermé'
                     }}
                   </div>
                 </div>
