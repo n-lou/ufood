@@ -27,17 +27,17 @@
 
         <!-- Liste des restaurants -->
         <ul>
-          <li v-for="resto in restaurants" :key="resto.name">
-            <strong>{{ resto.name }}</strong
-            ><br />
-            {{ resto.address }}<br />
-            <a
-              :href="`https://www.openstreetmap.org/directions?from=&to=${resto.lat},${resto.lng}`"
-              target="_blank"
-            >
-              Itinéraire
-            </a>
-          </li>
+          <strong>{{ restaurant.name }}</strong
+          ><br />
+          {{
+            restaurant.address
+          }}<br />
+          <a
+            :href="`https://www.openstreetmap.org/directions?from=&to=${restaurant.location.coordinates[1]},${restaurant.location.coordinates[0]}`"
+            target="_blank"
+          >
+            Itinéraire
+          </a>
         </ul>
         <!-- End carte -->
 
@@ -89,19 +89,15 @@ const loadRestaurantData = async () => {
   }
 }
 
-const restaurants = [
-  {
-    name: 'Le Sanctuaire des Maxi-Croques',
-    lat: 46.78008805239253,
-    lng: -71.27655913471872,
-    address: '1045 Av. de la Médecine, Québec, QC G1V 0A6',
-    description: 'Offre spéciale: tout maxi-croque mangé avec appétit sera gratuit!',
-  },
-]
-
 onMounted(async () => {
   await loadRestaurantData()
-  const leafletMap = leaflet.map(map.value).setView([46.78008805239253, -71.27655913471872], 13)
+
+  const coordinates = [
+    restaurant.value.location.coordinates[1],
+    restaurant.value.location.coordinates[0],
+  ]
+
+  const leafletMap = leaflet.map(map.value).setView(coordinates, 13)
 
   leaflet
     .tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -110,13 +106,12 @@ onMounted(async () => {
     })
     .addTo(leafletMap)
 
-  restaurants.forEach((resto) => {
-    const marker = leaflet.marker([resto.lat, resto.lng]).addTo(leafletMap)
-    marker.bindPopup(`
-      <b>${resto.name}</b><br>
-      ${resto.address}<br>
-      <i><small>${resto.description}</small></i>
+  console.log(restaurant.value.location.coordinates[0])
+
+  const marker = leaflet.marker(coordinates).addTo(leafletMap)
+  marker.bindPopup(`
+      <b>${restaurant.value.name}</b><br>
+      ${restaurant.value.address}<br>
     `)
-  })
 })
 </script>
