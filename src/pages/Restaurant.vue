@@ -68,21 +68,19 @@ import RestaurantCarousel from '@/components/restaurant/RestaurantCarousel.vue'
 import RestaurantContact from '@/components/restaurant/RestaurantContact.vue'
 import { getRestaurant } from '@/services/restaurants.service.js'
 import { onMounted, ref } from 'vue'
+import { useRoute } from 'vue-router'
 import leaflet from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 
-//const props = defineProps(['id']);
-//Temporary ID for testing
-const tempId = '5f31fcab55d7790550c08b10'
 const restaurant = ref(null)
+const route = useRoute()
 const loading = ref(true)
 const map = ref(null)
 
 const loadRestaurantData = async () => {
   try {
     loading.value = true
-    // const response = await getRestaurant(props.id);
-    const response = await getRestaurant(tempId)
+    const response = await getRestaurant(route.params.id)
     restaurant.value = response.data
   } catch (error) {
     console.error('Failed to load restaurant:', error)
