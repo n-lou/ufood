@@ -1,7 +1,7 @@
 <template>
   <nav class="bg-base-200 text-primary">
     <div class="navbar bg-base-200 shadow-sm gap-6 inset-0">
-      <div class="logo w-10 h-10">
+      <div class="logo w-20 h-20 m-2 cursor-pointer" @click="router.push('/')">
         <img src="../assets/ufood.svg" alt="logo" />
       </div>
       <div class="flex-1">
@@ -9,10 +9,6 @@
           <li>
             <router-link to="/">Accueil</router-link>
           </li>
-          <li>
-            <router-link to="/restaurant">Restaurant</router-link>
-          </li>
-          <li></li>
         </ul>
       </div>
       <div class="flex gap-2">
