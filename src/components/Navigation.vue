@@ -1,11 +1,3 @@
-<script setup>
-import { ref } from 'vue'
-const userImg = ref('https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp')
-let isLogin = ref(true)
-const login = () => {
-  isLogin.value = !isLogin.value
-} /*si true affiche logout si false affiche login*/
-</script>
 <template>
   <nav class="bg-base-200 text-primary">
     <div class="navbar bg-base-200 shadow-sm gap-6 inset-0">
@@ -24,11 +16,34 @@ const login = () => {
         </ul>
       </div>
       <div class="flex gap-2">
-        <input
-          type="text"
-          placeholder="Search"
-          class="input input-bordered border-black bg-base-100 w-24 md:w-auto"
-        />
+        <div
+          class="relative"
+          @keydown.up.prevent="navigateUp"
+          @keydown.down.prevent="navigateDown"
+          @keydown.enter.prevent="selectItem"
+        >
+          <input
+            v-model="searchQuery"
+            type="text"
+            placeholder="Search"
+            class="input input-bordered border-black bg-base-100 w-24 md:w-auto"
+          />
+          <ul
+            v-if="searchQuery.length > 0"
+            class="absolute top-10 left-0 bg-base-200 border border-black rounded-md w-64 max-h-60 overflow-y-auto z-1000"
+          >
+            <li
+              v-for="(suggestion, index) in suggestions"
+              :key="suggestion.id"
+              @click="gotToRestaurant(suggestion.id)"
+              :class="{ 'bg-gray-400': index === selectIndex }"
+              class="p-2 hover:bg-gray-400 cursor-pointer"
+            >
+              {{ suggestion.name }}
+            </li>
+            <li v-if="suggestions.length === 0" class="p-2 text-gray-500">No results found.</li>
+          </ul>
+        </div>
         <div class="dropdown dropdown-end">
           <div tabindex="0" role="button" class="btn btn-ghost btn-circle avatar">
             <div class="w-10 rounded-full">
@@ -39,9 +54,12 @@ const login = () => {
             tabindex="-1"
             class="menu menu-sm dropdown-content bg-base-200 rounded-box z-1 mt-3 w-52 p-2 shadow"
           >
-            <li>
+            <li v-if="isLogin">
               <a class="justify-between">
-                <router-link to="/user">Profile utilisateur</router-link>
+                <router-link to="/user">
+                  Profile utilisateur
+                  <span class="badge">{{ userName }}</span>
+                </router-link>
               </a>
             </li>
             <li>
@@ -58,4 +76,57 @@ const login = () => {
   </nav>
 </template>
 
-<style></style>
+<script setup>
+import { ref, computed, watch } from 'vue'
+import { useRouter } from 'vue-router'
+import restaurantsData from '@/data/restaurants.json'
+
+const userImg = ref('https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp')
+const router = useRouter()
+const searchQuery = ref('')
+const restaurants = restaurantsData.items ?? []
+
+let selectIndex = ref(-1)
+
+watch(searchQuery, () => {
+  selectIndex.value = -1
+})
+
+const navigateUp = () => {
+  if (selectIndex.value > 0) {
+    selectIndex.value--
+  }
+}
+
+const navigateDown = () => {
+  if (selectIndex.value < suggestions.value.length - 1) {
+    selectIndex.value++
+  }
+}
+
+const selectItem = () => {
+  if (selectIndex.value !== -1) {
+    const restaurantId = suggestions.value[selectIndex.value].id
+    gotToRestaurant(restaurantId)
+  }
+}
+
+const suggestions = computed(() => {
+  const query = searchQuery.value.toLowerCase().trim()
+
+  return restaurants
+    .filter((restaurant) => restaurant.name.toLowerCase().includes(query))
+    .slice(0, 5)
+})
+
+const gotToRestaurant = (restaurantId) => {
+  searchQuery.value = ''
+  router.push({ path: `/restaurant/${restaurantId}` })
+}
+
+let isLogin = ref(true)
+const userName = ref('John')
+const login = () => {
+  isLogin.value = !isLogin.value
+}
+</script>
