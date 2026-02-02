@@ -3,7 +3,7 @@ defineProps(['hours'])
 </script>
 
 <template>
-  <div class="card card-lg card-border w-fit shadow-md">
+  <div class="card card-lg card-border shadow-md min-w-3xs">
     <div class="card-body text-primary">
       <h1 class="card-title">Heures d'ouverture</h1>
       <div class="grid grid-cols-2 gap-y-1 gap-x-3">

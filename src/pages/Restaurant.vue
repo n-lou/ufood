@@ -63,7 +63,7 @@ import RestaurantCarousel from '@/components/restaurant/RestaurantCarousel.vue'
 import RestaurantContact from '@/components/restaurant/RestaurantContact.vue'
 
 import { getRestaurant } from '@/services/restaurants.service.js'
-import { onMounted, ref } from 'vue'
+import { onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import leaflet from 'leaflet'
 import 'leaflet/dist/leaflet.css'
@@ -112,6 +112,13 @@ onMounted(async () => {
       ${restaurant.value.address}
     `)
 })
+
+watch(
+  () => route.params.id,
+  () => {
+    loadRestaurantData()
+  },
+)
 
 const showRoute = () => {
   if (!navigator.geolocation) {
