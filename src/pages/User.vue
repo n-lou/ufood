@@ -87,7 +87,7 @@ const resetScroll = (element) => {
         >
           <div
             class="restaurant-card card bg-base-100 shadow-lg"
-            @click="$router.push('/restaurants/' + id)"
+            @click="$router.push(`/restaurant/${id}`)"
           >
             <figure class="card-image-container">
               <img :src="pictures[0]" :alt="`image of ${name}`" />
