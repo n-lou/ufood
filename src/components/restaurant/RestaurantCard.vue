@@ -1,9 +1,6 @@
 <script setup>
 import { Utensils } from 'lucide-vue-next'
-import { useRouter } from 'vue-router'
 import { defineProps } from 'vue'
-
-const router = useRouter()
 
 const autoScrollSpeed = 100 // pixels per second
 const edgeDelay = 1 // seconds
@@ -56,77 +53,71 @@ const resetScroll = (element) => {
 })
 </script>
 <template>
-  <div @click="router.push(`/restaurant/${restaurant.id}`)" class="cursor-pointer">
-    <div
-      class="restaurant-card card bg-base-100 shadow-lg"
-      @click="$router.push(`/restaurant/${restaurant.id}`)"
-    >
-      <figure class="card-image-container">
-        <img :src="restaurant.pictures[0]" :alt="`image of ${restaurant.name}`" />
-      </figure>
+  <div
+    class="restaurant-card card bg-base-100 shadow-lg"
+    @click="$router.push(`/restaurant/${restaurant.id}`)"
+  >
+    <figure class="card-image-container">
+      <img :src="restaurant.pictures[0]" :alt="`image of ${restaurant.name}`" />
+    </figure>
 
-      <div class="card-body">
-        <div>
-          <h2
-            class="card-title min-w-0 overflow-hidden whitespace-nowrap"
-            @mouseenter="startScrollLoop($event.target)"
-            @mouseleave="resetScroll($event.target)"
-            @wheel.passive="resetScroll($event.target)"
-          >
-            {{ restaurant.name }}
-          </h2>
-          <div
-            class="flex flex-wrap gap-x-1 gap-y-0.5 no-scrollbar"
-            style="max-height: 4rem; overflow: scroll"
-          >
-            <div
-              class="badge badge-accent"
-              v-for="(genre, index) in restaurant.genres"
-              :key="index"
-            >
-              {{ genre }}
-            </div>
-          </div>
-        </div>
-        <div>
-          <div class="flex justify-around items-center text-center">
-            <div class="w-min">
-              {{ restaurant.rating.toString().match(/^-?\d+(?:\.\d{0,2})?/)[0] }}
-              <span style="user-select: none">{{ '⭐'.repeat(restaurant.rating) }}</span>
-            </div>
-            <div class="divider divider-horizontal divider-black w-min m-0"></div>
-            <div class="w-min">{{ '$'.repeat(restaurant.price_range) }}</div>
-            <div class="divider divider-horizontal divider-black w-min m-0"></div>
-            <div class="w-min">
-              {{
-                restaurant.opening_hours[
-                  ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'].at(
-                    new Date().getDay(),
-                  )
-                ]
-                  ?.split('-', 2)
-                  .join('\r') || 'Fermé'
-              }}
-            </div>
-          </div>
-          <p
-            class="overflow-x-auto no-scrollbar whitespace-nowrap"
-            @mouseover="startScrollLoop($event.target)"
-            @mouseleave="resetScroll($event.target)"
-            @wheel.passive="resetScroll($event.target)"
-          >
-            {{ restaurant.address.split(',', 2).join(',') }}
-          </p>
-          <p>tél.: {{ restaurant.tel }}</p>
-        </div>
-        <span
-          class="absolute bottom-2 right-2 flex items-center justify-center font-bold p-0 h-fit w-fit origin-right"
-          style="user-select: none"
+    <div class="card-body">
+      <div>
+        <h2
+          class="card-title min-w-0 overflow-hidden whitespace-nowrap"
+          @mouseenter="startScrollLoop($event.target)"
+          @mouseleave="resetScroll($event.target)"
+          @wheel.passive="resetScroll($event.target)"
         >
-          121
-          <Utensils class="text-primary" />
-        </span>
+          {{ restaurant.name }}
+        </h2>
+        <div
+          class="flex flex-wrap gap-x-1 gap-y-0.5 no-scrollbar"
+          style="max-height: 4rem; overflow: scroll"
+        >
+          <div class="badge badge-accent" v-for="(genre, index) in restaurant.genres" :key="index">
+            {{ genre }}
+          </div>
+        </div>
       </div>
+      <div>
+        <div class="flex justify-around items-center text-center">
+          <div class="w-min">
+            {{ restaurant.rating.toString().match(/^-?\d+(?:\.\d{0,2})?/)[0] }}
+            <span style="user-select: none">{{ '⭐'.repeat(restaurant.rating) }}</span>
+          </div>
+          <div class="divider divider-horizontal divider-black w-min m-0"></div>
+          <div class="w-min">{{ '$'.repeat(restaurant.price_range) }}</div>
+          <div class="divider divider-horizontal divider-black w-min m-0"></div>
+          <div class="w-min">
+            {{
+              restaurant.opening_hours[
+                ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'].at(
+                  new Date().getDay(),
+                )
+              ]
+                ?.split('-', 2)
+                .join('\r') || 'Fermé'
+            }}
+          </div>
+        </div>
+        <p
+          class="overflow-x-auto no-scrollbar whitespace-nowrap"
+          @mouseover="startScrollLoop($event.target)"
+          @mouseleave="resetScroll($event.target)"
+          @wheel.passive="resetScroll($event.target)"
+        >
+          {{ restaurant.address.split(',', 2).join(',') }}
+        </p>
+        <p>tél.: {{ restaurant.tel }}</p>
+      </div>
+      <span
+        class="absolute bottom-2 right-2 flex items-center justify-center font-bold p-0 h-fit w-fit origin-right"
+        style="user-select: none"
+      >
+        121
+        <Utensils class="text-primary" />
+      </span>
     </div>
   </div>
 </template>

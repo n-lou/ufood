@@ -11,12 +11,10 @@
         <option :value="5">$$$$$</option>
       </select>
     </div>
-    <div class="user-info-container flex flex-row gap-2 items-center w-full p-2 justify-between">
-      <div
-        class="visited-restaurant-container grid gap-4 grid-cols-[repeat(auto-fit,minmax(16rem,max-content))] justify-center"
-        v-for="restaurant in restaurantsList"
-        :key="restaurant.id"
-      >
+    <div
+      class="visited-restaurant-container grid gap-4 grid-cols-[repeat(auto-fit,minmax(16rem,max-content))] justify-center"
+    >
+      <div v-for="restaurant in restaurantsList" :key="restaurant.id">
         <RestaurantCard :restaurant="restaurant" :key="restaurant.id" />
       </div>
     </div>
