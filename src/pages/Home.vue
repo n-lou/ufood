@@ -3,7 +3,7 @@
     <div class="filter-container flex flex-row gap-2 items-center justify-center">
       <label for="price-filter" class="text-primary">Filter by Price: </label>
       <select id="price-filter" class="select select-primary" v-model="price">
-        <option value="">None</option>
+        <option value>None</option>
         <option :value="1">$</option>
         <option :value="2">$$</option>
         <option :value="3">$$$</option>
@@ -36,11 +36,6 @@ watch(price, (priceOptionSelected) => {
     restaurantsList.value = restaurants
     return
   }
-  restaurants.forEach((item) => {
-    if (priceOptionSelected === item.price_range) {
-      restaurantsList.value.push(item)
-      console.log(item)
-    }
-  })
+  restaurantsList.value = restaurants.filter((item) => item.price_range === priceOptionSelected)
 })
 </script>
