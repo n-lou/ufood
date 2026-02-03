@@ -5,7 +5,7 @@ import restaurantsJSON from '../data/restaurants.json'
 import { Utensils } from 'lucide-vue-next'
 import user from '../data/user.json'
 // import Restaurant from '@/pages/Restaurant.vue'
-restaurantsJSON.items = restaurantsJSON.items.slice(0, 3) // aucun restaurant
+// restaurantsJSON.items = restaurantsJSON.items.slice(0, 3) // aucun restaurant
 const restaurants = ref(restaurantsJSON.items)
 
 const autoScrollSpeed = 100 // pixels per second
