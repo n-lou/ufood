@@ -12,19 +12,7 @@
       </select>
     </div>
     <div class="restaurant" v-for="restaurant in restaurantsList" :key="restaurant.id">
-      <div class="restaurant-name" @click="openRestaurant(restaurant.id)">
-        {{ restaurant.name }}
-      </div>
-      <img
-        v-if="restaurant.pictures?.[0]"
-        :src="restaurant.pictures[0]"
-        :alt="restaurant.name + ' - picture not available'"
-        width="200"
-      />
-      <div>Price range: {{ '$'.repeat(restaurant.price_range) ?? 'Price not available' }}</div>
-      <div class="btn btn-primary" @click="router.push(`/restaurant/${restaurant.id}`)">
-        Open Restaurant
-      </div>
+      <RestaurantCard :restaurant="restaurant" :key="restaurant.id" />
     </div>
   </div>
 </template>
@@ -32,11 +20,10 @@
 <script setup>
 import { ref, watch } from 'vue'
 import restaurantsData from '@/data/restaurants.json'
-import { useRouter } from 'vue-router'
+import RestaurantCard from '@/components/restaurant/RestaurantCard.vue'
 
-const router = useRouter()
 const restaurants = restaurantsData.items ?? []
-let restaurantsList = restaurants
+const restaurantsList = ref(restaurants)
 
 const price = ref('')
 
@@ -45,10 +32,9 @@ watch(price, (priceOptionSelected) => {
     restaurantsList.value = restaurants
     return
   }
-  restaurantsList = []
   restaurants.forEach((item) => {
     if (priceOptionSelected === item.price_range) {
-      restaurantsList.push(item)
+      restaurantsList.value.push(item)
       console.log(item)
     }
   })

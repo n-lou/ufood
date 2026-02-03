@@ -5,6 +5,8 @@ import restaurantsJSON from '../data/restaurants.json'
 import { Utensils } from 'lucide-vue-next'
 import user from '../data/user.json'
 // import Restaurant from '@/pages/Restaurant.vue'
+import { RouterLink } from 'vue-router'
+
 // restaurantsJSON.items = restaurantsJSON.items.slice(0, 3) // aucun restaurant
 const restaurants = ref(restaurantsJSON.items)
 
@@ -171,7 +173,9 @@ const resetScroll = (element) => {
       <div v-else>
         <div class="text-center text-lg">
           <p class="text-center font-semibold text-lg">Il n’y a rien ici…</p>
-          <a href="/" class="text-primary hover:underline text-sm"> Retour à l’accueil </a>
+          <router-link to="/" class="text-primary hover:underline text-sm">
+            Retour à l’accueil
+          </router-link>
         </div>
       </div>
     </div>
