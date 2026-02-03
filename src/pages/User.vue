@@ -2,7 +2,9 @@
 import { ref } from 'vue'
 // import getRestaurants from '../services/restaurants.service.js'
 import restaurantsJSON from '../data/restaurants.json'
+import { Utensils } from 'lucide-vue-next'
 import user from '../data/user.json'
+// import Restaurant from '@/pages/Restaurant.vue'
 // restaurantsJSON.items = [] // aucun restaurant
 const restaurants = ref(restaurantsJSON.items)
 
@@ -67,6 +69,7 @@ const resetScroll = (element) => {
       <div class="font-semibold w-fit text-right flex items-center">{{ user.rating }}pts</div>
     </div>
     <div class="divider divider-vertical divider-primary"></div>
+    <div class="flex text-5xl pb-6 text-primary">Restaurants visités</div>
     <div
       class="visited-restaurant-container grid gap-4 grid-cols-[repeat(auto-fit,minmax(16rem,1fr))] justify-center"
     >
@@ -108,7 +111,7 @@ const resetScroll = (element) => {
                   class="flex flex-wrap gap-x-1 gap-y-0.5 no-scrollbar"
                   style="max-height: 4rem; overflow: scroll"
                 >
-                  <div class="badge badge-primary" v-for="(genre, index) in genres" :key="index">
+                  <div class="badge badge-accent" v-for="(genre, index) in genres" :key="index">
                     {{ genre }}
                   </div>
                 </div>
@@ -151,11 +154,11 @@ const resetScroll = (element) => {
                 <p>tél.: {{ tel }}</p>
               </div>
               <span
-                class="absolute bottom-0 right-0 flex items-center justify-center font-bold p-0 h-fit w-fit origin-right"
+                class="absolute bottom-2 right-2 flex items-center justify-center font-bold p-0 h-fit w-fit origin-right"
                 style="user-select: none"
               >
                 121
-                <img src="../assets/visits.svg" alt="Le nombre de visites" class="w-8 h-8" />
+                <Utensils class="text-primary" />
               </span>
             </div>
           </div>
