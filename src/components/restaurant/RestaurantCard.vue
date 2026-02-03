@@ -52,16 +52,21 @@ const resetScroll = (element) => {
   },
 })
 </script>
+
 <template>
   <div
-    class="restaurant-card card bg-base-100 shadow-lg"
+    class="restaurant-card card bg-base-100 shadow-lg h-full max-h-100 max-w-100 cursor-pointer transition-transform transition-box-shadow duration-300 hover:scale-103 hover:shadow-xl"
     @click="$router.push(`/restaurant/${restaurant.id}`)"
   >
-    <figure class="card-image-container">
-      <img :src="restaurant.pictures[0]" :alt="`image of ${restaurant.name}`" />
+    <figure class="card-image-container h-full">
+      <img
+        :src="restaurant.pictures[0]"
+        :alt="`image of ${restaurant.name}`"
+        class="w-full h-full object-cover"
+      />
     </figure>
 
-    <div class="card-body">
+    <div class="card-body p-4">
       <div>
         <h2
           class="card-title min-w-0 overflow-hidden whitespace-nowrap"
@@ -121,57 +126,3 @@ const resetScroll = (element) => {
     </div>
   </div>
 </template>
-
-<style>
-.visited-restaurant-container {
-  width: 100%;
-}
-
-.restaurant-card {
-  height: 100%;
-  max-height: 25rem;
-  max-width: 25rem;
-  cursor: pointer;
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
-}
-.restaurant-card:hover {
-  transform: scale(1.03);
-  box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.4);
-}
-@keyframes restaurant-hover {
-  from {
-    transform: scale(1);
-  }
-
-  to {
-    transform: scale(4);
-  }
-}
-
-.restaurant-card figure img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.card-image-container {
-  height: 100%;
-}
-
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-
-.card-body {
-  padding: 1rem;
-}
-
-.main-page {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-</style>

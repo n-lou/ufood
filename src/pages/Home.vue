@@ -1,8 +1,8 @@
 <template>
-  <div>
-    <div>
-      <label for="price-filter">Filter by Price: </label>
-      <select id="price-filter" v-model="price">
+  <div class="mb-4 flex flex-col gap-4">
+    <div class="filter-container flex flex-row gap-2 items-center justify-center">
+      <label for="price-filter" class="text-primary">Filter by Price: </label>
+      <select id="price-filter" class="select select-primary" v-model="price">
         <option value="">None</option>
         <option :value="1">$</option>
         <option :value="2">$$</option>
@@ -12,7 +12,7 @@
       </select>
     </div>
     <div
-      class="visited-restaurant-container grid gap-4 grid-cols-[repeat(auto-fit,minmax(16rem,max-content))] justify-center"
+      class="restaurant-container grid gap-4 grid-cols-[repeat(auto-fit,minmax(16rem,max-content))] justify-center w-full"
     >
       <div v-for="restaurant in restaurantsList" :key="restaurant.id">
         <RestaurantCard :restaurant="restaurant" :key="restaurant.id" />
@@ -44,57 +44,3 @@ watch(price, (priceOptionSelected) => {
   })
 })
 </script>
-
-<style>
-.visited-restaurant-container {
-  width: 100%;
-}
-
-.restaurant-card {
-  height: 100%;
-  max-height: 25rem;
-  max-width: 25rem;
-  cursor: pointer;
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
-}
-.restaurant-card:hover {
-  transform: scale(1.03);
-  box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.4);
-}
-@keyframes restaurant-hover {
-  from {
-    transform: scale(1);
-  }
-
-  to {
-    transform: scale(4);
-  }
-}
-
-.restaurant-card figure img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.card-image-container {
-  height: 100%;
-}
-
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-
-.card-body {
-  padding: 1rem;
-}
-
-.main-page {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-</style>

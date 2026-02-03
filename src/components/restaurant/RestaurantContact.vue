@@ -5,9 +5,9 @@ defineProps(['address', 'tel', 'coordinates'])
 
 <template>
   <div class="card card-lg card-border h-fit shadow-md text-primary">
-    <div class="card-body text-primary break-words w-60">
+    <div class="card-body text-primary wrap-break-word w-60">
       <div class="flex items-start gap-3">
-        <MapPin :size="18" class="mt-0.5 flex-shrink-0" />
+        <MapPin :size="18" class="mt-0.5 shrink-0" />
         <a
           :href="`https://www.openstreetmap.org/directions?from=&to=${coordinates[1]},${coordinates[0]}`"
           target="_blank"
@@ -16,7 +16,7 @@ defineProps(['address', 'tel', 'coordinates'])
         >
       </div>
       <div class="flex items-center gap-3 mt-3">
-        <Phone :size="18" class="flex-shrink-0" />
+        <Phone :size="18" class="shrink-0" />
         <a :href="`tel:${tel}`" class="text-sm link">{{ tel }}</a>
       </div>
     </div>
