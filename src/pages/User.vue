@@ -1,5 +1,6 @@
 <script setup>
 import { ref } from 'vue'
+// import getRestaurants from '../services/restaurants.service.js'
 import restaurantsJSON from '../data/restaurants.json'
 import user from '../data/user.json'
 // restaurantsJSON.items = [] // aucun restaurant
@@ -71,7 +72,7 @@ const resetScroll = (element) => {
     >
       <template v-if="restaurants.length > 0">
         <div
-          style="width: 100%; height: 100%"
+          style="width: 100%; height: 100%; justify-self: center; max-width: fit-content"
           v-for="{
             opening_hours,
             pictures,
@@ -104,10 +105,8 @@ const resetScroll = (element) => {
                   {{ name }}
                 </h2>
                 <div
-                  class="flex flex-wrap gap-x-1 gap-y-0.5"
-                  @mouseenter="startScrollLoop($event.target)"
-                  @mouseleave="resetScroll($event.target)"
-                  @wheel.passive="resetScroll($event.target)"
+                  class="flex flex-wrap gap-x-1 gap-y-0.5 no-scrollbar"
+                  style="max-height: 4rem; overflow: scroll"
                 >
                   <div class="badge badge-primary" v-for="(genre, index) in genres" :key="index">
                     {{ genre }}
@@ -121,7 +120,7 @@ const resetScroll = (element) => {
                     <span style="user-select: none">{{ '⭐'.repeat(rating) }}</span>
                   </div>
                   <div class="divider divider-horizontal divider-black w-min m-0"></div>
-                  <div class="w-min">~{{ price_range }}$</div>
+                  <div class="w-min">{{ '$'.repeat(price_range) }}</div>
                   <div class="divider divider-horizontal divider-black w-min m-0"></div>
                   <div class="w-min">
                     {{
@@ -145,6 +144,7 @@ const resetScroll = (element) => {
                   class="overflow-x-auto no-scrollbar whitespace-nowrap"
                   @mouseover="startScrollLoop($event.target)"
                   @mouseleave="resetScroll($event.target)"
+                  @wheel.passive="resetScroll($event.target)"
                 >
                   {{ address.split(',', 2).join(',') }}
                 </p>
@@ -168,10 +168,6 @@ const resetScroll = (element) => {
         </div>
       </div>
     </div>
-    <!--
-      This page requires the user's name, the user's score, list of recent restaurants and manage
-      the absence of visited restaurants
-    -->
   </div>
 </template>
 
@@ -181,11 +177,9 @@ const resetScroll = (element) => {
 }
 
 .restaurant-card {
-  display: flex;
-  flex-direction: column;
   height: 100%;
   max-height: 25rem;
-  max-width: 100%;
+
   cursor: pointer;
   transition:
     transform 0.3s ease,
@@ -212,8 +206,7 @@ const resetScroll = (element) => {
 }
 
 .card-image-container {
-  flex: 1 1 auto;
-  min-height: 0;
+  height: 100%;
 }
 
 .no-scrollbar {
@@ -224,7 +217,6 @@ const resetScroll = (element) => {
 .card-body {
   padding: 1rem;
   width: 100%;
-  flex: 0 0 auto;
 }
 
 .main-page {
