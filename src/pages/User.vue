@@ -73,7 +73,7 @@ const resetScroll = (element) => {
       class="flex text-5xl p-5 text-primary text-shadow-lg shadow-primary-content bg-base-100 items-center justify-center text-center mb-4 w-fit"
       v-if="restaurants.length > 0"
     >
-      {{ 'Restaurants visité'.concat(restaurants.length > 0 ? 's' : '') }}
+      {{ restaurants.length > 1 ? 'Restaurants visités' : 'Restaurant visité' }}
     </div>
     <div
       class="visited-restaurant-container grid gap-4 grid-cols-[repeat(auto-fit,minmax(16rem,max-content))] justify-center"
