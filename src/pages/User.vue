@@ -5,7 +5,7 @@ import restaurantsJSON from '../data/restaurants.json'
 import { Utensils } from 'lucide-vue-next'
 import user from '../data/user.json'
 // import Restaurant from '@/pages/Restaurant.vue'
-// restaurantsJSON.items = [] // aucun restaurant
+restaurantsJSON.items = restaurantsJSON.items.slice(0, 3) // aucun restaurant
 const restaurants = ref(restaurantsJSON.items)
 
 const autoScrollSpeed = 100 // pixels per second
@@ -69,13 +69,17 @@ const resetScroll = (element) => {
       <div class="font-semibold w-fit text-right flex items-center">{{ user.rating }}pts</div>
     </div>
     <div class="divider divider-vertical divider-primary"></div>
-    <div class="flex text-5xl pb-6 text-primary">Restaurants visités</div>
     <div
-      class="visited-restaurant-container grid gap-4 grid-cols-[repeat(auto-fit,minmax(16rem,1fr))] justify-center"
+      class="flex text-5xl p-5 text-primary text-shadow-lg shadow-primary-content bg-base-100 items-center justify-center text-center mb-4 w-fit"
+      v-if="restaurants.length > 0"
+    >
+      {{ 'Restaurants visité'.concat(restaurants.length > 0 ? 's' : '') }}
+    </div>
+    <div
+      class="visited-restaurant-container grid gap-4 grid-cols-[repeat(auto-fit,minmax(16rem,max-content))] justify-center"
     >
       <template v-if="restaurants.length > 0">
         <div
-          style="width: 100%; height: 100%; justify-self: center; max-width: fit-content"
           v-for="{
             opening_hours,
             pictures,
@@ -182,7 +186,7 @@ const resetScroll = (element) => {
 .restaurant-card {
   height: 100%;
   max-height: 25rem;
-
+  max-width: 25rem;
   cursor: pointer;
   transition:
     transform 0.3s ease,
@@ -219,7 +223,6 @@ const resetScroll = (element) => {
 
 .card-body {
   padding: 1rem;
-  width: 100%;
 }
 
 .main-page {
