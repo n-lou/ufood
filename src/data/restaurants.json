@@ -22,12 +22,12 @@
         "https://ufood.s3-us-west-2.amazonaws.com/pictures/ec0d21bf-a106-415d-a6b1-e040ee1f9474.jpg",
         "https://ufood.s3-us-west-2.amazonaws.com/pictures/c3a38f53-0940-4258-8c06-1014ba22f1cb.jpg"
       ],
-      "name": "Central Sweets & Food-Hub Central Sweets & Food-Hub Central Sweets & Food-Hub---FIN",
+      "name": "Central Sweets & Food-Hub",
       "place_id": "ChIJy1ornnUZyUwRWEDFGhxVZxI",
       "tel": "(514) 543-7222",
       "address": "624 Rue Jarry O, Montréal, QC H3N 1G2, Canada",
       "rating": 3.9907717518724053,
-      "genres": ["asiatique", "asiatique", "asiatique", "asiatique"],
+      "genres": ["asiatique"],
       "location": {
         "coordinates": [-73.635661, 45.53114970000001],
         "type": "Point"

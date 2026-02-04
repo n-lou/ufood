@@ -10,6 +10,16 @@
         <option :value="4">$$$$</option>
         <option :value="5">$$$$$</option>
       </select>
+
+      <label for="type-filter" class="text-primary">Filter by food Type: </label>
+      <select id="foodType-filter" class="select select-primary" v-model="foodType">
+        <option value>None</option>
+        <option value="italien">italian</option>
+        <option value="asiatique">asiatique</option>
+        <option value="hamburgers">hamburgers</option>
+        <option value="ambiance">ambiance</option>
+        <option value="fast-food">fast-food</option>
+      </select>
     </div>
     <div
       class="restaurant-container grid gap-4 grid-cols-[repeat(auto-fit,minmax(16rem,max-content))] justify-center w-full"
@@ -30,6 +40,7 @@ const restaurants = restaurantsData.items ?? []
 const restaurantsList = ref(restaurants)
 
 const price = ref('')
+const foodType = ref('')
 
 watch(price, (priceOptionSelected) => {
   if (!priceOptionSelected) {
@@ -37,5 +48,17 @@ watch(price, (priceOptionSelected) => {
     return
   }
   restaurantsList.value = restaurants.filter((item) => item.price_range === priceOptionSelected)
+})
+watch(foodType, (foodTypeOptionSelected) => {
+  console.log(foodTypeOptionSelected)
+
+  if (!foodTypeOptionSelected) {
+    restaurantsList.value = restaurants
+    console.log('empty')
+    return
+  }
+  restaurantsList.value = restaurants.filter((item) =>
+    item.genres.some((g) => g === foodTypeOptionSelected),
+  )
 })
 </script>
