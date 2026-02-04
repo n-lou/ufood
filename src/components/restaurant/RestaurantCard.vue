@@ -55,7 +55,7 @@ const resetScroll = (element) => {
 
 <template>
   <div
-    class="restaurant-card card bg-base-100 shadow-lg h-full max-h-100 max-w-100 cursor-pointer transition-transform transition-box-shadow duration-300 hover:scale-103 hover:shadow-xl"
+    class="restaurant-card card bg-base-100 shadow-lg h-full w-60 max-h-100 max-w-100 cursor-pointer transition-transform transition-box-shadow duration-300 hover:scale-103 hover:shadow-xl"
     @click="$router.push(`/restaurant/${restaurant.id}`)"
   >
     <figure class="card-image-container h-full">
