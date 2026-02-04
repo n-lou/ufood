@@ -11,8 +11,9 @@ const currentRating = computed(() => {
 </script>
 
 <template>
-  <div class="badge badge-lg badge-outline badge-primary flex gap-1 items-center">
+  <div class="badge badge-lg badge-outline badge-accent flex gap-1 items-center">
     <p>{{ rating.toFixed(1) }}</p>
+    <!-- <span style="user-select: none">{{ '⭐'.repeat(rating.toFixed(1)) }}</span> -->
     <div class="rating rating-sm rating-half items-center">
       <input
         type="radio"
@@ -27,7 +28,7 @@ const currentRating = computed(() => {
         :key="n"
         type="radio"
         name="rating-11"
-        class="mask mask-star-2 bg-secondary cursor-default"
+        class="mask mask-star-2 bg-warning cursor-default"
         :class="n % 2 !== 0 ? 'mask-half-1' : 'mask-half-2'"
         :checked="currentRating === n / 2"
         disabled

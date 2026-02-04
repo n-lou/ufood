@@ -7,7 +7,7 @@ defineProps(['genres'])
     <div
       v-for="(genre, index) in genres"
       :key="index"
-      class="badge badge-lg badge-outline badge-primary capitalize"
+      class="badge badge-lg badge-accent capitalize"
     >
       {{ genre }}
     </div>

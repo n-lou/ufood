@@ -80,7 +80,11 @@ const resetScroll = (element) => {
           class="flex flex-wrap gap-x-1 gap-y-0.5 no-scrollbar"
           style="max-height: 4rem; overflow: scroll"
         >
-          <div class="badge badge-accent" v-for="(genre, index) in restaurant.genres" :key="index">
+          <div
+            class="badge badge-accent capitalize"
+            v-for="(genre, index) in restaurant.genres"
+            :key="index"
+          >
             {{ genre }}
           </div>
         </div>

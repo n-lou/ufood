@@ -5,7 +5,7 @@
   </head>
   <div class="mx-20" v-if="restaurant">
     <!-- Restaurant name title -->
-    <h1 class="text-5xl font-bold text-primary my-4">{{ restaurant.name }}</h1>
+    <h1 class="text-5xl font-bold my-4">{{ restaurant.name }}</h1>
 
     <!-- Restaurant tags -->
     <div class="flex flex-wrap gap-5 items-center my-4 mb-8">

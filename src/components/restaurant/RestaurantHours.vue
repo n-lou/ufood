@@ -4,7 +4,7 @@ defineProps(['hours'])
 
 <template>
   <div class="card card-lg card-border shadow-md min-w-3xs">
-    <div class="card-body text-primary">
+    <div class="card-body">
       <h1 class="card-title">Opening Hours</h1>
       <div class="grid grid-cols-2 gap-y-1 gap-x-3">
         <template v-for="(hour, day) in hours" :key="day">

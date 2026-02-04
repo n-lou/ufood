@@ -5,5 +5,5 @@ const priceRangeString = '$'.repeat(props.priceRange)
 </script>
 
 <template>
-  <div class="badge badge-lg badge-outline badge-primary">{{ priceRangeString }}</div>
+  <div class="badge badge-lg badge-accent">{{ priceRangeString }}</div>
 </template>
