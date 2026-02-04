@@ -22,8 +22,19 @@
       <RestaurantCarousel :pictures="restaurant.pictures" />
 
       <div class="flex gap-5 flex-col">
-        <!-- Map -->
-        <div ref="mapContainer" class="map w-lg h-80"></div>
+        <div class="relative w-lg h-80">
+          <!-- Calculating route overlay  -->
+          <div
+            v-if="loadingRoute"
+            class="absolute inset-0 flex flex-col items-center justify-center bg-white/70 z-[1000] pointer-events-none"
+          >
+            <span class="loading loading-spinner loading-lg text-primary"></span>
+            <p class="mt-2 text-sm text-gray-700">Calculating route...</p>
+          </div>
+
+          <!-- Leaflet map container -->
+          <div ref="mapContainer" class="w-full h-full"></div>
+        </div>
 
         <!-- Restaurant informations -->
         <ul>
@@ -32,7 +43,9 @@
           {{
             restaurant.address
           }}<br />
-          <button class="text-primary underline link" @click="showRoute">Itinéraire</button>
+          <button class="text-primary underline link" @click="showRoute" :disabled="loadingRoute">
+            {{ loadingRoute ? 'Calculating route...' : 'Get directions' }}
+          </button>
         </ul>
         <!-- End map -->
 
@@ -72,21 +85,22 @@ import 'leaflet-routing-machine/dist/leaflet-routing-machine.css'
 
 const restaurant = ref(null)
 const route = useRoute()
-const loading = ref(true)
+const loadingRestaurants = ref(true)
 
 const mapContainer = ref(null)
 const leafletMap = ref(null)
 const routingControl = ref(null)
+const loadingRoute = ref(false)
 
 const loadRestaurantData = async () => {
   try {
-    loading.value = true
+    loadingRestaurants.value = true
     const response = await getRestaurant(route.params.id)
     restaurant.value = response.data
   } catch (error) {
     console.error('Failed to load restaurant:', error)
   } finally {
-    loading.value = false
+    loadingRestaurants.value = false
   }
 }
 
@@ -126,6 +140,8 @@ const showRoute = () => {
     return
   }
 
+  loadingRoute.value = true
+
   navigator.geolocation.getCurrentPosition(
     (position) => {
       const userLatLng = leaflet.latLng(position.coords.latitude, position.coords.longitude)
@@ -135,7 +151,7 @@ const showRoute = () => {
         restaurant.value.location.coordinates[0],
       )
 
-      // Delete the old route
+      // Remove old route
       if (routingControl.value) {
         leafletMap.value.removeControl(routingControl.value)
       }
@@ -149,9 +165,30 @@ const showRoute = () => {
         lineOptions: {
           styles: [{ color: '#2563eb', weight: 5 }],
         },
-      }).addTo(leafletMap.value)
+      })
+        .on('routingstart', () => {})
+        .on('routesfound', (e) => {
+          loadingRoute.value = false
+
+          const route = e.routes[0]
+
+          const bounds = leaflet.latLngBounds(
+            route.coordinates.map((coord) => [coord.lat, coord.lng]),
+          )
+
+          leafletMap.value.fitBounds(bounds, {
+            padding: [30, 30], // margins
+            animate: true,
+          })
+        })
+        .on('routingerror', () => {
+          loadingRoute.value = false
+          alert("Impossible de calculer l'itinéraire")
+        })
+        .addTo(leafletMap.value)
     },
     () => {
+      loadingRoute.value = false
       alert('Unable to get your location')
     },
   )
