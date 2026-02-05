@@ -69,7 +69,7 @@
               </a>
             </li>
             <li>
-              <a v-if="isLogin" @click="login">Logout</a>
+              <a v-if="isLogin" @click="logout">Logout</a>
               <a v-else @click="login">Login</a>
             </li>
           </ul>
@@ -131,7 +131,13 @@ const gotToRestaurant = (restaurantId) => {
 let isLogin = ref(true)
 const userName = ref('John Doe')
 const userEmail = ref('John.Doe@gmail.com')
+
 const login = () => {
-  isLogin.value = !isLogin.value
+  isLogin.value = true
+}
+
+const logout = () => {
+  isLogin.value = false
+  router.push({ name: 'Home' })
 }
 </script>
