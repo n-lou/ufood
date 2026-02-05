@@ -30,7 +30,7 @@ const restaurants = ref(restaurantsJSON.items)
       class="flex text-5xl p-5 text-primary text-shadow-lg shadow-primary-content bg-base-100 items-center justify-center text-center mb-4 w-full"
       v-if="restaurants.length > 0"
     >
-      {{ restaurants.length > 1 ? 'Visited restaurants' : 'Visited Restaurant' }}
+      {{ restaurants.length > 1 ? 'Visited Restaurants' : 'Visited Restaurant' }}
     </div>
     <div
       class="visited-restaurant-container grid gap-4 grid-cols-[repeat(auto-fit,minmax(16rem,max-content))] justify-center"
