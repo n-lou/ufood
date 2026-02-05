@@ -17,23 +17,23 @@
       <RestaurantPriceRange :priceRange="restaurant.price_range" />
     </div>
 
-    <div class="flex gap-5">
+    <div class="flex gap-5 flex-row">
       <!-- Restaurant pictures -->
-      <RestaurantCarousel :pictures="restaurant.pictures" />
+      <RestaurantCarousel :pictures="restaurant.pictures" class="size-1/2 sm:size-full" />
 
-      <div class="flex gap-5 flex-col">
-        <div class="relative w-lg h-80">
+      <div class="flex gap-5 flex-col size-1/2 sm:size-full">
+        <div class="relative w-full h-80">
           <!-- Calculating route overlay  -->
           <div
             v-if="loadingRoute"
-            class="absolute inset-0 flex flex-col items-center justify-center bg-white/70 z-[1000] pointer-events-none"
+            class="absolute inset-0 flex flex-col items-center justify-center bg-white/70 z-1000 pointer-events-none"
           >
             <span class="loading loading-spinner loading-lg text-primary"></span>
             <p class="mt-2 text-sm text-gray-700">Calculating route...</p>
           </div>
 
           <!-- Leaflet map container -->
-          <div ref="mapContainer" class="w-full h-full"></div>
+          <div ref="mapContainer" class="size-full"></div>
         </div>
 
         <!-- Restaurant informations -->
@@ -49,7 +49,7 @@
         </ul>
         <!-- End map -->
 
-        <div class="flex justify-between">
+        <div class="flex justify-start gap-5 flex-wrap">
           <!-- Restaurant contact info -->
           <RestaurantContact
             :address="restaurant.address"
