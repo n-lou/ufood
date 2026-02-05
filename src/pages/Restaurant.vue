@@ -1,9 +1,5 @@
 <template>
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  </head>
-  <div class="mx-20" v-if="restaurant">
+  <div class="mx-5md:mx-20" v-if="restaurant">
     <!-- Restaurant name title -->
     <h1 class="text-5xl font-bold my-4">{{ restaurant.name }}</h1>
 
@@ -17,12 +13,12 @@
       <RestaurantPriceRange :priceRange="restaurant.price_range" />
     </div>
 
-    <div class="flex gap-5 flex-row">
+    <div class="flex gap-5 flex-col md:flex-row">
       <!-- Restaurant pictures -->
-      <RestaurantCarousel :pictures="restaurant.pictures" class="size-1/2 sm:size-full" />
+      <RestaurantCarousel :pictures="restaurant.pictures" class="w-full md:size-1/2" />
 
-      <div class="flex gap-5 flex-col size-1/2 sm:size-full">
-        <div class="relative w-full h-80">
+      <div class="flex gap-5 flex-col w-full md:size-1/2">
+        <div class="relative size-full">
           <!-- Calculating route overlay  -->
           <div
             v-if="loadingRoute"
@@ -32,8 +28,8 @@
             <p class="mt-2 text-sm text-gray-700">Calculating route...</p>
           </div>
 
-          <!-- Leaflet map container -->
-          <div ref="mapContainer" class="size-full"></div>
+          <!-- Leaflet map container (ratio 16:9 conservé au redimensionnement) -->
+          <div ref="mapContainer" class="w-full aspect-[4/3] min-h-0"></div>
         </div>
 
         <!-- Restaurant informations -->
@@ -76,7 +72,7 @@ import RestaurantCarousel from '@/components/restaurant/RestaurantCarousel.vue'
 import RestaurantContact from '@/components/restaurant/RestaurantContact.vue'
 
 import { getRestaurant } from '@/services/restaurants.service.js'
-import { onMounted, ref, watch } from 'vue'
+import { onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import leaflet from 'leaflet'
 import 'leaflet/dist/leaflet.css'
@@ -125,6 +121,13 @@ onMounted(async () => {
       <b>${restaurant.value.name}</b><br>
       ${restaurant.value.address}
     `)
+
+  // Redessiner la carte quand le conteneur change de taille (ratio dynamique)
+  const resizeObserver = new ResizeObserver(() => {
+    leafletMap.value?.invalidateSize()
+  })
+  resizeObserver.observe(mapContainer.value)
+  onUnmounted(() => resizeObserver.disconnect())
 })
 
 watch(
