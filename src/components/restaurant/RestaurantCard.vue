@@ -55,7 +55,7 @@ const resetScroll = (element) => {
 
 <template>
   <div
-    class="restaurant-card card bg-base-100 shadow-lg h-full w-60 max-h-100 max-w-100 cursor-pointer transition-transform transition-box-shadow duration-300 hover:scale-103 hover:shadow-xl"
+    class="restaurant-card card bg-base-100 shadow-lg h-full w-full max-h-100 max-w-100 cursor-pointer transition-transform transition-box-shadow duration-300 hover:scale-103 hover:shadow-xl"
     @click="$router.push(`/restaurant/${restaurant.id}`)"
   >
     <figure class="card-image-container h-full">
@@ -96,7 +96,7 @@ const resetScroll = (element) => {
             <span style="user-select: none">{{ '⭐'.repeat(restaurant.rating) }}</span>
           </div>
           <div class="divider divider-horizontal divider-black w-min m-0"></div>
-          <div class="w-min">{{ '$'.repeat(restaurant.price_range) }}</div>
+          <div class="w-fit">{{ '$'.repeat(restaurant.price_range) }}</div>
           <div class="divider divider-horizontal divider-black w-min m-0"></div>
           <div class="w-min">
             {{
@@ -106,7 +106,7 @@ const resetScroll = (element) => {
                 )
               ]
                 ?.split('-', 2)
-                .join('\r') || 'Fermé'
+                .join('\r') || 'Closed'
             }}
           </div>
         </div>
@@ -118,7 +118,7 @@ const resetScroll = (element) => {
         >
           {{ restaurant.address.split(',', 2).join(',') }}
         </p>
-        <p>tél.: {{ restaurant.tel }}</p>
+        <p>tel.: {{ restaurant.tel }}</p>
       </div>
       <span
         class="absolute bottom-2 right-2 flex items-center justify-center font-bold p-0 h-fit w-fit origin-right"

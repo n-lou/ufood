@@ -21,16 +21,16 @@ const restaurants = ref(restaurantsJSON.items)
             alt="user's profile picture"
           />
         </div>
-        <span class="text-2xl text-wrap min-w-0 w-fit">{{ user.name }}</span>
+        <span class="text-2xl text-wrap min-w-0 w-fit break-all">{{ user.name }}</span>
       </div>
       <div class="font-semibold w-fit text-right flex items-center">{{ user.rating }}pts</div>
     </div>
     <div class="divider divider-vertical divider-primary"></div>
     <div
-      class="flex text-5xl p-5 text-primary text-shadow-lg shadow-primary-content bg-base-100 items-center justify-center text-center mb-4 w-fit"
+      class="flex text-5xl p-5 text-primary text-shadow-lg shadow-primary-content bg-base-100 items-center justify-center text-center mb-4 w-full"
       v-if="restaurants.length > 0"
     >
-      {{ restaurants.length > 1 ? 'Restaurants visités' : 'Restaurant visité' }}
+      {{ restaurants.length > 1 ? 'Visited restaurants' : 'Visited Restaurant' }}
     </div>
     <div
       class="visited-restaurant-container grid gap-4 grid-cols-[repeat(auto-fit,minmax(16rem,max-content))] justify-center"
@@ -42,10 +42,8 @@ const restaurants = ref(restaurantsJSON.items)
       </template>
       <div v-else>
         <div class="text-center text-lg">
-          <p class="text-center font-semibold text-lg">Il n’y a rien ici…</p>
-          <router-link to="/" class="text-primary hover:underline text-sm">
-            Retour à l’accueil
-          </router-link>
+          <p class="text-center font-semibold text-lg">The user hasn't visited any restaurants…</p>
+          <router-link to="/" class="text-primary hover:underline text-sm"> Home </router-link>
         </div>
       </div>
     </div>
