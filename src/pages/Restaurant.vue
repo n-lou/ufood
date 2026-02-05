@@ -29,7 +29,7 @@
           </div>
 
           <!-- Leaflet map container (ratio 16:9 conservé au redimensionnement) -->
-          <div ref="mapContainer" class="w-full aspect-[4/3] min-h-0"></div>
+          <div ref="mapContainer" class="w-full aspect-video min-h-0"></div>
         </div>
 
         <!-- Restaurant informations -->
