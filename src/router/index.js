@@ -22,7 +22,6 @@ const routes = [
     props: true,
     beforeEnter: (to) => {
       if (!to.params.id || to.params.id === 'undefined' || !to.params) {
-        console.log('No id provided')
         return { name: 'Home' }
       }
     },
