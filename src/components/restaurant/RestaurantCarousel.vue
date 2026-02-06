@@ -40,7 +40,8 @@ const handleScroll = (event, slideNum) => {
         </div>
       </template>
     </div>
-    <div class="flex w-full justify-center gap-2 py-2">
+    <!-- Dots under -->
+    <!-- <div class="flex w-full justify-center gap-2 py-2">
       <template v-for="(picture, index) in pictures" :key="index">
         <a
           href="#"
@@ -48,6 +49,6 @@ const handleScroll = (event, slideNum) => {
           class="btn btn-xs btn-circle btn-outline w-2 h-2"
         ></a>
       </template>
-    </div>
+    </div> -->
   </div>
 </template>
