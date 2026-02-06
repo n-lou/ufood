@@ -1,5 +1,8 @@
 <template>
-  <div class="mb-4 flex flex-col gap-4">
+  <h1 class="text-5xl font-bold my-4 text-primary text-center">uFood</h1>
+  <p class="text-neutral text-lg text-center">Find the best restaurants in your area</p>
+  <div class="my-4 border-b-2 border-primary w-1/2 mx-auto"></div>
+  <div class="my-4 px-5 flex flex-col gap-4">
     <div class="filter-container flex flex-row gap-2 items-center justify-center">
       <label for="price-filter" class="text-primary">Filter by Price: </label>
       <select id="price-filter" class="select select-primary" v-model="price">
