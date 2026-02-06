@@ -9,7 +9,7 @@ defineProps(['address', 'tel', 'coordinates'])
       <div class="flex items-start gap-3">
         <MapPin :size="18" class="mt-0.5 shrink-0" />
         <a
-          :href="`https://www.openstreetmap.org/directions?from=&to=${coordinates[1]},${coordinates[0]}`"
+          :href="`https://www.openstreetmap.org/?mlat=${coordinates[1]}&mlon=${coordinates[0]}#map=18/${coordinates[1]}/${coordinates[0]}`"
           target="_blank"
           class="text-sm link text-primary"
           >{{ address }}</a
