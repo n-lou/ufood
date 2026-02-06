@@ -53,11 +53,8 @@ watch(price, (priceOptionSelected) => {
   restaurantsList.value = restaurants.filter((item) => item.price_range === priceOptionSelected)
 })
 watch(foodType, (foodTypeOptionSelected) => {
-  console.log(foodTypeOptionSelected)
-
   if (!foodTypeOptionSelected) {
     restaurantsList.value = restaurants
-    console.log('empty')
     return
   }
   restaurantsList.value = restaurants.filter((item) =>
