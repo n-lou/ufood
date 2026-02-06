@@ -23,10 +23,12 @@
             type="text"
             placeholder="Search"
             class="input border select-primary text-black placeholder:text-gray-700"
+            @focus="searchFocused = true"
+            @blur="searchFocused = false"
           />
           <ul
-            v-if="searchQuery.length > 0"
-            class="absolute top-10 left-0 bg-base-200 border rounded-md w-64 max-h-60 overflow-y-auto z-1000"
+            v-if="searchQuery.length > 0 && searchFocused"
+            class="absolute top-10 left-0 bg-base-200 border rounded-md w-60 max-h-60 overflow-y-auto z-1000"
           >
             <li
               v-for="(suggestion, index) in suggestions"
@@ -88,6 +90,7 @@ import { User } from 'lucide-vue-next'
 const userImg = ref('https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp')
 const router = useRouter()
 const searchQuery = ref('')
+const searchFocused = ref(false)
 const restaurants = restaurantsData.items ?? []
 
 let selectIndex = ref(-1)
