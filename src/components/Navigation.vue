@@ -24,7 +24,7 @@
             placeholder="Search"
             class="input border select-primary text-black placeholder:text-gray-700"
             @focus="searchFocused = true"
-            @blur="searchFocused = false"
+            @blur="unFocusSearch"
           />
           <ul
             v-if="searchQuery.length > 0 && searchFocused"
@@ -94,6 +94,12 @@ const searchFocused = ref(false)
 const restaurants = restaurantsData.items ?? []
 
 let selectIndex = ref(-1)
+
+const unFocusSearch = () => {
+  setTimeout(() => {
+    searchFocused.value = false
+  }, 200)
+}
 
 watch(searchQuery, () => {
   selectIndex.value = -1
