@@ -1,7 +1,7 @@
 <template>
   <div class="mx-5md:mx-20" v-if="restaurant">
     <!-- Restaurant name title -->
-    <h1 class="text-5xl font-bold my-4">{{ restaurant.name }}</h1>
+    <h1 class="text-5xl font-bold my-4 text-center md:text-left">{{ restaurant.name }}</h1>
 
     <!-- Restaurant tags -->
     <div class="flex flex-wrap gap-5 items-center my-4 mb-8">
@@ -13,12 +13,13 @@
       <RestaurantPriceRange :priceRange="restaurant.price_range" />
     </div>
 
-    <div class="flex gap-5 flex-col md:flex-row">
+    <div class="flex gap-5 flex-col items-center">
       <!-- Restaurant pictures -->
-      <RestaurantCarousel :pictures="restaurant.pictures" class="w-full md:size-1/2" />
+      <RestaurantCarousel :pictures="restaurant.pictures" class="w-full lg:size-1/2" />
 
-      <div class="flex gap-5 flex-col w-full md:size-1/2">
-        <div class="relative size-full">
+      <div class="flex gap-5 flex-col w-full md:flex-row justify-center">
+        <!-- Leaflet map container (ratio 16:9 conservé au redimensionnement) -->
+        <div ref="mapContainer" class="w-full aspect-video min-h-0 max-w-250 rounded-lg">
           <!-- Calculating route overlay  -->
           <div
             v-if="loadingRoute"
@@ -27,25 +28,14 @@
             <span class="loading loading-spinner loading-lg text-primary"></span>
             <p class="mt-2 text-sm text-gray-700">Calculating route...</p>
           </div>
-
-          <!-- Leaflet map container (ratio 16:9 conservé au redimensionnement) -->
-          <div ref="mapContainer" class="w-full aspect-video min-h-0"></div>
         </div>
-
-        <!-- Restaurant informations -->
-        <ul>
-          <strong>{{ restaurant.name }}</strong
-          ><br />
-          {{
-            restaurant.address
-          }}<br />
-          <button class="text-primary underline link" @click="showRoute" :disabled="loadingRoute">
-            {{ loadingRoute ? 'Calculating route...' : 'Get directions' }}
-          </button>
-        </ul>
         <!-- End map -->
 
-        <div class="flex justify-start gap-5 flex-wrap">
+        <div class="flex flex-col justify-start gap-5 flex-wrap">
+          <!-- Button to get directions -->
+          <button class="btn btn-primary" @click="showRoute" :disabled="loadingRoute">
+            {{ loadingRoute ? 'Calculating route...' : 'Get directions' }}
+          </button>
           <!-- Restaurant contact info -->
           <RestaurantContact
             :address="restaurant.address"
