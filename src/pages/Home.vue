@@ -35,7 +35,7 @@
 </template>
 
 <script setup>
-import { ref, watch } from 'vue'
+import { onMounted, ref, watch } from 'vue'
 import restaurantsData from '@/data/restaurants.json'
 import RestaurantCard from '@/components/restaurant/RestaurantCard.vue'
 
@@ -47,18 +47,25 @@ const foodType = ref('')
 
 watch(price, (priceOptionSelected) => {
   if (!priceOptionSelected) {
-    restaurantsList.value = restaurants
+    loadHome()
     return
   }
   restaurantsList.value = restaurants.filter((item) => item.price_range === priceOptionSelected)
 })
 watch(foodType, (foodTypeOptionSelected) => {
   if (!foodTypeOptionSelected) {
-    restaurantsList.value = restaurants
+    loadHome()
     return
   }
   restaurantsList.value = restaurants.filter((item) =>
     item.genres.some((g) => g === foodTypeOptionSelected),
   )
 })
+onMounted(() => {
+  loadHome()
+})
+
+const loadHome = () => {
+  restaurantsList.value = restaurants
+}
 </script>

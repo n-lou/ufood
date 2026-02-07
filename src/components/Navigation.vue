@@ -24,7 +24,7 @@
             placeholder="Search"
             class="input border select-primary text-black placeholder:text-gray-700"
             @focus="searchFocused = true"
-            @blur="unFocusSearch"
+            @blur="searchFocused = false"
           />
           <ul
             v-if="searchQuery.length > 0 && searchFocused"
@@ -33,7 +33,7 @@
             <li
               v-for="(suggestion, index) in suggestions"
               :key="suggestion.id"
-              @click="gotToRestaurant(suggestion.id)"
+              @mousedown="gotToRestaurant(suggestion.id)"
               :class="{ 'bg-gray-400': index === selectIndex }"
               class="p-2 hover:bg-gray-400 cursor-pointer text-gray-700"
             >
@@ -66,9 +66,7 @@
             <div v-if="isLogin" class="divider my-0 h-0" />
 
             <li v-if="isLogin">
-              <a class="justify-between">
-                <router-link to="/user"> User Profile </router-link>
-              </a>
+              <router-link class="justify-between" to="/user"> User Profile </router-link>
             </li>
             <li>
               <a v-if="isLogin" @click="logout">Logout</a>
@@ -94,12 +92,6 @@ const searchFocused = ref(false)
 const restaurants = restaurantsData.items ?? []
 
 let selectIndex = ref(-1)
-
-const unFocusSearch = () => {
-  setTimeout(() => {
-    searchFocused.value = false
-  }, 200)
-}
 
 watch(searchQuery, () => {
   selectIndex.value = -1

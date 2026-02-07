@@ -13,7 +13,6 @@ const currentRating = computed(() => {
 <template>
   <div class="badge badge-lg badge-outline badge-accent flex gap-1 items-center">
     <p>{{ rating.toFixed(1) }}</p>
-    <!-- <span style="user-select: none">{{ '⭐'.repeat(rating.toFixed(1)) }}</span> -->
     <div class="rating rating-sm rating-half items-center">
       <input
         type="radio"

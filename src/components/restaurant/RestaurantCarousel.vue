@@ -20,7 +20,7 @@ const handleScroll = (event, slideNum) => {
     <div class="carousel h-fit w-full rounded-lg">
       <template v-for="(picture, index) in pictures" :key="index">
         <div :id="`slide${index + 1}`" class="carousel-item relative h-fit w-full">
-          <img :src="picture" class="aspect-video w-full object-cover" />
+          <img :src="picture" class="aspect-video w-full object-cover" style="user-select: none" />
           <div
             class="absolute left-5 right-5 top-1/2 flex -translate-y-1/2 transform justify-between"
           >
@@ -40,15 +40,5 @@ const handleScroll = (event, slideNum) => {
         </div>
       </template>
     </div>
-    <!-- Dots under -->
-    <!-- <div class="flex w-full justify-center gap-2 py-2">
-      <template v-for="(picture, index) in pictures" :key="index">
-        <a
-          href="#"
-          @click="handleScroll($event, index + 1)"
-          class="btn btn-xs btn-circle btn-outline w-2 h-2"
-        ></a>
-      </template>
-    </div> -->
   </div>
 </template>

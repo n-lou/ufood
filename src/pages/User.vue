@@ -5,8 +5,7 @@ import user from '../data/user.json'
 import { RouterLink } from 'vue-router'
 import RestaurantCard from '@/components/restaurant/RestaurantCard.vue'
 
-// restaurantsJSON.items = restaurantsJSON.items.slice(0, 3) // aucun restaurant
-const restaurants = ref(restaurantsJSON.items)
+const restaurants = ref(restaurantsJSON.items.slice(0, 3))
 </script>
 <template>
   <div class="bg-base-100 text-base-content main-page">
@@ -17,7 +16,7 @@ const restaurants = ref(restaurantsJSON.items)
         <div class="avatar shrink-0" style="user-select: none">
           <img
             class="rounded-full size-16"
-            src="../assets/macron.svg"
+            src="https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp"
             alt="user's profile picture"
           />
         </div>
@@ -42,7 +41,9 @@ const restaurants = ref(restaurantsJSON.items)
       </template>
       <div v-else>
         <div class="text-center text-lg">
-          <p class="text-center font-semibold text-lg">The user hasn't visited any restaurants…</p>
+          <p class="text-center font-semibold text-lg">
+            {{ user.name }} hasn't visited any restaurants…
+          </p>
           <router-link to="/" class="text-primary hover:underline text-sm"> Home </router-link>
         </div>
       </div>
