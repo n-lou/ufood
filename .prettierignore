@@ -1,0 +1,3 @@
+# Ignorer les images
+**/*.png
+.prettierignore

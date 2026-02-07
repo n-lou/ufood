@@ -1,19 +1,19 @@
 # vue-starter
 
-Kit de départ préconfiguré utilisant [create-vue](https://github.com/vuejs/create-vue/), [ESLint](https://eslint.org/) avec [Prettier](https://prettier.io/) et [Vitest](https://vitest.dev/).
+A pre-configured starter kit using [create-vue](https://github.com/vuejs/create-vue/), [ESLint](https://eslint.org/) with [Prettier](https://prettier.io/), and [Vitest](https://vitest.dev/).
 
-## Prérequis
+## Prerequisites
 
 - Git [Windows](http://www.git-scm.com/book/en/Getting-Started-Installing-Git#Installing-on-Windows), [Mac](http://www.git-scm.com/book/en/Getting-Started-Installing-Git#Installing-on-Mac), [Linux](http://www.git-scm.com/book/en/Getting-Started-Installing-Git#Installing-on-Linux)
-- [Node.js](https://nodejs.org/en/) (version LTS recommandée)
+- [Node.js](https://nodejs.org/en/) (LTS version recommended)
 
-Vérifier que Node est installé avec la commande:
+Verify that Node is installed by running:
 
 ```bash
 node -v
 ```
 
-Vérifier que Node est installé avec la commande:
+Verify that npm is installed by running:
 
 ```bash
 npm -v
@@ -25,22 +25,64 @@ npm -v
 npm install
 ```
 
-## Développement
+## Development
 
 ```bash
 npm run dev
 ```
 
-## Livrable 1
+## Delivery 1
 
-Faites vos modifications aux fichiers `Home.vue`, `Navigation.vue`, `Restaurant.vue` et `User.vue`. Ajoutez votre HTML dans la balise `<template>` et votre CSS dans la balise `<style>` de chacun des components. Vous pouvez également modifier la structure de fichiers si vous désirez.
+To launch the application, run the following commands:
 
-## Livrable 2-3
+```bash
+npm install
+npm run dev
+```
 
-Libre à vous de modifier la structure des fichiers.
+Once running, open http://localhost:5174/ in your browser to view the application.
+If open by ip address, the geolocation will not work due to browser security restrictions.
+
+### Basic Application Usage
+
+#### Searching for restaurants with the search bar
+
+Enter a restaurant name into the search bar.
+You can navigate through the suggestions using the **arrow keys** and select a restaurant by pressing **Enter**.
+
+<p>
+<img src="./docs/images/searchBar.png" alt="Search Bar Preview" width="300">
+</p>
+
+#### Filtering by price or meal type
+
+You can filter restaurants by price or meal type using the filters located at the top of the `home` page.
+
+<p>
+<img src="./docs/images/searchFilter.png" alt="Filters Preview" width="500">
+</p>
+
+#### Accessing the user profile page
+
+To go to the current user's profile page, click on the profile image in the navigation bar and select `user profile`.
+
+<p>
+<img src="./docs/images/userMenu.png" alt="User Menu Preview" width="200">
+</p>
+
+#### Accessing the Restaurant Page
+
+To go to a restaurant's page, you can search for a restaurant in the search bar or click on one on the home page.
+
+On the restaurant's page, you will see the map. You can get directions from your current location by clicking on **Get directions**.
+
+### Frameworks and Libraries Used
+
+- **axios**: 1.13.4
+- **leaflet**: 1.9.4
+- **leaflet-routing-machine**: 3.2.12
+- **lucide-vue-next**: 0.563.0
+- **daisyui**: 5.5.14
+- **tailwindcss**: 4.1.18
 
 ## Notes
-
-### ESLint
-
-ESLint est configuré afin de respecter un certain standard de code à travers votre équipe. Il est basé sur la configuration de Prettier. qui rassemble les règles de base populaires. Libre à vous de modifier cette configuration.
