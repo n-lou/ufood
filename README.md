@@ -1,19 +1,19 @@
 # vue-starter
 
-Kit de départ préconfiguré utilisant [create-vue](https://github.com/vuejs/create-vue/), [ESLint](https://eslint.org/) avec [Prettier](https://prettier.io/) et [Vitest](https://vitest.dev/).
+A pre-configured starter kit using [create-vue](https://github.com/vuejs/create-vue/), [ESLint](https://eslint.org/) with [Prettier](https://prettier.io/), and [Vitest](https://vitest.dev/).
 
-## Prérequis
+## Prerequisites
 
 - Git [Windows](http://www.git-scm.com/book/en/Getting-Started-Installing-Git#Installing-on-Windows), [Mac](http://www.git-scm.com/book/en/Getting-Started-Installing-Git#Installing-on-Mac), [Linux](http://www.git-scm.com/book/en/Getting-Started-Installing-Git#Installing-on-Linux)
-- [Node.js](https://nodejs.org/en/) (version LTS recommandée)
+- [Node.js](https://nodejs.org/en/) (LTS version recommended)
 
-Vérifier que Node est installé avec la commande :
+Verify that Node is installed by running:
 
 ```bash
 node -v
 ```
 
-Vérifier que Node est installé avec la commande:
+Verify that npm is installed by running:
 
 ```bash
 npm -v
@@ -25,63 +25,64 @@ npm -v
 npm install
 ```
 
-## Développement
+## Development
 
 ```bash
 npm run dev
 ```
 
-## Livrable 1
+## Delivery 1
 
-Pour lancer l'application, il faut exécuter la commande suivante :
+To launch the application, run the following commands:
 
 ```bash
 npm install
 npm run dev
 ```
 
-Une fois exécuté, il faut aller sur http://localhost:5174/ dans votre navigateur pour voir l'application.
+Once running, open http://localhost:5174/ in your browser to view the application.
+If open by ip address, the geolocation will not work due to browser security restrictions.
 
-### Utilisation de base de l'application
+### Basic Application Usage
 
-#### Chercher des restaurants avec la barre de recherche
+#### Searching for restaurants with the search bar
 
-Saisir le nom d'un restaurant dans la barre de recherche.
-Il est possible de naviguer dans les suggestions avec les flèches du clavier et de valider avec la touche "Entrée".
-
-<p>
-  <img src="./docs/images/searchBar.png" alt="Logo" width="300">
-</p>
-
-#### Rechercher par prix ou type de repas
-
-Il est possible de filtrer les restaurants par prix ou type de repas en utilisant les filtres situés en haut sur la page `home`.
+Enter a restaurant name into the search bar.
+You can navigate through the suggestions using the **arrow keys** and select a restaurant by pressing **Enter**.
 
 <p>
-  <img src="./docs/images/searchFilter.png" alt="Logo" width="500">
+<img src="./docs/images/searchBar.png" alt="Search Bar Preview" width="300">
 </p>
 
-#### Accéder à la page du profil utilisateur
+#### Filtering by price or meal type
 
-Pour se rendre à la page de profil de l'utilisateur courrant, il suffit de cliquer sur l'image de profil dans la barre de menu et sélectionner `user profile`.
+You can filter restaurants by price or meal type using the filters located at the top of the `home` page.
 
 <p>
-  <img src="./docs/images/userMenu.png" alt="Logo" width="200">
+<img src="./docs/images/searchFilter.png" alt="Filters Preview" width="500">
 </p>
 
-#### Accéder à la page d'un restaurant
+#### Accessing the user profile page
 
-Pour vous rendre sur la page d'un restaurant, vous pouvez effectuer une recherche dans la barre de recherche ou cliquer sur l'un des restaurants de la page d'accueil.
+To go to the current user's profile page, click on the profile image in the navigation bar and select `user profile`.
 
-Sur la page du restaurant, vous verrez la carte. Vous pouvez obtenir l'itinéraire à partir de votre position actuelle en cliquant sur **Get directions**.
+<p>
+<img src="./docs/images/userMenu.png" alt="User Menu Preview" width="200">
+</p>
 
-### Framework et librairies utilisées
+#### Accessing the Restaurant Page
 
-- axios : 1.13.4
-- leaflet : 1.9.4
-- leaflet-routing-machine : 3.2.12
-- lucide-vue-next : 0.563.0
-- daisyui : 5.5.14
-- tailwindcss : 4.1.18
+To go to a restaurant's page, you can search for a restaurant in the search bar or click on one on the home page.
+
+On the restaurant's page, you will see the map. You can get directions from your current location by clicking on **Get directions**.
+
+### Frameworks and Libraries Used
+
+- **axios**: 1.13.4
+- **leaflet**: 1.9.4
+- **leaflet-routing-machine**: 3.2.12
+- **lucide-vue-next**: 0.563.0
+- **daisyui**: 5.5.14
+- **tailwindcss**: 4.1.18
 
 ## Notes
