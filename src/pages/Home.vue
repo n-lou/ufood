@@ -35,37 +35,40 @@
 </template>
 
 <script setup>
-import { onMounted, ref, watch } from 'vue'
-import restaurantsData from '@/data/restaurants.json'
+import { onMounted, ref, computed } from 'vue'
 import RestaurantCard from '@/components/restaurant/RestaurantCard.vue'
+import { getRestaurants } from '@/services/restaurants.service.js'
 
-const restaurants = restaurantsData.items ?? []
-const restaurantsList = ref(restaurants)
+const restaurants = ref([])
+const loadingRestaurants = ref(true)
 
 const price = ref('')
 const foodType = ref('')
 
-watch(price, (priceOptionSelected) => {
-  if (!priceOptionSelected) {
-    loadHome()
-    return
+const loadRestaurantsData = async () => {
+  try {
+    loadingRestaurants.value = true
+    const response = await getRestaurants({ limit: 200 })
+    restaurants.value = response.data.items
+  } catch (error) {
+    console.error('Failed to load restaurants:', error)
+  } finally {
+    loadingRestaurants.value = false
   }
-  restaurantsList.value = restaurants.filter((item) => item.price_range === priceOptionSelected)
-})
-watch(foodType, (foodTypeOptionSelected) => {
-  if (!foodTypeOptionSelected) {
-    loadHome()
-    return
-  }
-  restaurantsList.value = restaurants.filter((item) =>
-    item.genres.some((g) => g === foodTypeOptionSelected),
-  )
-})
-onMounted(() => {
-  loadHome()
+}
+
+const restaurantsList = computed(() => {
+  return restaurants.value.filter((item) => {
+    const matchPrice = price.value ? item.price_range === price.value : true
+
+    const matchFood = foodType.value ? item.genres.includes(foodType.value) : true
+
+    return matchPrice && matchFood
+  })
 })
 
-const loadHome = () => {
+onMounted(async () => {
+  loadRestaurantsData()
   restaurantsList.value = restaurants
-}
+})
 </script>
