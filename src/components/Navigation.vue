@@ -1,5 +1,5 @@
 <template>
-  <nav class="bg-base-200 text-primary">
+  <nav v-if="!route.meta.hideNavbar" class="bg-base-200 text-primary">
     <div class="navbar bg-base-200 shadow-sm gap-6 inset-0">
       <div class="logo w-15 h-15 m-1 cursor-pointer" @click="router.push('/')">
         <img src="../assets/ufood.svg" alt="logo" />
@@ -81,12 +81,13 @@
 
 <script setup>
 import { ref, computed, watch } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import restaurantsData from '@/data/restaurants.json'
 import { User } from 'lucide-vue-next'
 
 const userImg = ref('https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp')
 const router = useRouter()
+const route = useRoute()
 const searchQuery = ref('')
 const searchFocused = ref(false)
 const restaurants = restaurantsData.items ?? []
@@ -139,6 +140,6 @@ const login = () => {
 
 const logout = () => {
   isLogin.value = false
-  router.push({ name: 'Home' })
+  router.push({ name: 'Login' })
 }
 </script>

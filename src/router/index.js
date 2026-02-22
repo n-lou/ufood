@@ -2,6 +2,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 import Home from '../pages/Home.vue'
 import Restaurant from '../pages/Restaurant.vue'
 import User from '../pages/User.vue'
+import Login from '../pages/Login.vue'
 
 const routes = [
   {
@@ -30,6 +31,12 @@ const routes = [
     path: '/user',
     name: 'User',
     component: User,
+  },
+  {
+    path: '/login',
+    name: 'Login',
+    component: Login,
+    meta: { hideNavbar: true },
   },
 ]
 
