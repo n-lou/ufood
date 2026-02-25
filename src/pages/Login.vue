@@ -20,8 +20,16 @@
         Please enter your name.
       </span>
 
+      <div v-if="isSignupSuccess" class="alert alert-success py-2 px-4 mb-4 shadow-md">
+        <div class="flex items-center gap-2">
+          <CircleCheck :size="50" />
+          <span class="text-sm font-medium"
+            >Account created successfully! Please log in to continue.</span
+          >
+        </div>
+      </div>
+
       <input
-        autocomplete="e-mail"
         class="input"
         :class="{ 'input-error': !isEmailValid }"
         placeholder="Email"
@@ -85,7 +93,7 @@
 
       <p class="text-sm text-gray-500 mt-2">
         {{ subText }}
-        <a @click="switchRegister()" href="#" class="text-primary hover:underline">
+        <a @click="switchSignUp()" href="#" class="text-primary hover:underline">
           {{ linkBtnText }}</a
         >
       </p>
@@ -102,6 +110,7 @@ import { ref, computed } from 'vue'
 import { login, signup } from '@/services/auth.service.js'
 import { useRouter } from 'vue-router'
 import Cookies from 'js-cookie'
+import { CircleCheck } from 'lucide-vue-next'
 
 //Router instance for navigation after login/signup
 const router = useRouter()
@@ -130,6 +139,7 @@ const isPasswordConfirmValid = ref(true)
 const isNameValid = ref(true)
 const isLoginError = ref(false)
 const isSignupError = ref(false)
+const isSignupSuccess = ref(false)
 
 //Loading state for login/signup process
 const isLoading = ref(false)
@@ -166,7 +176,7 @@ const validateName = () => {
 }
 
 // Function to switch between login and signup modes
-const switchRegister = () => {
+const switchSignUp = () => {
   isLogin.value = !isLogin.value
   form.value = { name: '', email: '', password: '', passwordConfirm: '' }
   isEmailValid.value = true
@@ -209,8 +219,7 @@ const handleLogin = async () => {
     const response = await login(form.value)
     isLoginError.value = false
     setTokenAndRedirect(response.data.token)
-  } catch (error) {
-    console.error('Login failed:', error)
+  } catch {
     isLoginError.value = true
   } finally {
     isLoading.value = false
@@ -220,11 +229,11 @@ const handleLogin = async () => {
 const handleSignup = async () => {
   try {
     isLoading.value = true
-    const response = await signup(form.value)
+    await signup(form.value)
     isSignupError.value = false
-    setTokenAndRedirect(response.data.token)
-  } catch (error) {
-    console.error('Signup failed:', error)
+    isSignupSuccess.value = true
+    switchSignUp()
+  } catch {
     isSignupError.value = true
   } finally {
     isLoading.value = false
