@@ -5,9 +5,6 @@
     <fieldset class="fieldset bg-base-200 border-base-300 rounded-box w-xs border p-4">
       <legend class="fieldset-legend">{{ legendText }}</legend>
 
-      <label class="label">
-        <span class="label-text" :class="{ 'text-error': !isNameValid }">Name</span>
-      </label>
       <input
         v-if="!isLogin"
         type="text"
@@ -21,9 +18,6 @@
         <span class="label-text-alt text-error font-semibold"> Please enter your name. </span>
       </label>
 
-      <label class="label">
-        <span class="label-text" :class="{ 'text-error': !isEmailValid }">Email Address</span>
-      </label>
       <input
         type="email"
         class="input"
@@ -37,25 +31,33 @@
         </span>
       </label>
 
-      <label class="label">
-        <span class="label-text" :class="{ 'text-error': !isPasswordValid }">Password</span>
-      </label>
       <input
         type="password"
         class="input"
-        :class="{ 'input-error': !isPasswordValid }"
+        :class="{ 'input-error': !isPasswordValid || !isPasswordConfirmValid }"
         placeholder="Password"
         v-model="form.password"
       />
-      <label v-if="!isPasswordValid" class="label">
+
+      <input
+        v-if="!isLogin"
+        type="password"
+        class="input"
+        :class="{ 'input-error': !isPasswordValid || !isPasswordConfirmValid }"
+        placeholder="Confirm your password"
+        v-model="form.passwordConfirm"
+      />
+      <label v-if="!isPasswordValid && isLogin" class="label">
         <span class="label-text-alt text-error font-semibold"> Please enter your password. </span>
       </label>
-      <label v-if="!isPasswordValid" class="label">
+      <label v-if="!isPasswordValid && !isLogin" class="label">
         <span class="label-text-alt text-error font-semibold">
           Password must be at least 8 characters long.
         </span>
       </label>
-      <p v-if="!isLogin" class="text-xs text-gray-500 mt-1"></p>
+      <label v-if="!isPasswordConfirmValid" class="label">
+        <span class="label-text-alt text-error font-semibold"> Passwords do not match. </span>
+      </label>
 
       <button class="btn btn-primary w-full mt-4" @click="formSubmit">{{ btnText }}</button>
 
@@ -93,10 +95,13 @@ const subText = computed(() =>
   isLogin.value ? "Don't have an account? " : 'Already have an account? ',
 )
 
+//Validation states
 const isEmailValid = ref(true)
 const isPasswordValid = ref(true)
+const isPasswordConfirmValid = ref(true)
 const isNameValid = ref(true)
 
+//Form data
 const form = ref({
   name: '',
   email: '',
@@ -110,7 +115,16 @@ const validateEmail = () => {
 }
 
 const validatePassword = () => {
-  isPasswordValid.value = form.value.password.trim() !== ''
+  if (isLogin.value) {
+    isPasswordValid.value = form.value.password.trim() !== ''
+  } else {
+    isPasswordValid.value = form.value.password.trim() !== '' && form.value.password.length >= 8
+  }
+}
+
+const validatePasswordConfirm = () => {
+  isPasswordConfirmValid.value =
+    form.value.password.trim() !== '' && form.value.password === form.value.passwordConfirm
 }
 
 const validateName = () => {
@@ -120,9 +134,10 @@ const validateName = () => {
 const switchRegister = () => {
   isLogin.value = !isLogin.value
   // Reset form and validation states when switching
-  form.value = { name: '', email: '', password: '' }
+  form.value = { name: '', email: '', password: '', passwordConfirm: '' }
   isEmailValid.value = true
   isPasswordValid.value = true
+  isPasswordConfirmValid.value = true
   isNameValid.value = true
 }
 
@@ -130,11 +145,24 @@ const formSubmit = () => {
   validateEmail()
   validatePassword()
   if (isLogin.value) {
-    // Handle login logic
-    console.log('Logging in with', form.value)
+    if (isEmailValid.value && isPasswordValid.value) {
+      // Proceed with login
+      console.log('Logging in with', form.value)
+    }
   } else {
+    if (isPasswordValid.value) {
+      validatePasswordConfirm()
+    }
     validateName()
-    console.log('Signing up with', form.value)
+    if (
+      isEmailValid.value &&
+      isPasswordValid.value &&
+      isPasswordConfirmValid.value &&
+      isNameValid.value
+    ) {
+      // Proceed with signup
+      console.log('Signing up with', form.value)
+    }
   }
 }
 </script>
