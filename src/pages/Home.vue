@@ -69,6 +69,5 @@ const restaurantsList = computed(() => {
 
 onMounted(async () => {
   loadRestaurantsData()
-  restaurantsList.value = restaurants
 })
 </script>

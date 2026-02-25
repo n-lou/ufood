@@ -11,31 +11,30 @@
       <input
         v-if="!isLogin"
         type="text"
-        required
         class="input"
         :class="{ 'input-error': !isNameValid }"
         placeholder="Name"
         v-model="form.name"
       />
-      <label v-if="!isNameValid" class="label">
-        <span class="label-text-alt text-error font-semibold"> Please enter your name. </span>
-      </label>
+      <span v-if="!isNameValid" class="label label-text-alt text-error font-semibold">
+        Please enter your name.
+      </span>
 
       <input
-        type="email"
+        autocomplete="e-mail"
         class="input"
         :class="{ 'input-error': !isEmailValid }"
         placeholder="Email"
         v-model="form.email"
       />
-      <label v-if="!isEmailValid" class="label">
-        <span class="label-text-alt text-error font-semibold">
-          Please enter a valid email address.
-        </span>
-      </label>
+      <span v-if="!isEmailValid" class="labal label-text-alt text-error font-semibold">
+        Please enter a valid email address.
+      </span>
 
       <input
         type="password"
+        id="password"
+        name="password"
         class="input"
         :class="{ 'input-error': !isPasswordValid || !isPasswordConfirmValid }"
         placeholder="Password"
@@ -45,30 +44,42 @@
       <input
         v-if="!isLogin"
         type="password"
+        id="passwordConfirm"
         class="input"
         :class="{ 'input-error': !isPasswordValid || !isPasswordConfirmValid }"
         placeholder="Confirm your password"
         v-model="form.passwordConfirm"
       />
-      <label v-if="!isPasswordValid && isLogin" class="label">
-        <span class="label-text-alt text-error font-semibold"> Please enter your password. </span>
-      </label>
-      <label v-if="!isPasswordValid && !isLogin" class="label">
-        <span class="label-text-alt text-error font-semibold">
-          Password must be at least 8 characters long.
-        </span>
-      </label>
-      <label v-if="!isPasswordConfirmValid" class="label">
-        <span class="label-text-alt text-error font-semibold"> Passwords do not match. </span>
-      </label>
-      <label v-if="isLoginError" class="label">
-        <span class="label-text-alt text-error font-semibold"> Invalid email or password. </span>
-      </label>
-      <label v-if="isSignupError" class="label">
-        <span class="label-text-alt text-error font-semibold">
-          Email already in use or server error. Please try again.
-        </span>
-      </label>
+      <!-- Error message for empty password -->
+      <span
+        v-if="!isPasswordValid && isLogin"
+        class="label label-text-alt text-error font-semibold"
+      >
+        Please enter your password.
+      </span>
+
+      <!-- Error message for password too short -->
+      <span
+        v-if="!isPasswordValid && !isLogin"
+        class="label label-text-alt text-error font-semibold"
+      >
+        Password must be at least 8 characters long.
+      </span>
+
+      <!-- Error message for passwords don't match -->
+      <span v-if="!isPasswordConfirmValid" class="label label-text-alt text-error font-semibold">
+        Passwords do not match.
+      </span>
+
+      <!-- Error message for login failure -->
+      <span v-if="isLoginError" class="label label-text-alt text-error font-semibold">
+        Invalid email or password.
+      </span>
+
+      <!-- Error message for sign up failure -->
+      <span v-if="isSignupError" class="label label-text-alt text-error font-semibold">
+        Email already in use or server error. Please try again.
+      </span>
 
       <button class="btn btn-primary w-full mt-4" @click="formSubmit">{{ btnText }}</button>
 
@@ -90,6 +101,7 @@
 import { ref, computed } from 'vue'
 import { login, signup } from '@/services/auth.service.js'
 import { useRouter } from 'vue-router'
+import Cookies from 'js-cookie'
 
 //Router instance for navigation after login/signup
 const router = useRouter()
@@ -196,8 +208,7 @@ const handleLogin = async () => {
     isLoading.value = true
     const response = await login(form.value)
     isLoginError.value = false
-    console.log('Login successful:', response.data)
-    router.push({ name: 'Home' })
+    setTokenAndRedirect(response.data.token)
   } catch (error) {
     console.error('Login failed:', error)
     isLoginError.value = true
@@ -211,13 +222,18 @@ const handleSignup = async () => {
     isLoading.value = true
     const response = await signup(form.value)
     isSignupError.value = false
-    console.log('Signup successful:', response.data)
-    router.push({ name: 'Home' })
+    setTokenAndRedirect(response.data.token)
   } catch (error) {
     console.error('Signup failed:', error)
     isSignupError.value = true
   } finally {
     isLoading.value = false
   }
+}
+
+//Function to add token to cookies and redirect to home page after successful login/signup
+const setTokenAndRedirect = (token) => {
+  Cookies.set('auth_token', token, { expires: 7, sameSite: 'strict' })
+  router.push({ name: 'Home' })
 }
 </script>

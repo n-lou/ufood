@@ -1,7 +1,7 @@
 <template>
   <div>
     <Navigation></Navigation>
-    <router-view class="bg-base-100 p-3"></router-view>
+    <router-view></router-view>
   </div>
 </template>
 
