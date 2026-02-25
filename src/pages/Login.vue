@@ -2,7 +2,10 @@
   <div class="flex flex-col items-center justify-center h-screen gap-6">
     <img src="@/assets/ufood.svg" alt="Logo" class="w-40 h-40 object-contain" />
     <p class="text-lg text-gray-600">{{ subtitle }}</p>
-    <fieldset class="fieldset bg-base-200 border-base-300 rounded-box w-xs border p-4">
+    <fieldset
+      class="fieldset bg-base-200 border-base-300 rounded-box w-xs border p-4"
+      :disabled="isLoading"
+    >
       <legend class="fieldset-legend">{{ legendText }}</legend>
 
       <input
@@ -58,6 +61,14 @@
       <label v-if="!isPasswordConfirmValid" class="label">
         <span class="label-text-alt text-error font-semibold"> Passwords do not match. </span>
       </label>
+      <label v-if="isLoginError" class="label">
+        <span class="label-text-alt text-error font-semibold"> Invalid email or password. </span>
+      </label>
+      <label v-if="isSignupError" class="label">
+        <span class="label-text-alt text-error font-semibold">
+          Email already in use or server error. Please try again.
+        </span>
+      </label>
 
       <button class="btn btn-primary w-full mt-4" @click="formSubmit">{{ btnText }}</button>
 
@@ -77,6 +88,11 @@
 
 <script setup>
 import { ref, computed } from 'vue'
+import { login, signup } from '@/services/auth.service.js'
+import { useRouter } from 'vue-router'
+
+//Router instance for navigation after login/signup
+const router = useRouter()
 
 //State to toggle between login and signup
 const isLogin = ref(true)
@@ -100,6 +116,11 @@ const isEmailValid = ref(true)
 const isPasswordValid = ref(true)
 const isPasswordConfirmValid = ref(true)
 const isNameValid = ref(true)
+const isLoginError = ref(false)
+const isSignupError = ref(false)
+
+//Loading state for login/signup process
+const isLoading = ref(false)
 
 //Form data
 const form = ref({
@@ -109,6 +130,7 @@ const form = ref({
   passwordConfirm: '',
 })
 
+//Validation functions
 const validateEmail = () => {
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
   isEmailValid.value = emailRegex.test(form.value.email)
@@ -131,23 +153,26 @@ const validateName = () => {
   isNameValid.value = form.value.name.trim() !== ''
 }
 
+// Function to switch between login and signup modes
 const switchRegister = () => {
   isLogin.value = !isLogin.value
-  // Reset form and validation states when switching
   form.value = { name: '', email: '', password: '', passwordConfirm: '' }
   isEmailValid.value = true
   isPasswordValid.value = true
   isPasswordConfirmValid.value = true
   isNameValid.value = true
+
+  isLoginError.value = false
+  isSignupError.value = false
 }
 
+// Function to handle form submission for both login and signup
 const formSubmit = () => {
   validateEmail()
   validatePassword()
   if (isLogin.value) {
     if (isEmailValid.value && isPasswordValid.value) {
-      // Proceed with login
-      console.log('Logging in with', form.value)
+      handleLogin()
     }
   } else {
     if (isPasswordValid.value) {
@@ -160,9 +185,39 @@ const formSubmit = () => {
       isPasswordConfirmValid.value &&
       isNameValid.value
     ) {
-      // Proceed with signup
-      console.log('Signing up with', form.value)
+      handleSignup()
     }
+  }
+}
+
+// Functions to handle login and signup processes
+const handleLogin = async () => {
+  try {
+    isLoading.value = true
+    const response = await login(form.value)
+    isLoginError.value = false
+    console.log('Login successful:', response.data)
+    router.push({ name: 'Home' })
+  } catch (error) {
+    console.error('Login failed:', error)
+    isLoginError.value = true
+  } finally {
+    isLoading.value = false
+  }
+}
+
+const handleSignup = async () => {
+  try {
+    isLoading.value = true
+    const response = await signup(form.value)
+    isSignupError.value = false
+    console.log('Signup successful:', response.data)
+    router.push({ name: 'Home' })
+  } catch (error) {
+    console.error('Signup failed:', error)
+    isSignupError.value = true
+  } finally {
+    isLoading.value = false
   }
 }
 </script>
