@@ -97,10 +97,10 @@
           {{ linkBtnText }}</a
         >
       </p>
-      <p v-if="isLogin" class="text-sm text-gray-500 mt-1">
+      <!-- <p v-if="isLogin" class="text-sm text-gray-500 mt-1">
         Just browsing?
         <RouterLink to="/" class="text-primary hover:underline">Continue as guest</RouterLink>
-      </p>
+      </p> -->
     </fieldset>
   </div>
 </template>
