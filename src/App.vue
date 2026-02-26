@@ -19,7 +19,6 @@ import { ref } from 'vue'
 const isLoading = ref(true)
 
 onMounted(async () => {
-  console.log('App mounted, checking for token...')
   const token = Cookies.get('token')
   if (token) {
     try {

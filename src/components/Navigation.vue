@@ -55,7 +55,7 @@
           </div>
           <ul
             tabindex="-1"
-            class="menu menu-sm dropdown-content bg-base-200 rounded-box z-1 mt-3 w-52 p-2 border border-primary"
+            class="menu menu-sm dropdown-content bg-base-200 rounded-box z-1 mt-3 w-52 p-2 border"
           >
             <li class="px-4 py-3 pointer-events-none">
               <div class="flex flex-col p-0">
@@ -66,7 +66,9 @@
             <div class="divider my-0 h-0" />
 
             <li>
-              <router-link class="justify-between" to="/user"> User Profile </router-link>
+              <RouterLink class="justify-between" to="/user" @click="closeMenu()">
+                User Profile
+              </RouterLink>
             </li>
             <li>
               <a @click="handleLogout">Logout</a>
@@ -93,7 +95,7 @@ const searchQuery = ref('')
 const searchFocused = ref(false)
 const restaurants = restaurantsData.items ?? []
 
-let selectIndex = ref(-1)
+const selectIndex = ref(-1)
 
 watch(searchQuery, () => {
   selectIndex.value = -1
@@ -135,5 +137,9 @@ const handleLogout = () => {
   userStore.clearUser()
   Cookies.remove('token')
   router.push({ name: 'Login' })
+}
+
+const closeMenu = () => {
+  document.activeElement?.blur()
 }
 </script>
