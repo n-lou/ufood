@@ -4,8 +4,10 @@ import restaurantsJSON from '../data/restaurants.json'
 import user from '../data/user.json'
 import { RouterLink } from 'vue-router'
 import RestaurantCard from '@/components/restaurant/RestaurantCard.vue'
+import FavoritesManager from '@/components/favorites/FavoritesManager.vue'
 
 const restaurants = ref(restaurantsJSON.items.slice(0, 3))
+const favorites = ref(user.favorites ?? [])
 </script>
 <template>
   <div class="bg-base-100 text-base-content main-page">
@@ -23,6 +25,9 @@ const restaurants = ref(restaurantsJSON.items.slice(0, 3))
         <span class="text-2xl text-wrap min-w-0 w-fit break-all">{{ user.name }}</span>
       </div>
       <div class="font-semibold w-fit text-right flex items-center">{{ user.rating }}pts</div>
+    </div>
+    <div class="user-profile">
+      <FavoritesManager v-model:favorites="favorites" />
     </div>
     <div class="divider divider-vertical divider-primary"></div>
     <div
