@@ -18,3 +18,8 @@ export function signup(formData) {
   }
   return secureApi.post('/signup', body)
 }
+
+//Get user info by token
+export function getUserInfo() {
+  return secureApi.get('/tokenInfo')
+}

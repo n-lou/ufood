@@ -44,3 +44,15 @@ export const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes,
 })
+
+// router.beforeEach((to, from, next) => {
+//   const isLoggedIn = !!Cookies.get('token')
+
+//   if (to.path === '/login' && isLoggedIn) {
+//     next({ name: 'home' }) // Redirect to home
+//   } else {
+//     next()
+//   }
+// })
+
+export default router

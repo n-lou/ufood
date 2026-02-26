@@ -111,6 +111,7 @@ import { login, signup } from '@/services/auth.service.js'
 import { useRouter } from 'vue-router'
 import Cookies from 'js-cookie'
 import { CircleCheck } from 'lucide-vue-next'
+import { userStore } from '@/stores/userStore'
 
 //Router instance for navigation after login/signup
 const router = useRouter()
@@ -218,7 +219,9 @@ const handleLogin = async () => {
     isLoading.value = true
     const response = await login(form.value)
     isLoginError.value = false
-    setTokenAndRedirect(response.data.token)
+    Cookies.set('token', response.data.token, { expires: 7, sameSite: 'strict' })
+    userStore.setUser(response.data)
+    router.push({ name: 'Home' })
   } catch {
     isLoginError.value = true
   } finally {
@@ -238,11 +241,5 @@ const handleSignup = async () => {
   } finally {
     isLoading.value = false
   }
-}
-
-//Function to add token to cookies and redirect to home page after successful login/signup
-const setTokenAndRedirect = (token) => {
-  Cookies.set('auth_token', token, { expires: 7, sameSite: 'strict' })
-  router.push({ name: 'Home' })
 }
 </script>
