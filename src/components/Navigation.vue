@@ -71,7 +71,7 @@
               </RouterLink>
             </li>
             <li>
-              <a @click="handleLogout">Logout</a>
+              <a @click="handleLogout">Log out</a>
             </li>
           </ul>
         </div>

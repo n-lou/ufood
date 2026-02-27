@@ -5,26 +5,7 @@ import { userStore } from '@/stores/userStore'
 
 const baseURL = 'https://ufoodapi.herokuapp.com'
 
-export const unsecureApi = axios.create({
-  baseURL: baseURL + '/unsecure',
-  timeout: 10000,
-  headers: {
-    'Content-Type': 'application/json',
-  },
-})
-
-unsecureApi.interceptors.response.use(
-  (response) => response,
-  (error) => {
-    if (error.response?.status === 401) {
-      // ex: redirection login
-      console.error('Non authorisé')
-    }
-    return Promise.reject(error)
-  },
-)
-
-export const secureApi = axios.create({
+export const api = axios.create({
   baseURL: baseURL,
   timeout: 10000,
   headers: {
@@ -32,7 +13,7 @@ export const secureApi = axios.create({
   },
 })
 
-secureApi.interceptors.request.use(
+api.interceptors.request.use(
   (config) => {
     const token = Cookies.get('token')
     if (token) {
@@ -43,7 +24,7 @@ secureApi.interceptors.request.use(
   (error) => Promise.reject(error),
 )
 
-secureApi.interceptors.response.use(
+api.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response?.status === 401) {

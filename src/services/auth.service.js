@@ -1,4 +1,4 @@
-import { secureApi } from './api'
+import { api } from './api'
 
 //Login
 export function login(formData) {
@@ -6,20 +6,20 @@ export function login(formData) {
     email: formData.email,
     password: formData.password,
   }
-  return secureApi.post('/login', body)
+  return api.post('/login', body)
 }
 
-//Signup
-export function signup(formData) {
+//Register
+export function register(formData) {
   const body = {
     name: formData.name,
     email: formData.email,
     password: formData.password,
   }
-  return secureApi.post('/signup', body)
+  return api.post('/signup', body)
 }
 
 //Get user info by token
 export function getUserInfo() {
-  return secureApi.get('/tokenInfo')
+  return api.get('/tokenInfo')
 }
