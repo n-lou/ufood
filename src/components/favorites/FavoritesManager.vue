@@ -1,14 +1,27 @@
 <script setup>
-import { computed, ref } from 'vue'
+import { ref, onMounted, nextTick } from 'vue'
 import FavoritesGroup from '@/components/favorites/FavoritesGroup.vue'
-
-const props = defineProps({
-  favorites: { type: Array, default: () => [] },
-})
+import { FavoritesController } from '@/services/apiFavorites.js'
+import user from '@/data/user.json'
+import { getRestaurant } from '@/services/restaurants.service.js'
 
 const emit = defineEmits(['update:favorites'])
 
-const favorites = computed(() => props.favorites)
+const favorites = ref([])
+
+onMounted(async () => {
+  const data = await FavoritesController.getFavorites(user.id)
+  if (data && data.items) {
+    favorites.value = data.items
+      .filter((item) => String(item.owner?.id) === String(user.id))
+      .map((item) => ({
+        id: item.id,
+        title: item.name || 'Untitled List',
+        restaurants: item.restaurants ?? [],
+      }))
+    emit('update:favorites', favorites.value)
+  }
+})
 
 const createModalRef = ref(null)
 const newFavoriteName = ref('')
@@ -18,23 +31,62 @@ const openCreateModal = () => {
   createModalRef.value.showModal()
 }
 
-const confirmCreate = () => {
+const confirmCreate = async () => {
   if (newFavoriteName.value.trim()) {
-    const newList = [
-      ...(props.favorites || []),
-      { title: newFavoriteName.value.trim(), restaurants: [] },
-    ]
-    emit('update:favorites', newList)
-    createModalRef.value.close()
+    try {
+      const newListFromApi = await FavoritesController.createFavorites(
+        newFavoriteName.value.trim(),
+        user.email,
+      )
+
+      if (newListFromApi) {
+        const newEntry = {
+          id: newListFromApi.id,
+          title: newListFromApi.name,
+          restaurants: newListFromApi.restaurants ?? [],
+        }
+        favorites.value = [...favorites.value, newEntry]
+        emit('update:favorites', favorites.value)
+        createModalRef.value.close()
+      }
+    } catch (error) {
+      console.error('Error on favorites creation:', error)
+      alert('Impossible to create the list, please try again later.')
+    }
   }
 }
 
 const listModalRef = ref(null)
 const selectedGroup = ref(null)
 
-const openListModal = (favorite) => {
-  selectedGroup.value = favorite
-  listModalRef.value.showModal()
+const openListModal = async (favorite) => {
+  selectedGroup.value = null
+
+  const fullList = await FavoritesController.getFavoriteID(favorite.id)
+
+  if (fullList) {
+    const restaurantDetails = await Promise.all(
+      (fullList.restaurants ?? []).map(async (r) => {
+        try {
+          const res = await getRestaurant(r.id)
+          return res.data
+        } catch {
+          return r
+        }
+      }),
+    )
+
+    selectedGroup.value = {
+      id: fullList.id,
+      title: fullList.name,
+      restaurants: restaurantDetails,
+    }
+  } else {
+    selectedGroup.value = favorite
+  }
+
+  await nextTick()
+  listModalRef.value?.showModal()
 }
 </script>
 
@@ -81,7 +133,7 @@ const openListModal = (favorite) => {
       <form method="dialog" class="flex justify-end">
         <button class="btn btn-ghost btn-sm">✕</button>
       </form>
-      <FavoritesGroup :group="selectedGroup" />
+      <FavoritesGroup v-if="selectedGroup" :group="selectedGroup" />
     </div>
     <form method="dialog" class="modal-backdrop">
       <button>close</button>

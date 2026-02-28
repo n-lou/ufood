@@ -7,7 +7,6 @@ import RestaurantCard from '@/components/restaurant/RestaurantCard.vue'
 import FavoritesManager from '@/components/favorites/FavoritesManager.vue'
 
 const restaurants = ref(restaurantsJSON.items.slice(0, 3))
-const favorites = ref(user.favorites ?? [])
 </script>
 <template>
   <div class="bg-base-100 text-base-content main-page">
@@ -27,7 +26,7 @@ const favorites = ref(user.favorites ?? [])
       <div class="font-semibold w-fit text-right flex items-center">{{ user.rating }}pts</div>
     </div>
     <div class="user-profile">
-      <FavoritesManager v-model:favorites="favorites" />
+      <FavoritesManager />
     </div>
     <div class="divider divider-vertical divider-primary"></div>
     <div
