@@ -74,7 +74,6 @@
         <Utensils class="text-primary" />
       </span>
     </div>
-    <ModalAddVisit :isAddVisitModalOpen="isAddVisitModalOpen" @close="closeAddVisitModal" />
   </div>
 </template>
 
@@ -82,7 +81,6 @@
 import { Utensils } from 'lucide-vue-next'
 import { ref, onMounted } from 'vue'
 import { getRestaurantVisits } from '@/services/visits.service.js'
-import ModalAddVisit from '@/components/restaurant/modalAddVisit.vue'
 
 const autoScrollSpeed = 100 // pixels per second
 const edgeDelay = 1 // seconds
@@ -135,20 +133,18 @@ const props = defineProps({
 })
 
 const totalVisits = ref(0)
+const emit = defineEmits(['openAddVisitModal'])
+
+const openAddVisitModal = () => {
+  emit('openAddVisitModal', {
+    restaurantId: props.restaurant.id,
+    restaurantName: props.restaurant.name,
+  })
+}
 
 const loadTotalVisits = async () => {
   const response = await getRestaurantVisits(props.restaurant.id)
   totalVisits.value = response.data.total
-}
-
-const isAddVisitModalOpen = ref(false)
-
-const openAddVisitModal = () => {
-  isAddVisitModalOpen.value = true
-}
-
-const closeAddVisitModal = () => {
-  isAddVisitModalOpen.value = false
 }
 
 onMounted(() => {

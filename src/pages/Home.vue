@@ -29,10 +29,21 @@
         class="restaurant-container grid gap-4 grid-cols-[repeat(auto-fit,minmax(16rem,max-content))] justify-center w-full"
       >
         <div v-for="restaurant in restaurantsList" :key="restaurant.id">
-          <RestaurantCard :restaurant="restaurant" :key="restaurant.id" />
+          <RestaurantCard
+            :restaurant="restaurant"
+            :key="restaurant.id"
+            @openAddVisitModal="openAddVisitModal"
+          />
         </div>
       </div>
     </div>
+    <ModalAddVisit
+      v-if="isAddVisitModalOpen"
+      :isAddVisitModalOpen="isAddVisitModalOpen"
+      :addVisitRestaurantId="addVisitRestaurantId"
+      :addVisitRestaurantName="addVisitRestaurantName"
+      @close="closeAddVisitModal"
+    />
   </div>
 </template>
 
@@ -40,6 +51,21 @@
 import { onMounted, ref, computed } from 'vue'
 import RestaurantCard from '@/components/restaurant/RestaurantCard.vue'
 import { getRestaurants } from '@/services/restaurants.service.js'
+import ModalAddVisit from '@/components/restaurant/modalAddVisit.vue'
+
+const isAddVisitModalOpen = ref(false)
+const addVisitRestaurantId = ref(null)
+const addVisitRestaurantName = ref(null)
+
+const openAddVisitModal = (data) => {
+  isAddVisitModalOpen.value = true
+  addVisitRestaurantId.value = data.restaurantId
+  addVisitRestaurantName.value = data.restaurantName
+}
+
+const closeAddVisitModal = () => {
+  isAddVisitModalOpen.value = false
+}
 
 const restaurants = ref([])
 const loadingRestaurants = ref(true)
