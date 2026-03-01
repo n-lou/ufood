@@ -1,0 +1,94 @@
+<template>
+  <!-- MODALE AJOUTER OU MODIFIER UNE LISTE -->
+  <dialog class="modal" :class="{ 'modal-open': isAddVisitModalOpen }">
+    <div class="modal-box animate-fade-in">
+      <h2 class="text-2xl font-bold">Ajouter une visite pour {{ addVisitRestaurantName }}</h2>
+      <form>
+        <div>
+          <label for="date" class="text-primary">Date</label>
+          <input type="date" id="date" v-model="date" class="input input-bordered w-full" />
+        </div>
+        <div>
+          <label for="rating" class="text-primary">Note</label>
+          <!-- <input
+            type="number"
+            id="rating"
+            min="1"
+            max="5"
+            v-model="rating"
+            class="input input-bordered w-full"
+          /> -->
+          <div class="badge badge-lg badge-outline badge-accent flex gap-1 items-center">
+            <div class="rating rating-sm items-center">
+              <input
+                type="radio"
+                name="rating-5"
+                class="rating-hidden cursor-default pointer-events-none w-0"
+                :checked="rating === 0"
+                disabled
+              />
+
+              <input
+                v-for="n in 5"
+                :key="n"
+                :value="n"
+                v-model="rating"
+                type="radio"
+                name="rating-5"
+                class="mask mask-star bg-warning cursor-default"
+              />
+            </div>
+          </div>
+        </div>
+        <div>
+          <label for="comment" class="text-primary">Commentaire</label>
+          <input type="text" id="comment" v-model="comment" class="input input-bordered w-full" />
+        </div>
+      </form>
+      <button
+        @click="addVisit"
+        class="btn btn-primary mt-4 disabled:opacity-50 disabled:cursor-not-allowed"
+        :disabled="!date || rating === 0"
+      >
+        Ajouter
+      </button>
+
+      <div class="modal-action">
+        <button class="btn" @click="closeAddVisitModal">Fermer</button>
+      </div>
+    </div>
+  </dialog>
+</template>
+
+<script setup>
+import { ref } from 'vue'
+
+const date = ref('')
+const rating = ref(0)
+const comment = ref('')
+const emit = defineEmits(['addVisit', 'close'])
+
+/* const props =  */ defineProps({
+  isAddVisitModalOpen: {
+    type: Boolean,
+    required: true,
+  },
+  addVisitRestaurantId: {
+    type: String,
+    required: true,
+  },
+  addVisitRestaurantName: {
+    type: String,
+    required: true,
+  },
+})
+
+const addVisit = () => {
+  console.log(date.value)
+  emit('addVisit', { date: date.value, rating: rating.value, comment: comment.value })
+}
+
+const closeAddVisitModal = () => {
+  emit('close')
+}
+</script>
