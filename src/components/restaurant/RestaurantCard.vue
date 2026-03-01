@@ -7,7 +7,6 @@
         :src="restaurant.pictures[0]"
         :alt="`image of ${restaurant.name}`"
         class="w-full h-full object-cover"
-        @click="console.log(JSON.stringify(restaurant))"
       />
     </figure>
 
@@ -69,17 +68,21 @@
       <span
         class="absolute bottom-2 right-2 flex items-center justify-center font-bold p-0 h-fit w-fit origin-right"
         style="user-select: none"
+        @click="openAddVisitModal"
       >
-        121
+        {{ totalVisits }}
         <Utensils class="text-primary" />
       </span>
     </div>
+    <ModalAddVisit :isAddVisitModalOpen="isAddVisitModalOpen" @close="closeAddVisitModal" />
   </div>
 </template>
 
 <script setup>
 import { Utensils } from 'lucide-vue-next'
-import { defineProps } from 'vue'
+import { ref, onMounted } from 'vue'
+import { getRestaurantVisits } from '@/services/visits.service.js'
+import ModalAddVisit from '@/components/restaurant/modalAddVisit.vue'
 
 const autoScrollSpeed = 100 // pixels per second
 const edgeDelay = 1 // seconds
@@ -124,10 +127,31 @@ const resetScroll = (element) => {
   scrollLooping.set(element, false)
 }
 
-/* const props =  */ defineProps({
+const props = defineProps({
   restaurant: {
     type: Object,
     required: true,
   },
+})
+
+const totalVisits = ref(0)
+
+const loadTotalVisits = async () => {
+  const response = await getRestaurantVisits(props.restaurant.id)
+  totalVisits.value = response.data.total
+}
+
+const isAddVisitModalOpen = ref(false)
+
+const openAddVisitModal = () => {
+  isAddVisitModalOpen.value = true
+}
+
+const closeAddVisitModal = () => {
+  isAddVisitModalOpen.value = false
+}
+
+onMounted(() => {
+  loadTotalVisits()
 })
 </script>
