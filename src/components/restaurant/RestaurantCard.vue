@@ -1,78 +1,24 @@
-<script setup>
-import { Utensils } from 'lucide-vue-next'
-import { defineProps } from 'vue'
-
-const autoScrollSpeed = 100 // pixels per second
-const edgeDelay = 1 // seconds
-let scrollLooping = new WeakMap()
-const startScrollLoop = (element) => {
-  scrollLooping.set(element, true)
-  const max = element.scrollWidth - element.clientWidth
-  if (max <= 0) return
-  let direction = 1
-  let waiting = 0
-  let lastTime = null
-  const animate = (timestamp) => {
-    if (!lastTime) lastTime = timestamp
-    const delta = (timestamp - lastTime) / 1000
-    lastTime = timestamp
-    if (waiting > 0) {
-      waiting -= delta
-      requestAnimationFrame(animate)
-      return
-    }
-    let scrollX = delta * autoScrollSpeed * direction + element.scrollLeft
-
-    if (scrollX > max || scrollX < 0) {
-      scrollX = Math.min(Math.max(0, scrollX), max)
-      direction *= -1
-      waiting += edgeDelay
-    }
-    if (scrollLooping.get(element)) {
-      element.scrollLeft = scrollX
-      requestAnimationFrame(animate)
-    }
-  }
-  requestAnimationFrame(animate)
-}
-
-const resetScroll = (element) => {
-  element.scrollTo({
-    top: 0,
-    left: 0,
-    behavior: 'smooth',
-  })
-  scrollLooping.set(element, false)
-}
-
-/* const props =  */ defineProps({
-  restaurant: {
-    type: Object,
-    required: true,
-  },
-})
-</script>
-
 <template>
   <div
-    class="restaurant-card card bg-base-100 shadow-lg h-full w-full max-h-100 max-w-100 cursor-pointer transition-transform transition-box-shadow duration-300 hover:scale-103 hover:shadow-xl"
-    @click="$router.push(`/restaurant/${restaurant.id}`)"
+    class="restaurant-card card bg-base-100 shadow-lg h-full w-full max-h-100 max-w-100 transition-transform transition-box-shadow duration-300 hover:scale-103 hover:shadow-xl"
   >
     <figure class="card-image-container h-full">
       <img
         :src="restaurant.pictures[0]"
         :alt="`image of ${restaurant.name}`"
         class="w-full h-full object-cover"
+        @click="console.log(JSON.stringify(restaurant))"
       />
     </figure>
 
     <div class="card-body p-4">
       <div>
         <h2
-          class="card-title min-w-0 overflow-hidden whitespace-nowrap"
+          class="card-title min-w-0 overflow-hidden whitespace-nowrap cursor-pointer"
           @mouseenter="startScrollLoop($event.target)"
           @mouseleave="resetScroll($event.target)"
           @wheel.passive="resetScroll($event.target)"
+          @click="$router.push(`/restaurant/${restaurant.id}`)"
         >
           {{ restaurant.name }}
         </h2>
@@ -130,3 +76,58 @@ const resetScroll = (element) => {
     </div>
   </div>
 </template>
+
+<script setup>
+import { Utensils } from 'lucide-vue-next'
+import { defineProps } from 'vue'
+
+const autoScrollSpeed = 100 // pixels per second
+const edgeDelay = 1 // seconds
+let scrollLooping = new WeakMap()
+const startScrollLoop = (element) => {
+  scrollLooping.set(element, true)
+  const max = element.scrollWidth - element.clientWidth
+  if (max <= 0) return
+  let direction = 1
+  let waiting = 0
+  let lastTime = null
+  const animate = (timestamp) => {
+    if (!lastTime) lastTime = timestamp
+    const delta = (timestamp - lastTime) / 1000
+    lastTime = timestamp
+    if (waiting > 0) {
+      waiting -= delta
+      requestAnimationFrame(animate)
+      return
+    }
+    let scrollX = delta * autoScrollSpeed * direction + element.scrollLeft
+
+    if (scrollX > max || scrollX < 0) {
+      scrollX = Math.min(Math.max(0, scrollX), max)
+      direction *= -1
+      waiting += edgeDelay
+    }
+    if (scrollLooping.get(element)) {
+      element.scrollLeft = scrollX
+      requestAnimationFrame(animate)
+    }
+  }
+  requestAnimationFrame(animate)
+}
+
+const resetScroll = (element) => {
+  element.scrollTo({
+    top: 0,
+    left: 0,
+    behavior: 'smooth',
+  })
+  scrollLooping.set(element, false)
+}
+
+/* const props =  */ defineProps({
+  restaurant: {
+    type: Object,
+    required: true,
+  },
+})
+</script>
