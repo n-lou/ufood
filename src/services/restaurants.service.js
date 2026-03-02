@@ -1,4 +1,4 @@
-import api from './api'
+import { api } from './api'
 import { removeEmptyValues } from '../utils/removeEmptyValues'
 
 export function getRestaurants(filters = {}) {
