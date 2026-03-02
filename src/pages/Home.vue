@@ -32,6 +32,7 @@
           <RestaurantCard
             :restaurant="restaurant"
             :key="restaurant.id"
+            :refreshVisitTrigger="refreshVisitTriggers[restaurant.id]"
             @openAddVisitModal="handleOpenAddVisitModal(restaurant.id, restaurant.name)"
           />
         </div>
@@ -68,8 +69,16 @@ const handleOpenAddVisitModal = (restaurantId, restaurantName) => {
   openAddVisitModal({ restaurantId, restaurantName })
 }
 
-const handleSubmit = (formData) => {
-  submit(formData)
+const refreshVisitTriggers = ref({})
+
+const handleSubmit = async (formData) => {
+  const result = await submit(formData)
+  if (result && !result.error && addVisitRestaurantId.value) {
+    refreshVisitTriggers.value = {
+      ...refreshVisitTriggers.value,
+      [addVisitRestaurantId.value]: Date.now(),
+    }
+  }
 }
 
 const restaurants = ref([])

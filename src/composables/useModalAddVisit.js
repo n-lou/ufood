@@ -21,13 +21,20 @@ export function useModalAddVisit() {
   }
 
   const submit = async (formData) => {
-    const result = await addUserVisitForRestaurant(userId, addVisitRestaurantId.value, {
-      date: formData.date,
-      rating: formData.rating,
-      comment: formData.comment,
-    })
-    closeAddVisitModal()
-    return result
+    try {
+      const result = await addUserVisitForRestaurant(userId, addVisitRestaurantId.value, {
+        date: formData.date,
+        rating: formData.rating,
+        comment: formData.comment,
+      })
+      closeAddVisitModal()
+
+      return result
+    } catch (error) {
+      return {
+        error: error.response.data.message,
+      }
+    }
   }
 
   return {

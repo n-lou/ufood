@@ -1,6 +1,7 @@
 <template>
   <div
-    class="restaurant-card card bg-base-100 shadow-lg h-full w-full max-h-100 max-w-100 transition-transform transition-box-shadow duration-300 hover:scale-103 hover:shadow-xl"
+    class="restaurant-card card bg-base-100 shadow-lg h-full w-full max-h-100 max-w-100 transition-transform transition-box-shadow duration-300 hover:scale-103 hover:shadow-xl cursor-pointer"
+    @click="$router.push(`/restaurant/${restaurant.id}`)"
   >
     <figure class="card-image-container h-full">
       <img
@@ -10,14 +11,13 @@
       />
     </figure>
 
-    <div class="card-body p-4">
+    <div class="card-body p-2">
       <div>
         <h2
-          class="card-title min-w-0 overflow-hidden whitespace-nowrap cursor-pointer"
+          class="card-title min-w-0 overflow-hidden whitespace-nowrap"
           @mouseenter="startScrollLoop($event.target)"
           @mouseleave="resetScroll($event.target)"
           @wheel.passive="resetScroll($event.target)"
-          @click="$router.push(`/restaurant/${restaurant.id}`)"
         >
           {{ restaurant.name }}
         </h2>
@@ -65,21 +65,34 @@
         </p>
         <p>tel.: {{ restaurant.tel }}</p>
       </div>
-      <span
-        class="absolute bottom-2 right-2 flex items-center justify-center font-bold p-0 h-fit w-fit origin-right"
-        style="user-select: none"
-        @click="openAddVisitModal"
-      >
-        {{ totalVisits }}
-        <Utensils class="text-primary" />
-      </span>
+      <div class="absolute bottom-2 right-2 flex items-center justify-center">
+        <span
+          class="flex items-center justify-center font-bold p-0 h-fit w-fit origin-right"
+          style="user-select: none"
+        >
+          {{ totalVisits }}
+          <Utensils class="text-primary" />
+        </span>
+
+        <span
+          class="flex items-center justify-center font-bold p-0 ml-2 h-fit w-fit origin-right tooltip tooltip-left tooltip-end tooltip-neutral z-90"
+          style="user-select: none"
+          @click.stop="openAddVisitModal"
+          data-tip="Ajouter une visite pour ce restaurant"
+        >
+          <Plus
+            class="text-primary cursor-pointer hover:text-primary-content hover:bg-primary rounded-full transition-all duration-300"
+            :size="20"
+          />
+        </span>
+      </div>
     </div>
   </div>
 </template>
 
 <script setup>
-import { Utensils } from 'lucide-vue-next'
-import { ref, onMounted } from 'vue'
+import { Utensils, Plus } from 'lucide-vue-next'
+import { ref, onMounted, watch } from 'vue'
 import { getRestaurantVisits } from '@/services/visits.service.js'
 
 const autoScrollSpeed = 100 // pixels per second
@@ -130,6 +143,10 @@ const props = defineProps({
     type: Object,
     required: true,
   },
+  refreshVisitTrigger: {
+    type: Number,
+    default: undefined,
+  },
 })
 
 const totalVisits = ref(0)
@@ -146,6 +163,13 @@ const loadTotalVisits = async () => {
   const response = await getRestaurantVisits(props.restaurant.id)
   totalVisits.value = response.data.total
 }
+
+watch(
+  () => props.refreshVisitTrigger,
+  (newVal) => {
+    if (newVal) loadTotalVisits()
+  },
+)
 
 onMounted(() => {
   loadTotalVisits()
