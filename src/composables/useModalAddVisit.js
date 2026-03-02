@@ -1,24 +1,42 @@
-/* import { computed } from 'vue'
+import { ref } from 'vue'
 import { addUserVisitForRestaurant } from '@/services/visits.service'
-import ModalAddVisit from '@/components/restaurant/modalAddVisit.vue' */
+import ModalAddVisit from '@/components/restaurant/modalAddVisit.vue'
+import { userStore } from '@/stores/userStore'
 
-export function useModalAddVisit(restaurantId, userId, date, rating, comment) {
-  /* const userId = userStore.getUserId() */
-  console.log(restaurantId, userId, date, rating, comment)
-  /* const submit = async () => {
-        if (isUpdate.value) {
-            return { 
-                result: await updateBoard(board.id, form.value.name, form.value.description) 
-            }
-        } else {
-            return {
-                result: await createBoard(form.value.name, form.value.description, userId)
-            }
-        }
-    } */
+export function useModalAddVisit() {
+  const userId = userStore.getUserId()
+
+  const isAddVisitModalOpen = ref(false)
+  const addVisitRestaurantId = ref(null)
+  const addVisitRestaurantName = ref(null)
+
+  const openAddVisitModal = (data) => {
+    isAddVisitModalOpen.value = true
+    addVisitRestaurantId.value = data.restaurantId
+    addVisitRestaurantName.value = data.restaurantName
+  }
+
+  const closeAddVisitModal = () => {
+    isAddVisitModalOpen.value = false
+  }
+
+  const submit = async (formData) => {
+    const result = await addUserVisitForRestaurant(userId, addVisitRestaurantId.value, {
+      date: formData.date,
+      rating: formData.rating,
+      comment: formData.comment,
+    })
+    closeAddVisitModal()
+    return result
+  }
 
   return {
-    /* isUpdate,
-        submit */
+    isAddVisitModalOpen,
+    addVisitRestaurantId,
+    addVisitRestaurantName,
+    openAddVisitModal,
+    closeAddVisitModal,
+    ModalAddVisit,
+    submit,
   }
 }

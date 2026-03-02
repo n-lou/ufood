@@ -6,8 +6,8 @@ export function getRestaurantVisits(restaurantId) {
 }
 
 export function addUserVisitForRestaurant(userId, restaurantId, visit) {
-  return api.post(
-    `/users/${userId}/restaurants/${restaurantId}/visits`,
+  return api.post(`/users/${userId}/restaurants/visits`, {
+    restaurant_id: restaurantId,
     ...removeEmptyValues(visit),
-  )
+  })
 }
