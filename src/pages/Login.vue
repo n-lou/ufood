@@ -225,7 +225,7 @@ const handleLogin = async () => {
     isLoading.value = true
     const response = await login(form.value)
     isLoginError.value = false
-    Cookies.set('token', response.data.token, { expires: 7, sameSite: 'strict' })
+    Cookies.set('token', response.data.token, { expires: 7, sameSite: 'strict', secure: false })
     userStore.setUser(response.data)
     router.push({ name: 'Home' })
   } catch {
