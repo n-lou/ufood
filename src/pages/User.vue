@@ -15,6 +15,9 @@
       </div>
       <div class="font-semibold w-fit text-right flex items-center">{{ user.rating }}pts</div>
     </div>
+    <div class="user-favotires">
+      <FavoritesManager />
+    </div>
     <div class="divider divider-vertical divider-primary"></div>
     <div
       class="flex text-5xl p-5 text-primary text-shadow-lg shadow-primary-content bg-base-100 items-center justify-center text-center mb-4 w-full"
@@ -108,6 +111,7 @@ import {
   getFavoritesForUser,
 } from '@/services/users.service.js'
 import RestaurantCard from '@/components/restaurant/RestaurantCard.vue'
+import FavoritesManager from '@/components/favorites/FavoritesManager.vue'
 
 const user = ref()
 const restaurants = ref([])
