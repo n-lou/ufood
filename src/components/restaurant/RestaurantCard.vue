@@ -1,61 +1,6 @@
-<script setup>
-import { Utensils } from 'lucide-vue-next'
-import { defineProps } from 'vue'
-
-const autoScrollSpeed = 100 // pixels per second
-const edgeDelay = 1 // seconds
-let scrollLooping = new WeakMap()
-const startScrollLoop = (element) => {
-  scrollLooping.set(element, true)
-  const max = element.scrollWidth - element.clientWidth
-  if (max <= 0) return
-  let direction = 1
-  let waiting = 0
-  let lastTime = null
-  const animate = (timestamp) => {
-    if (!lastTime) lastTime = timestamp
-    const delta = (timestamp - lastTime) / 1000
-    lastTime = timestamp
-    if (waiting > 0) {
-      waiting -= delta
-      requestAnimationFrame(animate)
-      return
-    }
-    let scrollX = delta * autoScrollSpeed * direction + element.scrollLeft
-
-    if (scrollX > max || scrollX < 0) {
-      scrollX = Math.min(Math.max(0, scrollX), max)
-      direction *= -1
-      waiting += edgeDelay
-    }
-    if (scrollLooping.get(element)) {
-      element.scrollLeft = scrollX
-      requestAnimationFrame(animate)
-    }
-  }
-  requestAnimationFrame(animate)
-}
-
-const resetScroll = (element) => {
-  element.scrollTo({
-    top: 0,
-    left: 0,
-    behavior: 'smooth',
-  })
-  scrollLooping.set(element, false)
-}
-
-/* const props =  */ defineProps({
-  restaurant: {
-    type: Object,
-    required: true,
-  },
-})
-</script>
-
 <template>
   <div
-    class="restaurant-card card bg-base-100 shadow-lg h-full w-full max-h-100 max-w-100 cursor-pointer transition-transform transition-box-shadow duration-300 hover:scale-103 hover:shadow-xl"
+    class="restaurant-card card bg-base-100 shadow-lg h-full w-full max-h-100 max-w-100 transition-transform transition-box-shadow duration-300 hover:scale-103 hover:shadow-xl cursor-pointer"
     @click="$router.push(`/restaurant/${restaurant.id}`)"
   >
     <figure class="card-image-container h-full">
@@ -66,7 +11,7 @@ const resetScroll = (element) => {
       />
     </figure>
 
-    <div class="card-body p-4">
+    <div class="card-body p-2">
       <div>
         <h2
           class="card-title min-w-0 overflow-hidden whitespace-nowrap"
@@ -120,13 +65,113 @@ const resetScroll = (element) => {
         </p>
         <p>tel.: {{ restaurant.tel }}</p>
       </div>
-      <span
-        class="absolute bottom-2 right-2 flex items-center justify-center font-bold p-0 h-fit w-fit origin-right"
-        style="user-select: none"
-      >
-        121
-        <Utensils class="text-primary" />
-      </span>
+      <div class="absolute bottom-2 right-2 flex items-center justify-center">
+        <span
+          class="flex items-center justify-center font-bold p-0 h-fit w-fit origin-right"
+          style="user-select: none"
+        >
+          {{ totalVisits }}
+          <Utensils class="text-primary" />
+        </span>
+
+        <span
+          class="flex items-center justify-center font-bold p-0 ml-2 h-fit w-fit origin-right tooltip tooltip-left tooltip-end tooltip-neutral z-90"
+          style="user-select: none"
+          @click.stop="openAddVisitModal"
+          data-tip="Ajouter une visite pour ce restaurant"
+        >
+          <Plus
+            class="text-primary cursor-pointer hover:text-primary-content hover:bg-primary rounded-full transition-all duration-300"
+            :size="20"
+          />
+        </span>
+      </div>
     </div>
   </div>
 </template>
+
+<script setup>
+import { Utensils, Plus } from 'lucide-vue-next'
+import { ref, onMounted, watch } from 'vue'
+import { getRestaurantVisits } from '@/services/visits.service.js'
+
+const autoScrollSpeed = 100 // pixels per second
+const edgeDelay = 1 // seconds
+let scrollLooping = new WeakMap()
+const startScrollLoop = (element) => {
+  scrollLooping.set(element, true)
+  const max = element.scrollWidth - element.clientWidth
+  if (max <= 0) return
+  let direction = 1
+  let waiting = 0
+  let lastTime = null
+  const animate = (timestamp) => {
+    if (!lastTime) lastTime = timestamp
+    const delta = (timestamp - lastTime) / 1000
+    lastTime = timestamp
+    if (waiting > 0) {
+      waiting -= delta
+      requestAnimationFrame(animate)
+      return
+    }
+    let scrollX = delta * autoScrollSpeed * direction + element.scrollLeft
+
+    if (scrollX > max || scrollX < 0) {
+      scrollX = Math.min(Math.max(0, scrollX), max)
+      direction *= -1
+      waiting += edgeDelay
+    }
+    if (scrollLooping.get(element)) {
+      element.scrollLeft = scrollX
+      requestAnimationFrame(animate)
+    }
+  }
+  requestAnimationFrame(animate)
+}
+
+const resetScroll = (element) => {
+  element.scrollTo({
+    top: 0,
+    left: 0,
+    behavior: 'smooth',
+  })
+  scrollLooping.set(element, false)
+}
+
+const props = defineProps({
+  restaurant: {
+    type: Object,
+    required: true,
+  },
+  refreshVisitTrigger: {
+    type: Number,
+    default: undefined,
+  },
+})
+
+const totalVisits = ref(0)
+const emit = defineEmits(['openAddVisitModal'])
+
+const openAddVisitModal = () => {
+  emit('openAddVisitModal', {
+    restaurantId: props.restaurant.id,
+    restaurantName: props.restaurant.name,
+  })
+}
+
+const loadTotalVisits = async () => {
+  const response = await getRestaurantVisits(props.restaurant.id)
+  totalVisits.value = response.data.total
+}
+
+watch(
+  () => props.refreshVisitTrigger,
+  (newVal) => {
+    if (newVal) loadTotalVisits()
+  },
+)
+
+onMounted(() => {
+  loadTotalVisits()
+})
+</script>

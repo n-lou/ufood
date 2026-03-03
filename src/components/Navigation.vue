@@ -1,5 +1,5 @@
 <template>
-  <nav class="bg-base-200 text-primary">
+  <nav v-if="!route.meta.hideNavbar" class="bg-base-200 text-primary">
     <div class="navbar bg-base-200 shadow-sm gap-6 inset-0">
       <div class="logo w-15 h-15 m-1 cursor-pointer" @click="router.push('/')">
         <img src="../assets/ufood.svg" alt="logo" />
@@ -42,38 +42,40 @@
             <li v-if="suggestions.length === 0" class="p-2 text-gray-500">No results found.</li>
           </ul>
         </div>
-        <div class="dropdown dropdown-end">
+
+        <div v-if="userStore.isLoggedIn" class="dropdown dropdown-end">
           <div
             tabindex="0"
             role="button"
             class="btn btn-ghost btn-circle avatar border-2 border-transparent focus:border-primary transition-all"
           >
             <div class="w-10 rounded-full">
-              <img v-if="isLogin" alt="User Menu" :src="userImg" />
-              <User v-else class="w-full h-full" />
+              <img alt="User Menu" :src="userImg" />
             </div>
           </div>
           <ul
             tabindex="-1"
-            class="menu menu-sm dropdown-content bg-base-200 rounded-box z-1 mt-3 w-52 p-2 border border-primary"
+            class="menu menu-sm dropdown-content bg-base-200 rounded-box z-1 mt-3 w-52 p-2 border"
           >
-            <li v-if="isLogin" class="px-4 py-3 pointer-events-none">
+            <li class="px-4 py-3 pointer-events-none">
               <div class="flex flex-col p-0">
-                <span class="font-bold text-base">{{ userName }}</span>
-                <span class="text-xs text-base-content">{{ userEmail }}</span>
+                <span class="font-bold text-base">{{ userStore.name }}</span>
+                <span class="text-xs text-base-content">{{ userStore.email }}</span>
               </div>
             </li>
-            <div v-if="isLogin" class="divider my-0 h-0" />
+            <div class="divider my-0 h-0" />
 
-            <li v-if="isLogin">
-              <router-link class="justify-between" to="/user"> User Profile </router-link>
+            <li>
+              <RouterLink class="justify-between" to="/user" @click="closeMenu()">
+                User Profile
+              </RouterLink>
             </li>
             <li>
-              <a v-if="isLogin" @click="logout">Logout</a>
-              <a v-else @click="login">Login</a>
+              <a @click="handleLogout">Log out</a>
             </li>
           </ul>
         </div>
+        <RouterLink v-else to="/login" class="btn btn btm-ghost">Log in</RouterLink>
       </div>
     </div>
   </nav>
@@ -81,17 +83,19 @@
 
 <script setup>
 import { ref, computed, watch } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import restaurantsData from '@/data/restaurants.json'
-import { User } from 'lucide-vue-next'
+import { userStore } from '@/stores/userStore'
+import Cookies from 'js-cookie'
 
 const userImg = ref('https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp')
 const router = useRouter()
+const route = useRoute()
 const searchQuery = ref('')
 const searchFocused = ref(false)
 const restaurants = restaurantsData.items ?? []
 
-let selectIndex = ref(-1)
+const selectIndex = ref(-1)
 
 watch(searchQuery, () => {
   selectIndex.value = -1
@@ -129,16 +133,13 @@ const gotToRestaurant = (restaurantId) => {
   router.push({ path: `/restaurant/${restaurantId}` })
 }
 
-let isLogin = ref(true)
-const userName = ref('John Doe')
-const userEmail = ref('John.Doe@gmail.com')
-
-const login = () => {
-  isLogin.value = true
+const handleLogout = () => {
+  userStore.clearUser()
+  Cookies.remove('token')
+  router.push({ name: 'Login' })
 }
 
-const logout = () => {
-  isLogin.value = false
-  router.push({ name: 'Home' })
+const closeMenu = () => {
+  document.activeElement?.blur()
 }
 </script>
