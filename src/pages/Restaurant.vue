@@ -1,16 +1,59 @@
 <template>
-  <div class="mx-5md:mx-20" v-if="restaurant">
+  <div class="mx-5md:mx-20 p-2" v-if="restaurant">
     <!-- Restaurant name title -->
     <h1 class="text-5xl font-bold my-4 text-center md:text-left">{{ restaurant.name }}</h1>
 
-    <!-- Restaurant tags -->
-    <div class="flex flex-wrap gap-5 items-center my-4 mb-8">
-      <!-- Rating stars -->
-      <RestaurantRating :rating="restaurant.rating" />
-      <!-- Genres -->
-      <RestaurantGenres :genres="restaurant.genres" />
-      <!-- Price level -->
-      <RestaurantPriceRange :priceRange="restaurant.price_range" />
+    <div class="flex flex-wrap flex-col my-4 mb-8 gap-2 items-center md:items-start">
+      <!-- Restaurant tags -->
+      <div class="flex flex-wrap gap-5 items-center">
+        <!-- Rating stars -->
+        <RestaurantRating :rating="restaurant.rating" />
+        <!-- Genres -->
+        <RestaurantGenres :genres="restaurant.genres" />
+        <!-- Price level -->
+        <RestaurantPriceRange :priceRange="restaurant.price_range" />
+      </div>
+
+      <!-- Restaurant lists -->
+      <div class="flex flex-row flex-wrap gap-2 items-center">
+        <button
+          class="btn btn-outline btn-primary h-8 px-2 rounded-full tooltip md:tooltip-right tooltip-bottom"
+          @click="
+            openAddVisitModal({ restaurantId: restaurant.id, restaurantName: restaurant.name })
+          "
+          data-tip="Add a visit to this restaurant"
+        >
+          <span class="flex items-center gap-1">
+            {{ visitCount }}
+            <span class="flex items-center">
+              <Utensils class="w-5 h-5" />
+              <Plus class="w-4 h-4" />
+            </span>
+          </span>
+        </button>
+
+        <div
+          v-for="favorite in favorites.filter((fav) => fav.inFavorite)"
+          :key="favorite.id"
+          class="flex text-center items-center outline rounded-full px-2 h-8"
+        >
+          {{ favorite.name }}
+        </div>
+
+        <button
+          class="btn btn-outline rounded-full h-8 px-2 tooltip md:tooltip-right tooltip-bottom flex items-center"
+          @click="openFavoriteModal()"
+          data-tip="Add this restaurant to a list"
+        >
+          <ListPlus class="w-5 h-5" />
+        </button>
+        <ModalAddToFavorites
+          ref="favoriteModalRef"
+          :favorites="favorites"
+          @addToFavorite="handleAddFavorite"
+          @removeFromFavorite="handleRemoveFavorite"
+        />
+      </div>
     </div>
 
     <div class="flex gap-5 flex-col items-center">
@@ -32,10 +75,21 @@
         <!-- End map -->
 
         <div class="flex flex-col justify-start gap-5 flex-wrap">
-          <!-- Button to get directions -->
-          <button class="btn btn-primary" @click="showRoute" :disabled="loadingRoute">
-            {{ loadingRoute ? 'Calculating route...' : 'Get directions' }}
-          </button>
+          <div class="flex flex-col gap-1">
+            <!-- Button to get directions -->
+            <button class="btn btn-primary" @click="showRoute" :disabled="loadingRoute">
+              {{ loadingRoute ? 'Calculating route...' : 'Get directions' }}
+            </button>
+            <button
+              class="btn btn-primary"
+              @click="
+                openAddVisitModal({ restaurantId: restaurant.id, restaurantName: restaurant.name })
+              "
+            >
+              Have you visited this restaurant?<br />
+              Leave a review!
+            </button>
+          </div>
           <!-- Restaurant contact info -->
           <RestaurantContact
             :address="restaurant.address"
@@ -47,6 +101,14 @@
         </div>
       </div>
     </div>
+    <ModalAddVisit
+      v-if="isAddVisitModalOpen"
+      :isAddVisitModalOpen="isAddVisitModalOpen"
+      :addVisitRestaurantId="addVisitRestaurantId"
+      :addVisitRestaurantName="addVisitRestaurantName"
+      @close="closeAddVisitModal"
+      @addVisit="handleSubmit"
+    />
   </div>
   <div class="flex h-64 w-full items-center justify-center" v-else>
     <span class="loading loading-ring loading-lg text-primary"></span>
@@ -69,6 +131,14 @@ import 'leaflet/dist/leaflet.css'
 import 'leaflet-routing-machine'
 import 'leaflet-routing-machine/dist/leaflet-routing-machine.css'
 
+import { Utensils, Plus, ListPlus } from 'lucide-vue-next'
+import { getRestaurantVisits } from '@/services/visits.service.js'
+import { useModalAddVisit } from '@/composables/useModalAddVisit.js'
+
+import { FavoritesController } from '@/services/favorites.service.js'
+import ModalAddToFavorites from '@/components/restaurant/modalAddToFavorites.vue'
+import { userStore } from '@/stores/userStore'
+
 const restaurant = ref(null)
 const route = useRoute()
 const loadingRestaurants = ref(true)
@@ -77,6 +147,59 @@ const mapContainer = ref(null)
 const leafletMap = ref(null)
 const routingControl = ref(null)
 const loadingRoute = ref(false)
+
+const visitCount = ref(0)
+
+const favorites = ref([])
+const favoriteModalRef = ref(null)
+
+const openFavoriteModal = () => {
+  favoriteModalRef.value?.openFavoriteModal()
+}
+
+const {
+  isAddVisitModalOpen,
+  addVisitRestaurantId,
+  addVisitRestaurantName,
+  openAddVisitModal,
+  closeAddVisitModal,
+  ModalAddVisit,
+  submit,
+} = useModalAddVisit()
+
+const handleSubmit = async (formData) => {
+  const result = await submit(formData)
+  if (result && !result.error && addVisitRestaurantId.value) {
+    visitCount.value += +1
+  }
+}
+
+const handleAddFavorite = async (id) => {
+  const favorite = favorites.value.find((favorite) => favorite.id === id)
+  if (!favorite) return
+  favorite.inFavorite = true
+  try {
+    await FavoritesController.addRestaurantToFavorites(id, restaurant.value.id)
+  } catch (error) {
+    favorite.inFavorite = false
+    console.error('Failed to add restaurant to fravorite:', error)
+  }
+}
+
+const handleRemoveFavorite = async (id) => {
+  const favorite = favorites.value.find((favorite) => favorite.id === id)
+  if (!favorite) {
+    console.log('nothing found')
+    return
+  }
+  favorite.inFavorite = false
+  try {
+    await FavoritesController.removeRestaurantFromFavorites(id, restaurant.value.id)
+  } catch (error) {
+    favorite.inFavorite = true
+    console.error('Failed to remove restaurant from fravorite:', error)
+  }
+}
 
 const loadRestaurantData = async () => {
   try {
@@ -90,8 +213,40 @@ const loadRestaurantData = async () => {
   }
 }
 
+const loadRestaurantVisitData = async () => {
+  try {
+    const response = await getRestaurantVisits(route.params.id)
+    visitCount.value = response.data.total
+  } catch (error) {
+    console.error('Failed to load restaurant visit:', error)
+    visitCount.value = 0
+  }
+}
+
+const loadUserFavoritesData = async () => {
+  try {
+    const response = await FavoritesController.getFavorites(userStore.userId)
+    favorites.value = response.data.items.map(({ id, name, restaurants }) => ({
+      id,
+      name,
+      inFavorite: restaurants.some((rest) => restaurant.value.id === rest.id),
+    }))
+  } catch (error) {
+    console.error('Failed to load lists from the user:', error)
+  }
+}
+
 onMounted(async () => {
+  let time = Date.now()
   await loadRestaurantData()
+  console.log('loadRestaurantData:', Date.now() - time)
+  time = Date.now()
+  await loadRestaurantVisitData()
+  console.log('loadRestaurantVisitData:', Date.now() - time)
+  time = Date.now()
+  await loadUserFavoritesData()
+  console.log('loadUserFavoritesData:', Date.now() - time)
+  time = Date.now()
 
   const restaurantCoordinates = [
     restaurant.value.location.coordinates[1],
@@ -124,6 +279,7 @@ watch(
   () => route.params.id,
   () => {
     loadRestaurantData()
+    loadRestaurantVisitData()
   },
 )
 
