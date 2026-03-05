@@ -3,8 +3,14 @@
     <h1 class="text-5xl font-bold my-4 text-primary text-center">uFood</h1>
     <p class="text-neutral text-lg text-center">Find the best restaurants in your area</p>
     <div class="my-4 border-b-2 border-primary w-1/2 mx-auto"></div>
-    <div class="my-4 px-5 flex flex-col gap-4">
-      <div class="filter-container flex flex-row gap-2 items-center justify-center">
+    <div class="my-4 px-5 flex flex-col gap-4 items-center justify-center">
+      <SearchBar
+        :searchRestaurants="true"
+        :searchUsers="false"
+        :textHint="'Search for a restaurant'"
+        class="w-96"
+      />
+      <div class="filter-container flex flex-row gap-2 items-center justify-center self-stretch">
         <label for="price-filter" class="text-primary">Filter by Price: </label>
         <select id="price-filter" class="select select-primary" v-model="price">
           <option value>None</option>
@@ -52,6 +58,7 @@
 <script setup>
 import { onMounted, ref, computed } from 'vue'
 import RestaurantCard from '@/components/restaurant/RestaurantCard.vue'
+import SearchBar from '@/components/SearchBar.vue'
 import { getRestaurants } from '@/services/restaurants.service.js'
 import { useModalAddVisit } from '@/composables/useModalAddVisit.js'
 

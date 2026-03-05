@@ -8,10 +8,11 @@
     <input
       v-model="searchQuery"
       type="text"
-      placeholder="Search"
+      :placeholder="textHint ?? 'Search'"
       class="input border select-primary text-black placeholder:text-gray-700"
       @focus="searchFocused = true"
       @blur="searchFocused = false"
+      v-bind="$attrs"
     />
     <ul
       v-if="searchQuery.length > 0 && searchFocused"
@@ -42,6 +43,10 @@ import { onMounted } from 'vue'
 import { getRestaurants } from '@/services/restaurants.service.js'
 import { getUsers } from '@/services/users.service.js'
 
+defineOptions({
+  inheritAttrs: false,
+})
+
 const props = defineProps({
   searchRestaurants: {
     type: Boolean,
@@ -50,6 +55,10 @@ const props = defineProps({
   searchUsers: {
     type: Boolean,
     required: true,
+  },
+  textHint: {
+    type: String,
+    required: false,
   },
 })
 
