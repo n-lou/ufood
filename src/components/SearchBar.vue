@@ -16,6 +16,7 @@
     />
     <ul
       v-if="searchQuery.length > 0 && searchFocused"
+      v-bind="$attrs"
       class="absolute top-10 left-0 bg-base-200 border rounded-md w-60 max-h-60 overflow-y-auto z-1000"
     >
       <li v-if="loadingRestaurants" class="flex p-2 text-gray-500 items-center justify-center">
@@ -30,7 +31,15 @@
         :class="{ 'bg-gray-400': index === selectIndex }"
         class="p-2 hover:bg-gray-400 cursor-pointer text-gray-700"
       >
-        {{ suggestion.name }}
+        <div class="flex flex-row">
+          <span class="mr-2" v-if="searchRestaurants && searchUsers">
+            <User v-if="suggestion.type === 'user'" class="text-accent" />
+            <Store v-else-if="suggestion.type === 'restaurant'" class="text-primary" />
+          </span>
+          <span>
+            {{ suggestion.name }}
+          </span>
+        </div>
       </li>
     </ul>
   </div>
@@ -42,6 +51,7 @@ import { useRouter } from 'vue-router'
 import { onMounted } from 'vue'
 import { getRestaurants } from '@/services/restaurants.service.js'
 import { getUsers } from '@/services/users.service.js'
+import { User, Store } from 'lucide-vue-next'
 
 defineOptions({
   inheritAttrs: false,
