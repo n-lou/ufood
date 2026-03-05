@@ -6,6 +6,22 @@ export const userStore = reactive({
   email: null,
   isLoggedIn: false,
 
+  getUserId() {
+    return this.userId
+  },
+
+  getUsername() {
+    return this.name
+  },
+
+  getEmail() {
+    return this.email
+  },
+
+  getIsLoggedIn() {
+    return this.isLoggedIn
+  },
+
   setUser(userData) {
     this.userId = userData.id
     this.name = userData.name

@@ -15,6 +15,9 @@
       </div>
       <div class="font-semibold w-fit text-right flex items-center">{{ user.rating }}pts</div>
     </div>
+    <div class="user-favotires">
+      <FavoritesManager />
+    </div>
     <div class="divider divider-vertical divider-primary"></div>
     <div
       class="flex text-5xl p-5 text-primary text-shadow-lg shadow-primary-content bg-base-100 items-center justify-center text-center mb-4 w-full"
@@ -67,78 +70,35 @@
         </div>
       </div>
     </div>
-
-    <div
-      v-if="favoriteRestaurantsList.length > 0"
-      class="flex text-5xl p-5 text-primary text-center justify-center"
-    >
-      Favorite Lists
-    </div>
-
-    <div v-if="favoriteRestaurantsList.length > 0">
-      <div v-for="favorite in favoriteRestaurantsList" :key="favorite.id" class="mb-10">
-        <!-- Titre de la liste -->
-        <h2 class="text-3xl font-bold mb-4 text-center">
-          {{ favorite.name }}
-        </h2>
-
-        <!-- Restaurants de cette liste -->
-        <div
-          class="grid gap-4 grid-cols-[repeat(auto-fit,minmax(16rem,max-content))] justify-center"
-        >
-          <div v-for="restaurant in favorite.restaurants" :key="restaurant.id">
-            <RestaurantCard :restaurant="restaurant" />
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div v-else class="text-center">{{ user.name }} hasn't created any favorite lists…</div>
   </div>
-  <div v-else>Could not load user informations...</div>
+  <div v-else>Loading informations...</div>
 </template>
 
 <script setup>
 import { onMounted, ref, computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import { getRestaurants } from '@/services/restaurants.service.js'
-import {
-  getRestaurantVisitsForUser,
-  getUser,
-  getFavoritesForUser,
-} from '@/services/users.service.js'
+import { getRestaurantVisitsForUser, getUser } from '@/services/users.service.js'
+import { userStore } from '@/stores/userStore'
 import RestaurantCard from '@/components/restaurant/RestaurantCard.vue'
+import FavoritesManager from '@/components/favorites/FavoritesManager.vue'
 
 const user = ref()
 const restaurants = ref([])
 const visitedRestaurants = ref([])
-const favoriteRestaurants = ref([[]])
 const loadingRestaurants = ref(true)
 const loadingVisitedRestaurants = ref(true)
-const loadingFavorites = ref(true)
 const loadingUser = ref(true)
 
 const loadVisitedRestaurantsData = async () => {
   try {
     loadingVisitedRestaurants.value = true
-    const response = await getRestaurantVisitsForUser('69a472ba2ef608866d780c7c')
+    const response = await getRestaurantVisitsForUser(userStore.getUserId())
     visitedRestaurants.value = response.data.items
   } catch (error) {
     console.error('Failed to load restaurants:', error)
   } finally {
     loadingVisitedRestaurants.value = false
-  }
-}
-
-const loadFavoriteRestaurantsData = async () => {
-  try {
-    loadingFavorites.value = true
-    const response = await getFavoritesForUser('69a472ba2ef608866d780c7c')
-    favoriteRestaurants.value = response.data.items
-  } catch (error) {
-    console.error('Failed to load restaurants:', error)
-  } finally {
-    loadingFavorites.value = false
   }
 }
 
@@ -157,7 +117,7 @@ const loadRestaurantsData = async () => {
 const loadUserData = async () => {
   try {
     loadingUser.value = true
-    const response = await getUser('69a472ba2ef608866d780c7c')
+    const response = await getUser(userStore.getUserId())
     user.value = response.data
   } catch (error) {
     console.error('Failed to load user:', error)
@@ -183,25 +143,6 @@ const visitedRestaurantsList = computed(() => {
     })
 })
 
-const favoriteRestaurantsList = computed(() => {
-  if (!favoriteRestaurants.value?.length || !restaurants.value?.length) {
-    return []
-  }
-
-  return favoriteRestaurants.value.map((favoriteList) => {
-    const ids = new Set(favoriteList.restaurants.map((r) => r.id))
-
-    // On récupère les vrais objets restaurants
-    const fullRestaurants = restaurants.value.filter((restaurant) => ids.has(restaurant.id))
-
-    return {
-      id: favoriteList.id,
-      name: favoriteList.name,
-      restaurants: fullRestaurants,
-    }
-  })
-})
-
 const formatDate = (dateString) => {
   if (!dateString) return 'Unknown date'
 
@@ -220,6 +161,5 @@ onMounted(async () => {
   loadRestaurantsData()
   loadUserData()
   loadVisitedRestaurantsData()
-  loadFavoriteRestaurantsData()
 })
 </script>

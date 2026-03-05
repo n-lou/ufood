@@ -1,23 +1,14 @@
 <template>
-  <!-- MODALE AJOUTER OU MODIFIER UNE LISTE -->
   <dialog class="modal" :class="{ 'modal-open': isAddVisitModalOpen }">
     <div class="modal-box animate-fade-in">
       <h2 class="text-2xl font-bold">Ajouter une visite pour {{ addVisitRestaurantName }}</h2>
-      <form>
+      <form @submit.prevent="addVisit">
         <div>
           <label for="date" class="text-primary">Date</label>
           <input type="date" id="date" v-model="date" class="input input-bordered w-full" />
         </div>
         <div>
           <label for="rating" class="text-primary">Note</label>
-          <!-- <input
-            type="number"
-            id="rating"
-            min="1"
-            max="5"
-            v-model="rating"
-            class="input input-bordered w-full"
-          /> -->
           <div class="badge badge-lg badge-outline badge-accent flex gap-1 items-center">
             <div class="rating rating-sm items-center">
               <input
@@ -44,14 +35,14 @@
           <label for="comment" class="text-primary">Commentaire</label>
           <input type="text" id="comment" v-model="comment" class="input input-bordered w-full" />
         </div>
+        <button
+          type="submit"
+          class="btn btn-primary mt-4 disabled:opacity-50 disabled:cursor-not-allowed"
+          :disabled="!date || rating === 0"
+        >
+          Ajouter
+        </button>
       </form>
-      <button
-        @click="addVisit"
-        class="btn btn-primary mt-4 disabled:opacity-50 disabled:cursor-not-allowed"
-        :disabled="!date || rating === 0"
-      >
-        Ajouter
-      </button>
 
       <div class="modal-action">
         <button class="btn" @click="closeAddVisitModal">Fermer</button>
@@ -66,6 +57,7 @@ import { ref } from 'vue'
 const date = ref('')
 const rating = ref(0)
 const comment = ref('')
+
 const emit = defineEmits(['addVisit', 'close'])
 
 /* const props =  */ defineProps({
@@ -84,8 +76,11 @@ const emit = defineEmits(['addVisit', 'close'])
 })
 
 const addVisit = () => {
-  console.log(date.value)
-  emit('addVisit', { date: date.value, rating: rating.value, comment: comment.value })
+  emit('addVisit', {
+    date: date.value,
+    rating: rating.value,
+    comment: comment.value,
+  })
 }
 
 const closeAddVisitModal = () => {

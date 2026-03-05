@@ -32,7 +32,8 @@
           <RestaurantCard
             :restaurant="restaurant"
             :key="restaurant.id"
-            @openAddVisitModal="openAddVisitModal"
+            :refreshVisitTrigger="refreshVisitTriggers[restaurant.id]"
+            @openAddVisitModal="handleOpenAddVisitModal(restaurant.id, restaurant.name)"
           />
         </div>
       </div>
@@ -43,6 +44,7 @@
       :addVisitRestaurantId="addVisitRestaurantId"
       :addVisitRestaurantName="addVisitRestaurantName"
       @close="closeAddVisitModal"
+      @addVisit="handleSubmit"
     />
   </div>
 </template>
@@ -51,20 +53,32 @@
 import { onMounted, ref, computed } from 'vue'
 import RestaurantCard from '@/components/restaurant/RestaurantCard.vue'
 import { getRestaurants } from '@/services/restaurants.service.js'
-import ModalAddVisit from '@/components/restaurant/modalAddVisit.vue'
+import { useModalAddVisit } from '@/composables/useModalAddVisit.js'
 
-const isAddVisitModalOpen = ref(false)
-const addVisitRestaurantId = ref(null)
-const addVisitRestaurantName = ref(null)
+const {
+  isAddVisitModalOpen,
+  addVisitRestaurantId,
+  addVisitRestaurantName,
+  openAddVisitModal,
+  closeAddVisitModal,
+  ModalAddVisit,
+  submit,
+} = useModalAddVisit()
 
-const openAddVisitModal = (data) => {
-  isAddVisitModalOpen.value = true
-  addVisitRestaurantId.value = data.restaurantId
-  addVisitRestaurantName.value = data.restaurantName
+const handleOpenAddVisitModal = (restaurantId, restaurantName) => {
+  openAddVisitModal({ restaurantId, restaurantName })
 }
 
-const closeAddVisitModal = () => {
-  isAddVisitModalOpen.value = false
+const refreshVisitTriggers = ref({})
+
+const handleSubmit = async (formData) => {
+  const result = await submit(formData)
+  if (result && !result.error && addVisitRestaurantId.value) {
+    refreshVisitTriggers.value = {
+      ...refreshVisitTriggers.value,
+      [addVisitRestaurantId.value]: Date.now(),
+    }
+  }
 }
 
 const restaurants = ref([])
