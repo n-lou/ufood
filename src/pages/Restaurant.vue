@@ -15,7 +15,7 @@
       </div>
 
       <!-- Restaurant lists -->
-      <div class="flex flex-row flex-wrap gap-2 items-center">
+      <div class="flex flex-row flex-wrap gap-2 items-center w-full">
         <button
           class="btn btn-outline btn-primary h-8 px-2 rounded-full tooltip md:tooltip-right tooltip-bottom"
           @click="
@@ -35,7 +35,7 @@
         <div
           v-for="favorite in favorites.filter((fav) => fav.inFavorite)"
           :key="favorite.id"
-          class="flex text-center items-center outline rounded-full px-2 h-8"
+          class="flex justify-start items-center outline rounded-full px-2 h-8 whitespace-nowrap max-w-full min-w-0 truncate"
         >
           {{ favorite.name }}
         </div>
