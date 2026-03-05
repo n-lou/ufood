@@ -149,8 +149,7 @@ const goToRestaurant = (restaurantId) => {
 
 // Navigate to the user page
 const goToUser = (userId) => {
-  console.error('User navigation not implemented yet' + userId)
-  //router.push({ path: `/user/${userId}` })
+  router.push({ path: `/user/${userId}` })
 }
 
 // Filter restaurants based on search query

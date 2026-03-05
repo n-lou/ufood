@@ -36,7 +36,11 @@
             <div class="divider my-0 h-0" />
 
             <li>
-              <RouterLink class="justify-between" to="/user" @click="closeMenu()">
+              <RouterLink
+                class="justify-between"
+                :to="`/user/${userStore.userId}`"
+                @click="closeMenu()"
+              >
                 User Profile
               </RouterLink>
             </li>

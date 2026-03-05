@@ -71,15 +71,16 @@
       </div>
     </div>
   </div>
-  <div v-else>Loading informations...</div>
+  <div v-else class="items-center justify-center flex h-96">
+    <span class="loading loading-ring loading-lg text-primary"></span>
+  </div>
 </template>
 
 <script setup>
-import { onMounted, ref, computed } from 'vue'
-import { RouterLink } from 'vue-router'
+import { onMounted, ref, computed, watch } from 'vue'
+import { RouterLink, useRoute } from 'vue-router'
 import { getRestaurants } from '@/services/restaurants.service.js'
 import { getRestaurantVisitsForUser, getUser } from '@/services/users.service.js'
-import { userStore } from '@/stores/userStore'
 import RestaurantCard from '@/components/restaurant/RestaurantCard.vue'
 import FavoritesManager from '@/components/favorites/FavoritesManager.vue'
 
@@ -89,11 +90,12 @@ const visitedRestaurants = ref([])
 const loadingRestaurants = ref(true)
 const loadingVisitedRestaurants = ref(true)
 const loadingUser = ref(true)
+const route = useRoute()
 
 const loadVisitedRestaurantsData = async () => {
   try {
     loadingVisitedRestaurants.value = true
-    const response = await getRestaurantVisitsForUser(userStore.getUserId())
+    const response = await getRestaurantVisitsForUser(route.params.id)
     visitedRestaurants.value = response.data.items
   } catch (error) {
     console.error('Failed to load restaurants:', error)
@@ -117,7 +119,7 @@ const loadRestaurantsData = async () => {
 const loadUserData = async () => {
   try {
     loadingUser.value = true
-    const response = await getUser(userStore.getUserId())
+    const response = await getUser(route.params.id)
     user.value = response.data
   } catch (error) {
     console.error('Failed to load user:', error)
@@ -157,9 +159,20 @@ const formatDate = (dateString) => {
   })
 }
 
-onMounted(async () => {
+const loadData = () => {
   loadRestaurantsData()
   loadUserData()
   loadVisitedRestaurantsData()
+}
+
+onMounted(async () => {
+  loadData()
 })
+
+watch(
+  () => route.params.id,
+  () => {
+    loadData()
+  },
+)
 </script>
