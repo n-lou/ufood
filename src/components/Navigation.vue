@@ -12,37 +12,7 @@
         </ul>
       </div>
       <div class="flex gap-2">
-        <div
-          class="relative"
-          @keydown.up.prevent="navigateUp"
-          @keydown.down.prevent="navigateDown"
-          @keydown.enter.prevent="selectItem"
-        >
-          <input
-            v-model="searchQuery"
-            type="text"
-            placeholder="Search"
-            class="input border select-primary text-black placeholder:text-gray-700"
-            @focus="searchFocused = true"
-            @blur="searchFocused = false"
-          />
-          <ul
-            v-if="searchQuery.length > 0 && searchFocused"
-            class="absolute top-10 left-0 bg-base-200 border rounded-md w-60 max-h-60 overflow-y-auto z-1000"
-          >
-            <li
-              v-for="(suggestion, index) in suggestions"
-              :key="suggestion.id"
-              @mousedown="gotToRestaurant(suggestion.id)"
-              :class="{ 'bg-gray-400': index === selectIndex }"
-              class="p-2 hover:bg-gray-400 cursor-pointer text-gray-700"
-            >
-              {{ suggestion.name }}
-            </li>
-            <li v-if="suggestions.length === 0" class="p-2 text-gray-500">No results found.</li>
-          </ul>
-        </div>
-
+        <SearchBar :searchRestaurants="true" :searchUsers="true" />
         <div v-if="userStore.isLoggedIn" class="dropdown dropdown-end">
           <div
             tabindex="0"
@@ -82,56 +52,16 @@
 </template>
 
 <script setup>
-import { ref, computed, watch } from 'vue'
+import { ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import restaurantsData from '@/data/restaurants.json'
+
 import { userStore } from '@/stores/userStore'
 import Cookies from 'js-cookie'
+import SearchBar from './SearchBar.vue'
 
 const userImg = ref('https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp')
 const router = useRouter()
 const route = useRoute()
-const searchQuery = ref('')
-const searchFocused = ref(false)
-const restaurants = restaurantsData.items ?? []
-
-const selectIndex = ref(-1)
-
-watch(searchQuery, () => {
-  selectIndex.value = -1
-})
-
-const navigateUp = () => {
-  if (selectIndex.value > 0) {
-    selectIndex.value--
-  }
-}
-
-const navigateDown = () => {
-  if (selectIndex.value < suggestions.value.length - 1) {
-    selectIndex.value++
-  }
-}
-
-const selectItem = () => {
-  if (selectIndex.value !== -1) {
-    const restaurantId = suggestions.value[selectIndex.value].id
-    gotToRestaurant(restaurantId)
-  }
-}
-
-const suggestions = computed(() => {
-  const query = searchQuery.value.toLowerCase().trim()
-
-  return restaurants
-    .filter((restaurant) => restaurant.name.toLowerCase().includes(query))
-    .slice(0, 5)
-})
-
-const gotToRestaurant = (restaurantId) => {
-  searchQuery.value = ''
-  router.push({ path: `/restaurant/${restaurantId}` })
-}
 
 const handleLogout = () => {
   userStore.clearUser()
