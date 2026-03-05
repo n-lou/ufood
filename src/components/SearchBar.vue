@@ -149,9 +149,14 @@ const suggestions = computed(() => {
 
   const suggestions = []
 
+  if (query === '') {
+    return []
+  }
+
   if (props.searchRestaurants) {
     const matches = restaurants.value
-      .filter((restaurant) => restaurant.name.toLowerCase().includes(query))
+      .filter((restaurant) => restaurant.name.toLowerCase().startsWith(query))
+      .slice(0, 5)
       .map((restaurant) => ({ ...restaurant, type: 'restaurant' }))
 
     suggestions.push(...matches)
@@ -159,11 +164,14 @@ const suggestions = computed(() => {
 
   if (props.searchUsers) {
     const matches = users.value
-      .filter((user) => user.name.toLowerCase().includes(query))
+      .filter((user) => user.name.toLowerCase().startsWith(query))
+      .slice(0, 5)
       .map((user) => ({ ...user, type: 'user' }))
 
     suggestions.push(...matches)
   }
+
+  suggestions.sort((a, b) => a.name.length - b.name.length)
 
   return suggestions.slice(0, 5)
 })
