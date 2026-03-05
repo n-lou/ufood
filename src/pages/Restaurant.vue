@@ -153,10 +153,6 @@ const visitCount = ref(0)
 const favorites = ref([])
 const favoriteModalRef = ref(null)
 
-const openFavoriteModal = () => {
-  favoriteModalRef.value?.openFavoriteModal()
-}
-
 const {
   isAddVisitModalOpen,
   addVisitRestaurantId,
@@ -166,40 +162,6 @@ const {
   ModalAddVisit,
   submit,
 } = useModalAddVisit()
-
-const handleSubmit = async (formData) => {
-  const result = await submit(formData)
-  if (result && !result.error && addVisitRestaurantId.value) {
-    visitCount.value += +1
-  }
-}
-
-const handleAddFavorite = async (id) => {
-  const favorite = favorites.value.find((favorite) => favorite.id === id)
-  if (!favorite) return
-  favorite.inFavorite = true
-  try {
-    await FavoritesController.addRestaurantToFavorites(id, restaurant.value.id)
-  } catch (error) {
-    favorite.inFavorite = false
-    console.error('Failed to add restaurant to fravorite:', error)
-  }
-}
-
-const handleRemoveFavorite = async (id) => {
-  const favorite = favorites.value.find((favorite) => favorite.id === id)
-  if (!favorite) {
-    console.log('nothing found')
-    return
-  }
-  favorite.inFavorite = false
-  try {
-    await FavoritesController.removeRestaurantFromFavorites(id, restaurant.value.id)
-  } catch (error) {
-    favorite.inFavorite = true
-    console.error('Failed to remove restaurant from fravorite:', error)
-  }
-}
 
 const loadRestaurantData = async () => {
   try {
@@ -237,16 +199,9 @@ const loadUserFavoritesData = async () => {
 }
 
 onMounted(async () => {
-  let time = Date.now()
   await loadRestaurantData()
-  console.log('loadRestaurantData:', Date.now() - time)
-  time = Date.now()
   await loadRestaurantVisitData()
-  console.log('loadRestaurantVisitData:', Date.now() - time)
-  time = Date.now()
   await loadUserFavoritesData()
-  console.log('loadUserFavoritesData:', Date.now() - time)
-  time = Date.now()
 
   const restaurantCoordinates = [
     restaurant.value.location.coordinates[1],
@@ -277,9 +232,10 @@ onMounted(async () => {
 
 watch(
   () => route.params.id,
-  () => {
-    loadRestaurantData()
-    loadRestaurantVisitData()
+  async () => {
+    await loadRestaurantData()
+    await loadRestaurantVisitData()
+    await loadUserFavoritesData()
   },
 )
 
@@ -341,5 +297,43 @@ const showRoute = () => {
       alert('Unable to get your location')
     },
   )
+}
+
+const handleSubmit = async (formData) => {
+  const result = await submit(formData)
+  if (result && !result.error && addVisitRestaurantId.value) {
+    visitCount.value += +1
+  }
+}
+
+const openFavoriteModal = () => {
+  favoriteModalRef.value?.openFavoriteModal()
+}
+
+const handleAddFavorite = async (id) => {
+  const favorite = favorites.value.find((favorite) => favorite.id === id)
+  if (!favorite) return
+  favorite.inFavorite = true
+  try {
+    await FavoritesController.addRestaurantToFavorites(id, restaurant.value.id)
+  } catch (error) {
+    favorite.inFavorite = false
+    console.error('Failed to add restaurant to fravorite:', error)
+  }
+}
+
+const handleRemoveFavorite = async (id) => {
+  const favorite = favorites.value.find((favorite) => favorite.id === id)
+  if (!favorite) {
+    console.log('nothing found')
+    return
+  }
+  favorite.inFavorite = false
+  try {
+    await FavoritesController.removeRestaurantFromFavorites(id, restaurant.value.id)
+  } catch (error) {
+    favorite.inFavorite = true
+    console.error('Failed to remove restaurant from fravorite:', error)
+  }
 }
 </script>
