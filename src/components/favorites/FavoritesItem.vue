@@ -7,15 +7,17 @@ const emit = defineEmits(['open', 'rename', 'delete'])
 
 <template>
   <div class="flex items-center justify-between w-full pr-1">
-    <a class="text-primary flex-1" @click="emit('open', favorite)">{{ favorite.title }}</a>
+    <a class="text-primary flex-1 truncate min-w-0" @click="emit('open', favorite)">{{
+      favorite.title
+    }}</a>
     <button
-      class="btn btn-ghost btn-xs text-primary hover:text-primary-focus p-1 ml-1"
+      class="btn btn-ghost btn-xs text-primary hover:text-primary-focus p-1 ml-1 shrink-0"
       @click.stop="emit('rename', favorite)"
     >
       rename
     </button>
     <button
-      class="btn btn-ghost btn-xs text-red-500 hover:text-red-700 p-1 ml-1"
+      class="btn btn-ghost btn-xs text-red-500 hover:text-red-700 p-1 ml-1 shrink-0"
       @click.stop="emit('delete', favorite.id)"
     >
       🗑️

@@ -16,7 +16,7 @@
       <div class="font-semibold w-fit text-right flex items-center">{{ user.rating }}pts</div>
     </div>
     <div class="user-favotires">
-      <FavoritesManager />
+      <FavoritesManager :user-id="route.params.id" />
     </div>
     <div class="divider divider-vertical divider-primary"></div>
     <div

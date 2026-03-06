@@ -9,7 +9,10 @@ const emit = defineEmits(['create', 'open', 'rename', 'delete'])
 <template>
   <div class="dropdown">
     <div tabindex="0" role="button" class="btn bg-primary text-white m-1">Favorites</div>
-    <ul tabindex="-1" class="dropdown-content menu bg-base-100 rounded-box z-1 w-52 p-2 shadow-sm">
+    <ul
+      tabindex="-1"
+      class="dropdown-content menu bg-base-100 rounded-box z-1 min-w-60 w-max max-w-xs p-2 shadow-sm"
+    >
       <li>
         <a class="text-base" @click="emit('create')">Create new favorite list</a>
       </li>

@@ -1,21 +1,25 @@
 <script setup>
-import { ref, onMounted } from 'vue'
+const props = defineProps({ userId: { type: [String, Number], default: null } })
+import { ref, onMounted, watch, computed } from 'vue'
 import { FavoritesController } from '@/services/favorites.service.js'
 import { userStore } from '@/stores/userStore.js'
 import { getUserInfo } from '@/services/auth.service.js'
 import FavoritesTextModal from '@/components/favorites/FavoritesTextModal.vue'
 import FavoritesListModal from '@/components/favorites/FavoritesListModal.vue'
 import FavoritesDropdown from '@/components/favorites/FavoritesDropdown.vue'
+import CreateFavoriteForm from '@/components/favorites/CreateFavorites.vue'
 
 const emit = defineEmits(['update:favorites'])
 
 const favorites = ref([])
-const createModalRef = ref(null)
-const newFavoriteName = ref('')
 const renameFavorite = ref('')
 const renameTarget = ref(null)
 const renameModalRef = ref(null)
 const listModalRef = ref(null)
+const createFormRef = ref(null)
+const MAX_LENGTH = 30
+
+const targetId = computed(() => props.userId || userStore.userId)
 
 const loadFavorites = async (userId) => {
   const res = await FavoritesController.getFavorites(userId)
@@ -48,37 +52,6 @@ onMounted(async () => {
   await loadFavorites(userId)
 })
 
-const openCreateModal = () => {
-  newFavoriteName.value = ''
-  createModalRef.value.showModal()
-}
-
-const confirmCreate = async () => {
-  if (newFavoriteName.value.trim()) {
-    try {
-      const res = await FavoritesController.createFavorites(
-        newFavoriteName.value.trim(),
-        userStore.userId,
-      )
-      const newListFromApi = res?.data
-
-      if (newListFromApi) {
-        const newEntry = {
-          id: newListFromApi.id,
-          title: newListFromApi.name,
-          restaurants: newListFromApi.restaurants ?? [],
-        }
-        favorites.value = [...favorites.value, newEntry]
-        emit('update:favorites', favorites.value)
-        createModalRef.value.closeModal()
-      }
-    } catch (error) {
-      console.error('Error on favorites creation:', error)
-      alert('Impossible to create the list, please try again later.')
-    }
-  }
-}
-
 const deleteFavorite = async (favoriteId) => {
   try {
     await FavoritesController.deleteFavorite(favoriteId)
@@ -93,6 +66,10 @@ const deleteFavorite = async (favoriteId) => {
 const updateFavorite = async () => {
   try {
     if (renameFavorite.value.trim()) {
+      if (renameFavorite.value.trim().length > MAX_LENGTH) {
+        return alert(`The name cannot be longer than ${MAX_LENGTH} characters.`)
+      }
+
       const rest = await FavoritesController.updateFavorite(
         renameTarget.value.id,
         renameFavorite.value.trim(),
@@ -118,6 +95,25 @@ const openRenameModal = (favorite) => {
   renameTarget.value = favorite
   renameModalRef.value.showModal()
 }
+
+const handleFavoriteCreated = (newFavorite) => {
+  favorites.value = [...favorites.value, newFavorite]
+  emit('update:favorites', favorites.value)
+}
+
+const openCreateModal = () => {
+  createFormRef.value.openCreateModal()
+}
+
+watch(
+  targetId,
+  async (newId) => {
+    favorites.value = []
+    emit('update:favorites', [])
+    await loadFavorites(newId)
+  },
+  { immediate: true },
+)
 </script>
 
 <template>
@@ -129,20 +125,8 @@ const openRenameModal = (favorite) => {
       @delete="deleteFavorite"
       @rename="openRenameModal"
     />
+    <CreateFavoriteForm ref="createFormRef" @created="handleFavoriteCreated" />
   </div>
-
-  <FavoritesTextModal
-    ref="createModalRef"
-    modal-title="Create a new favorite list"
-    :modal-model="newFavoriteName"
-    modal-action-label="Create"
-    @confirm="
-      (val) => {
-        newFavoriteName = val
-        confirmCreate()
-      }
-    "
-  />
 
   <FavoritesTextModal
     ref="renameModalRef"
