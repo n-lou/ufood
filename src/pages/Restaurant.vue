@@ -52,6 +52,7 @@
           :favorites="favorites"
           @addToFavorite="handleAddFavorite"
           @removeFromFavorite="handleRemoveFavorite"
+          @favoritesUpdated="handleFavoritesUpdated"
         />
       </div>
     </div>
@@ -335,5 +336,9 @@ const handleRemoveFavorite = async (id) => {
     favorite.inFavorite = true
     console.error('Failed to remove restaurant from fravorite:', error)
   }
+}
+
+const handleFavoritesUpdated = async () => {
+  await loadUserFavoritesData()
 }
 </script>
