@@ -1,6 +1,6 @@
 <script setup>
 import FavoritesGroup from '@/components/favorites/FavoritesGroup.vue'
-import { FavoritesController } from '@/services/favorites.service.js'
+import { getFavoriteById } from '@/services/favorites.service.js'
 
 import { ref, nextTick } from 'vue'
 import { getRestaurant } from '@/services/restaurants.service.js'
@@ -11,7 +11,7 @@ const selectedGroup = ref(null)
 const openListModal = async (favorite) => {
   selectedGroup.value = null
 
-  const res = await FavoritesController.getFavoriteID(favorite.id)
+  const res = await getFavoriteById(favorite.id)
   const fullList = res?.data
 
   if (fullList) {

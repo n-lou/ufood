@@ -1,6 +1,6 @@
 <script setup>
 import FavoritesTextModal from '@/components/favorites/FavoritesTextModal.vue'
-import { FavoritesController } from '@/services/favorites.service.js'
+import { createFavorites } from '@/services/favorites.service.js'
 import { userStore } from '@/stores/userStore.js'
 import { ref } from 'vue'
 const createModalRef = ref(null)
@@ -21,10 +21,7 @@ const confirmCreate = async () => {
         alert(`The name cannot be longer than ${MAX_LENGTH} characters.`)
         return
       }
-      const res = await FavoritesController.createFavorites(
-        newFavoriteName.value.trim(),
-        userStore.userId,
-      )
+      const res = await createFavorites(newFavoriteName.value.trim(), userStore.userId)
       const newListFromApi = res?.data
 
       if (newListFromApi) {

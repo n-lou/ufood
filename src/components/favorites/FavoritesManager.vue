@@ -1,7 +1,11 @@
 <script setup>
 const props = defineProps({ userId: { type: [String, Number], default: null } })
 import { ref, onMounted, watch, computed } from 'vue'
-import { FavoritesController } from '@/services/favorites.service.js'
+import {
+  getFavorites,
+  deleteFavorite as deleteFavoriteApi,
+  updateFavorite as updateFavoriteApi,
+} from '@/services/favorites.service.js'
 import { userStore } from '@/stores/userStore.js'
 import { getUserInfo } from '@/services/auth.service.js'
 import FavoritesTextModal from '@/components/favorites/FavoritesTextModal.vue'
@@ -22,7 +26,7 @@ const MAX_LENGTH = 30
 const targetId = computed(() => props.userId || userStore.userId)
 
 const loadFavorites = async (userId) => {
-  const res = await FavoritesController.getFavorites(userId)
+  const res = await getFavorites(userId)
   const data = res?.data
   if (data && data.items) {
     favorites.value = data.items
@@ -54,7 +58,7 @@ onMounted(async () => {
 
 const deleteFavorite = async (favoriteId) => {
   try {
-    await FavoritesController.deleteFavorite(favoriteId)
+    await deleteFavoriteApi(favoriteId)
     favorites.value = favorites.value.filter((f) => f.id !== favoriteId)
     emit('update:favorites', favorites.value)
   } catch (error) {
@@ -70,10 +74,7 @@ const updateFavorite = async () => {
         return alert(`The name cannot be longer than ${MAX_LENGTH} characters.`)
       }
 
-      const rest = await FavoritesController.updateFavorite(
-        renameTarget.value.id,
-        renameFavorite.value.trim(),
-      )
+      const rest = await updateFavoriteApi(renameTarget.value.id, renameFavorite.value.trim())
       const updatedList = rest?.data
       if (updatedList) {
         const index = favorites.value.findIndex((f) => f.id === renameTarget.value.id)
