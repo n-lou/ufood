@@ -3,6 +3,7 @@
     <span class="loading loading-ring loading-lg text-primary"></span>
   </div>
   <div v-else>
+    <Toast :show="toastStore.show" :message="toastStore.message" @close="toastStore.hideToast()" />
     <Navigation></Navigation>
     <router-view></router-view>
   </div>
@@ -10,7 +11,9 @@
 
 <script setup>
 import Navigation from './components/Navigation.vue'
+import Toast from '@/components/Toast.vue'
 import { userStore } from '@/stores/userStore'
+import { toastStore } from '@/stores/toastStore'
 import Cookies from 'js-cookie'
 import { onMounted } from 'vue'
 import { getUserInfo } from '@/services/auth.service.js'
