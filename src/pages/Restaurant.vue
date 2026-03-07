@@ -15,7 +15,9 @@
       </div>
 
       <!-- Restaurant lists -->
-      <div class="flex flex-row flex-wrap gap-2 items-center w-full">
+      <div
+        class="flex flex-row flex-wrap gap-2 items-center w-fit max-w-full justify-center md:justify-start"
+      >
         <button
           class="btn btn-outline btn-primary h-8 px-2 rounded-full tooltip md:tooltip-right tooltip-bottom"
           @click="
@@ -43,9 +45,9 @@
         <button
           class="btn btn-outline rounded-full h-8 px-2 tooltip md:tooltip-right tooltip-bottom flex items-center"
           @click="openFavoriteModal()"
-          data-tip="Add to a list"
+          data-tip="Add to favorite list"
         >
-          <ListPlus class="w-5 h-5" />
+          <HeartPlus class="w-5 h-5" />
         </button>
         <ModalAddToFavorites
           ref="favoriteModalRef"
@@ -137,7 +139,7 @@ import 'leaflet/dist/leaflet.css'
 import 'leaflet-routing-machine'
 import 'leaflet-routing-machine/dist/leaflet-routing-machine.css'
 
-import { Utensils, Plus, ListPlus } from 'lucide-vue-next'
+import { Utensils, Plus, HeartPlus } from 'lucide-vue-next'
 import { getRestaurantVisits } from '@/services/visits.service.js'
 import { useModalAddVisit } from '@/composables/useModalAddVisit.js'
 
