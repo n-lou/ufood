@@ -141,7 +141,11 @@ import { Utensils, Plus, ListPlus } from 'lucide-vue-next'
 import { getRestaurantVisits } from '@/services/visits.service.js'
 import { useModalAddVisit } from '@/composables/useModalAddVisit.js'
 
-import { FavoritesController } from '@/services/favorites.service.js'
+import {
+  getFavorites,
+  addRestaurantToFavorites,
+  removeRestaurantFromFavorites,
+} from '@/services/favorites.service.js'
 import ModalAddToFavorites from '@/components/restaurant/modalAddToFavorites.vue'
 import { userStore } from '@/stores/userStore'
 
@@ -193,7 +197,7 @@ const loadRestaurantVisitData = async () => {
 
 const loadUserFavoritesData = async () => {
   try {
-    const response = await FavoritesController.getFavorites(userStore.userId)
+    const response = await getFavorites(userStore.userId)
     favorites.value = response.data.items.map(({ id, name, restaurants }) => ({
       id,
       name,
@@ -321,7 +325,7 @@ const handleAddFavorite = async (id) => {
   if (!favorite) return
   favorite.inFavorite = true
   try {
-    await FavoritesController.addRestaurantToFavorites(id, restaurant.value.id)
+    await addRestaurantToFavorites(id, restaurant.value.id)
   } catch (error) {
     favorite.inFavorite = false
     console.error('Failed to add restaurant to fravorite:', error)
@@ -336,7 +340,7 @@ const handleRemoveFavorite = async (id) => {
   }
   favorite.inFavorite = false
   try {
-    await FavoritesController.removeRestaurantFromFavorites(id, restaurant.value.id)
+    await removeRestaurantFromFavorites(id, restaurant.value.id)
   } catch (error) {
     favorite.inFavorite = true
     console.error('Failed to remove restaurant from fravorite:', error)
