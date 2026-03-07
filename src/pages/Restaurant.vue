@@ -21,7 +21,7 @@
           @click="
             openAddVisitModal({ restaurantId: restaurant.id, restaurantName: restaurant.name })
           "
-          data-tip="Add a visit to this restaurant"
+          data-tip="Add a visit"
         >
           <span class="flex items-center gap-1">
             {{ visitCount }}
@@ -43,7 +43,7 @@
         <button
           class="btn btn-outline rounded-full h-8 px-2 tooltip md:tooltip-right tooltip-bottom flex items-center"
           @click="openFavoriteModal()"
-          data-tip="Add this restaurant to a list"
+          data-tip="Add to a list"
         >
           <ListPlus class="w-5 h-5" />
         </button>

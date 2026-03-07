@@ -1,14 +1,14 @@
 <template>
   <dialog class="modal" :class="{ 'modal-open': isAddVisitModalOpen }">
     <div class="modal-box animate-fade-in">
-      <h2 class="text-2xl font-bold">Ajouter une visite pour {{ addVisitRestaurantName }}</h2>
+      <h2 class="text-2xl font-bold">Add a visit for {{ addVisitRestaurantName }}</h2>
       <form @submit.prevent="addVisit">
         <div>
           <label for="date" class="text-primary">Date</label>
           <input type="date" id="date" v-model="date" class="input input-bordered w-full" />
         </div>
         <div>
-          <label for="rating" class="text-primary">Note</label>
+          <label for="rating" class="text-primary">Rating</label>
           <div class="badge badge-lg badge-outline badge-accent flex gap-1 items-center">
             <div class="rating rating-sm items-center">
               <input
@@ -32,7 +32,7 @@
           </div>
         </div>
         <div>
-          <label for="comment" class="text-primary">Commentaire</label>
+          <label for="comment" class="text-primary">Comment</label>
           <input type="text" id="comment" v-model="comment" class="input input-bordered w-full" />
         </div>
         <button
@@ -40,12 +40,12 @@
           class="btn btn-primary mt-4 disabled:opacity-50 disabled:cursor-not-allowed"
           :disabled="!date || rating === 0"
         >
-          Ajouter
+          Add
         </button>
       </form>
 
       <div class="modal-action">
-        <button class="btn" @click="closeAddVisitModal">Fermer</button>
+        <button class="btn" @click="closeAddVisitModal">Close</button>
       </div>
     </div>
   </dialog>

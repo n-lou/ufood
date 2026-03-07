@@ -78,7 +78,7 @@
           class="flex items-center justify-center font-bold p-0 ml-2 h-fit w-fit origin-right tooltip tooltip-left tooltip-end tooltip-neutral z-90"
           style="user-select: none"
           @click.stop="openAddVisitModal"
-          data-tip="Ajouter une visite pour ce restaurant"
+          data-tip="Add a visit"
         >
           <Plus
             class="text-primary cursor-pointer hover:text-primary-content hover:bg-primary rounded-full transition-all duration-300"
