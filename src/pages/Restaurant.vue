@@ -81,15 +81,20 @@
             <button class="btn btn-primary" @click="showRoute" :disabled="loadingRoute">
               {{ loadingRoute ? 'Calculating route...' : 'Get directions' }}
             </button>
-            <button
-              class="btn btn-primary"
-              @click="
-                openAddVisitModal({ restaurantId: restaurant.id, restaurantName: restaurant.name })
-              "
-            >
-              Have you visited this restaurant?<br />
-              Leave a review!
-            </button>
+            <div class="items-center flex flex-col">
+              <div>Have you visited this restaurant?</div>
+              <button
+                class="btn btn-primary w-full"
+                @click="
+                  openAddVisitModal({
+                    restaurantId: restaurant.id,
+                    restaurantName: restaurant.name,
+                  })
+                "
+              >
+                Leave a review!
+              </button>
+            </div>
           </div>
           <!-- Restaurant contact info -->
           <RestaurantContact
