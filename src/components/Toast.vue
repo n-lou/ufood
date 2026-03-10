@@ -2,17 +2,14 @@
 import { computed, ref, watch } from 'vue'
 
 const props = defineProps({
-  // Error message to display in the toast
   message: {
     type: String,
     default: '',
   },
-  // Whether the toast can be closed by the user
   dismissible: {
     type: Boolean,
     default: true,
   },
-  // Controls visibility from the parent (e.g. via toastStore.show)
   show: {
     type: Boolean,
     default: false,
