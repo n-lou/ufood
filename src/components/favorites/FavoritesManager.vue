@@ -2,10 +2,11 @@
 const props = defineProps({ userId: { type: [String, Number], default: null } })
 import { ref, onMounted, watch, computed } from 'vue'
 import {
-  getFavorites,
   deleteFavorite as deleteFavoriteApi,
   updateFavorite as updateFavoriteApi,
 } from '@/services/favorites.service.js'
+
+import { getFavorites } from '@/services/users.service.js'
 import { userStore } from '@/stores/userStore.js'
 import { getUserInfo } from '@/services/auth.service.js'
 import FavoritesTextModal from '@/components/favorites/FavoritesTextModal.vue'

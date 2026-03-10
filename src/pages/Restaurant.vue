@@ -9,6 +9,7 @@ import RestaurantContact from '@/components/restaurant/RestaurantContact.vue'
 import { getRestaurant } from '@/services/restaurants.service.js'
 import { onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
+import { getFavorites } from '@/services/users.service.js'
 import leaflet from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import 'leaflet-routing-machine'
@@ -19,7 +20,6 @@ import { getRestaurantVisits } from '@/services/visits.service.js'
 import { useModalAddVisit } from '@/composables/useModalAddVisit.js'
 
 import {
-  getFavorites,
   addRestaurantToFavorites,
   removeRestaurantFromFavorites,
 } from '@/services/favorites.service.js'
@@ -112,7 +112,7 @@ onMounted(async () => {
     `)
 
   // Redessiner la carte quand le conteneur change de taille (ratio dynamique)
-  const resizeObserver = new ResizeObserver(() => {
+  resizeObserver = new ResizeObserver(() => {
     leafletMap.value?.invalidateSize()
   })
   resizeObserver.observe(mapContainer.value)

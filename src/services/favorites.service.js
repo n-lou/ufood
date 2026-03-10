@@ -1,9 +1,5 @@
 import api from './api'
 
-export function getFavorites(userId) {
-  return api.get(`/users/${userId}/favorites`)
-}
-
 export function createFavorites(listName, ownerId) {
   return api.post(`/favorites`, { name: listName, owner: ownerId, restaurants: [] })
 }
