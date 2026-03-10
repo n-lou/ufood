@@ -31,7 +31,7 @@ npm install
 npm run dev
 ```
 
-## Delivery 1
+## Delivery 2
 
 To launch the application, run the following commands:
 
@@ -45,7 +45,7 @@ If open by ip address, the geolocation will not work due to browser security res
 
 ### Basic Application Usage
 
-#### Searching for restaurants with the search bar
+#### Searching for restaurants with the Home page search bar
 
 Enter a restaurant name into the search bar.
 You can navigate through the suggestions using the **arrow keys** and select a restaurant by pressing **Enter**.
@@ -53,6 +53,13 @@ You can navigate through the suggestions using the **arrow keys** and select a r
 <p>
 <img src="./docs/images/searchBar.png" alt="Search Bar Preview" width="300">
 </p>
+
+#### Searching for users or restaurants with the navbar search bar
+
+Enter a user name or restaurant name into the search bar.
+You can navigate through the suggestions using the **arrow keys** and select a restaurant by pressing **Enter**.
+
+Users are identified by the <img src="./docs/images/user_icon.png" alt="user icon" width="50"> icon and restaurants by the <img src="./docs/images/restaurant_icon.png" alt="restaurant icon" width="50" > icon in the suggestions.
 
 #### Filtering by price or meal type
 
@@ -79,6 +86,7 @@ On the restaurant's page, you will see the map. You can get directions from your
 ### Frameworks and Libraries Used
 
 - **axios**: 1.13.4
+- **js-cookie**: 3.0.5
 - **leaflet**: 1.9.4
 - **leaflet-routing-machine**: 3.2.12
 - **lucide-vue-next**: 0.563.0
