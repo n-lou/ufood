@@ -210,6 +210,8 @@ const loadUserFavoritesData = async () => {
   }
 }
 
+let resizeObserver = null
+
 onMounted(async () => {
   await loadRestaurantData()
   await loadRestaurantVisitData()
@@ -239,8 +241,9 @@ onMounted(async () => {
     leafletMap.value?.invalidateSize()
   })
   resizeObserver.observe(mapContainer.value)
-  onUnmounted(() => resizeObserver.disconnect())
 })
+
+onUnmounted(() => resizeObserver?.disconnect())
 
 watch(
   () => route.params.id,
