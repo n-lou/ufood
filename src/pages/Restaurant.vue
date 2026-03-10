@@ -1,128 +1,3 @@
-<template>
-  <div class="mx-5md:mx-20 p-2" v-if="restaurant">
-    <!-- Restaurant name title -->
-    <h1 class="text-5xl font-bold my-4 text-center md:text-left">{{ restaurant.name }}</h1>
-
-    <div class="flex flex-wrap flex-col my-4 mb-8 gap-2 items-center md:items-start">
-      <!-- Restaurant tags -->
-      <div class="flex flex-wrap gap-5 items-center">
-        <!-- Rating stars -->
-        <RestaurantRating :rating="restaurant.rating" />
-        <!-- Genres -->
-        <RestaurantGenres :genres="restaurant.genres" />
-        <!-- Price level -->
-        <RestaurantPriceRange :priceRange="restaurant.price_range" />
-      </div>
-
-      <!-- Restaurant lists -->
-      <div
-        class="flex flex-row flex-wrap gap-2 items-center w-fit max-w-full justify-center md:justify-start"
-      >
-        <button
-          class="btn btn-outline btn-primary h-8 px-2 rounded-full tooltip md:tooltip-right tooltip-bottom"
-          @click="
-            openAddVisitModal({ restaurantId: restaurant.id, restaurantName: restaurant.name })
-          "
-          data-tip="Add a visit"
-        >
-          <span class="flex items-center gap-1">
-            {{ visitCount }}
-            <span class="flex items-center">
-              <Utensils class="w-5 h-5" />
-              <Plus class="w-4 h-4" />
-            </span>
-          </span>
-        </button>
-
-        <div
-          v-for="favorite in favorites.filter((fav) => fav.inFavorite)"
-          :key="favorite.id"
-          class="flex justify-start items-center outline rounded-full px-2 h-8 whitespace-nowrap max-w-full min-w-0 truncate"
-        >
-          {{ favorite.name }}
-        </div>
-
-        <button
-          class="btn btn-outline rounded-full h-8 px-2 tooltip md:tooltip-right tooltip-bottom flex items-center"
-          @click="openFavoriteModal()"
-          data-tip="Add to favorite list"
-        >
-          <HeartPlus class="w-5 h-5" />
-        </button>
-        <ModalAddToFavorites
-          ref="favoriteModalRef"
-          :favorites="favorites"
-          @addToFavorite="handleAddFavorite"
-          @removeFromFavorite="handleRemoveFavorite"
-          @favoritesUpdated="handleFavoritesUpdated"
-        />
-      </div>
-    </div>
-
-    <div class="flex gap-5 flex-col items-center">
-      <!-- Restaurant pictures -->
-      <RestaurantCarousel :pictures="restaurant.pictures" class="w-full lg:size-1/2" />
-
-      <div class="flex gap-5 flex-col w-full md:flex-row justify-center">
-        <!-- Leaflet map container (ratio 16:9 conservé au redimensionnement) -->
-        <div ref="mapContainer" class="w-full aspect-video min-h-0 max-w-250 rounded-lg">
-          <!-- Calculating route overlay  -->
-          <div
-            v-if="loadingRoute"
-            class="absolute inset-0 flex flex-col items-center justify-center bg-white/70 z-1000 pointer-events-none"
-          >
-            <span class="loading loading-spinner loading-lg text-primary"></span>
-            <p class="mt-2 text-sm text-gray-700">Calculating route...</p>
-          </div>
-        </div>
-        <!-- End map -->
-
-        <div class="flex flex-col justify-start gap-5 flex-wrap">
-          <div class="flex flex-col gap-1">
-            <!-- Button to get directions -->
-            <button class="btn btn-primary" @click="showRoute" :disabled="loadingRoute">
-              {{ loadingRoute ? 'Calculating route...' : 'Get directions' }}
-            </button>
-            <div class="items-center flex flex-col">
-              <div>Have you visited this restaurant?</div>
-              <button
-                class="btn btn-primary w-full"
-                @click="
-                  openAddVisitModal({
-                    restaurantId: restaurant.id,
-                    restaurantName: restaurant.name,
-                  })
-                "
-              >
-                Leave a review!
-              </button>
-            </div>
-          </div>
-          <!-- Restaurant contact info -->
-          <RestaurantContact
-            :address="restaurant.address"
-            :tel="restaurant.tel"
-            :coordinates="restaurant.location.coordinates"
-          />
-          <!-- Opening hours -->
-          <RestaurantHours :hours="restaurant.opening_hours" />
-        </div>
-      </div>
-    </div>
-    <ModalAddVisit
-      v-if="isAddVisitModalOpen"
-      :isAddVisitModalOpen="isAddVisitModalOpen"
-      :addVisitRestaurantId="addVisitRestaurantId"
-      :addVisitRestaurantName="addVisitRestaurantName"
-      @close="closeAddVisitModal"
-      @addVisit="handleSubmit"
-    />
-  </div>
-  <div class="flex h-64 w-full items-center justify-center" v-else>
-    <span class="loading loading-ring loading-lg text-primary"></span>
-  </div>
-</template>
-
 <script setup>
 import RestaurantRating from '@/components/restaurant/RestaurantRating.vue'
 import RestaurantGenres from '@/components/restaurant/RestaurantGenres.vue'
@@ -356,3 +231,128 @@ const handleFavoritesUpdated = async () => {
   await loadUserFavoritesData()
 }
 </script>
+
+<template>
+  <div class="mx-5md:mx-20 p-2" v-if="restaurant">
+    <!-- Restaurant name title -->
+    <h1 class="text-5xl font-bold my-4 text-center md:text-left">{{ restaurant.name }}</h1>
+
+    <div class="flex flex-wrap flex-col my-4 mb-8 gap-2 items-center md:items-start">
+      <!-- Restaurant tags -->
+      <div class="flex flex-wrap gap-5 items-center">
+        <!-- Rating stars -->
+        <RestaurantRating :rating="restaurant.rating" />
+        <!-- Genres -->
+        <RestaurantGenres :genres="restaurant.genres" />
+        <!-- Price level -->
+        <RestaurantPriceRange :priceRange="restaurant.price_range" />
+      </div>
+
+      <!-- Restaurant lists -->
+      <div
+        class="flex flex-row flex-wrap gap-2 items-center w-fit max-w-full justify-center md:justify-start"
+      >
+        <button
+          class="btn btn-outline btn-primary h-8 px-2 rounded-full tooltip md:tooltip-right tooltip-bottom"
+          @click="
+            openAddVisitModal({ restaurantId: restaurant.id, restaurantName: restaurant.name })
+          "
+          data-tip="Add a visit"
+        >
+          <span class="flex items-center gap-1">
+            {{ visitCount }}
+            <span class="flex items-center">
+              <Utensils class="w-5 h-5" />
+              <Plus class="w-4 h-4" />
+            </span>
+          </span>
+        </button>
+
+        <div
+          v-for="favorite in favorites.filter((fav) => fav.inFavorite)"
+          :key="favorite.id"
+          class="flex justify-start items-center outline rounded-full px-2 h-8 whitespace-nowrap max-w-full min-w-0 truncate"
+        >
+          {{ favorite.name }}
+        </div>
+
+        <button
+          class="btn btn-outline rounded-full h-8 px-2 tooltip md:tooltip-right tooltip-bottom flex items-center"
+          @click="openFavoriteModal()"
+          data-tip="Add to favorite list"
+        >
+          <HeartPlus class="w-5 h-5" />
+        </button>
+        <ModalAddToFavorites
+          ref="favoriteModalRef"
+          :favorites="favorites"
+          @addToFavorite="handleAddFavorite"
+          @removeFromFavorite="handleRemoveFavorite"
+          @favoritesUpdated="handleFavoritesUpdated"
+        />
+      </div>
+    </div>
+
+    <div class="flex gap-5 flex-col items-center">
+      <!-- Restaurant pictures -->
+      <RestaurantCarousel :pictures="restaurant.pictures" class="w-full lg:size-1/2" />
+
+      <div class="flex gap-5 flex-col w-full md:flex-row justify-center">
+        <!-- Leaflet map container (ratio 16:9 conservé au redimensionnement) -->
+        <div ref="mapContainer" class="w-full aspect-video min-h-0 max-w-250 rounded-lg">
+          <!-- Calculating route overlay  -->
+          <div
+            v-if="loadingRoute"
+            class="absolute inset-0 flex flex-col items-center justify-center bg-white/70 z-1000 pointer-events-none"
+          >
+            <span class="loading loading-spinner loading-lg text-primary"></span>
+            <p class="mt-2 text-sm text-gray-700">Calculating route...</p>
+          </div>
+        </div>
+        <!-- End map -->
+
+        <div class="flex flex-col justify-start gap-5 flex-wrap">
+          <div class="flex flex-col gap-1">
+            <!-- Button to get directions -->
+            <button class="btn btn-primary" @click="showRoute" :disabled="loadingRoute">
+              {{ loadingRoute ? 'Calculating route...' : 'Get directions' }}
+            </button>
+            <div class="items-center flex flex-col">
+              <div>Have you visited this restaurant?</div>
+              <button
+                class="btn btn-primary w-full"
+                @click="
+                  openAddVisitModal({
+                    restaurantId: restaurant.id,
+                    restaurantName: restaurant.name,
+                  })
+                "
+              >
+                Leave a review!
+              </button>
+            </div>
+          </div>
+          <!-- Restaurant contact info -->
+          <RestaurantContact
+            :address="restaurant.address"
+            :tel="restaurant.tel"
+            :coordinates="restaurant.location.coordinates"
+          />
+          <!-- Opening hours -->
+          <RestaurantHours :hours="restaurant.opening_hours" />
+        </div>
+      </div>
+    </div>
+    <ModalAddVisit
+      v-if="isAddVisitModalOpen"
+      :isAddVisitModalOpen="isAddVisitModalOpen"
+      :addVisitRestaurantId="addVisitRestaurantId"
+      :addVisitRestaurantName="addVisitRestaurantName"
+      @close="closeAddVisitModal"
+      @addVisit="handleSubmit"
+    />
+  </div>
+  <div class="flex h-64 w-full items-center justify-center" v-else>
+    <span class="loading loading-ring loading-lg text-primary"></span>
+  </div>
+</template>

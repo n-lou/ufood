@@ -144,5 +144,3 @@ watch(
 
   <FavoritesListModal ref="listModalRef" />
 </template>
-
-<style scoped></style>

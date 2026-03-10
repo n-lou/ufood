@@ -1,3 +1,40 @@
+<script setup>
+import { ref } from 'vue'
+
+const date = ref('')
+const rating = ref(0)
+const comment = ref('')
+
+const emit = defineEmits(['addVisit', 'close'])
+
+/* const props =  */ defineProps({
+  isAddVisitModalOpen: {
+    type: Boolean,
+    required: true,
+  },
+  addVisitRestaurantId: {
+    type: String,
+    required: true,
+  },
+  addVisitRestaurantName: {
+    type: String,
+    required: true,
+  },
+})
+
+const addVisit = () => {
+  emit('addVisit', {
+    date: date.value,
+    rating: rating.value,
+    comment: comment.value,
+  })
+}
+
+const closeAddVisitModal = () => {
+  emit('close')
+}
+</script>
+
 <template>
   <dialog class="modal" :class="{ 'modal-open': isAddVisitModalOpen }">
     <div class="modal-box animate-fade-in">
@@ -50,40 +87,3 @@
     </div>
   </dialog>
 </template>
-
-<script setup>
-import { ref } from 'vue'
-
-const date = ref('')
-const rating = ref(0)
-const comment = ref('')
-
-const emit = defineEmits(['addVisit', 'close'])
-
-/* const props =  */ defineProps({
-  isAddVisitModalOpen: {
-    type: Boolean,
-    required: true,
-  },
-  addVisitRestaurantId: {
-    type: String,
-    required: true,
-  },
-  addVisitRestaurantName: {
-    type: String,
-    required: true,
-  },
-})
-
-const addVisit = () => {
-  emit('addVisit', {
-    date: date.value,
-    rating: rating.value,
-    comment: comment.value,
-  })
-}
-
-const closeAddVisitModal = () => {
-  emit('close')
-}
-</script>

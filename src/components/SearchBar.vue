@@ -1,50 +1,3 @@
-<template>
-  <div
-    class="relative"
-    @keydown.up.prevent="navigateUp"
-    @keydown.down.prevent="navigateDown"
-    @keydown.enter.prevent="handleSelectItem()"
-  >
-    <input
-      v-model="searchQuery"
-      type="text"
-      :placeholder="textHint ?? 'Search'"
-      class="input border select-primary text-black placeholder:text-gray-700"
-      @focus="searchFocused = true"
-      @blur="searchFocused = false"
-      v-bind="$attrs"
-    />
-    <ul
-      v-if="searchQuery.length > 0 && searchFocused"
-      v-bind="$attrs"
-      class="absolute top-10 left-0 bg-base-200 border rounded-md w-60 max-h-60 overflow-y-auto z-1000"
-    >
-      <li v-if="loadingRestaurants" class="flex p-2 text-gray-500 items-center justify-center">
-        <span class="loading loading-ring loading-lg text-primary"></span>
-      </li>
-      <li v-else-if="suggestions.length === 0" class="p-2 text-gray-500">No results found.</li>
-      <li
-        v-else
-        v-for="(suggestion, index) in suggestions"
-        :key="suggestion.id"
-        @mousedown="handleSelectItem(suggestion)"
-        :class="{ 'bg-gray-400': index === selectIndex }"
-        class="p-2 hover:bg-gray-400 cursor-pointer text-gray-700"
-      >
-        <div class="flex flex-row">
-          <span class="mr-2" v-if="searchRestaurants && searchUsers">
-            <User v-if="suggestion.type === 'user'" class="text-accent" />
-            <Store v-else-if="suggestion.type === 'restaurant'" class="text-primary" />
-          </span>
-          <span>
-            {{ suggestion.name }}
-          </span>
-        </div>
-      </li>
-    </ul>
-  </div>
-</template>
-
 <script setup>
 import { ref, computed, watch } from 'vue'
 import { useRouter } from 'vue-router'
@@ -185,3 +138,50 @@ const suggestions = computed(() => {
   return suggestions.slice(0, 5)
 })
 </script>
+
+<template>
+  <div
+    class="relative"
+    @keydown.up.prevent="navigateUp"
+    @keydown.down.prevent="navigateDown"
+    @keydown.enter.prevent="handleSelectItem()"
+  >
+    <input
+      v-model="searchQuery"
+      type="text"
+      :placeholder="textHint ?? 'Search'"
+      class="input border select-primary text-black placeholder:text-gray-700"
+      @focus="searchFocused = true"
+      @blur="searchFocused = false"
+      v-bind="$attrs"
+    />
+    <ul
+      v-if="searchQuery.length > 0 && searchFocused"
+      v-bind="$attrs"
+      class="absolute top-10 left-0 bg-base-200 border rounded-md w-60 max-h-60 overflow-y-auto z-1000"
+    >
+      <li v-if="loadingRestaurants" class="flex p-2 text-gray-500 items-center justify-center">
+        <span class="loading loading-ring loading-lg text-primary"></span>
+      </li>
+      <li v-else-if="suggestions.length === 0" class="p-2 text-gray-500">No results found.</li>
+      <li
+        v-else
+        v-for="(suggestion, index) in suggestions"
+        :key="suggestion.id"
+        @mousedown="handleSelectItem(suggestion)"
+        :class="{ 'bg-gray-400': index === selectIndex }"
+        class="p-2 hover:bg-gray-400 cursor-pointer text-gray-700"
+      >
+        <div class="flex flex-row">
+          <span class="mr-2" v-if="searchRestaurants && searchUsers">
+            <User v-if="suggestion.type === 'user'" class="text-accent" />
+            <Store v-else-if="suggestion.type === 'restaurant'" class="text-primary" />
+          </span>
+          <span>
+            {{ suggestion.name }}
+          </span>
+        </div>
+      </li>
+    </ul>
+  </div>
+</template>

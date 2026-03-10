@@ -1,3 +1,26 @@
+<script setup>
+import { ref } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+
+import { userStore } from '@/stores/userStore'
+import Cookies from 'js-cookie'
+import SearchBar from './SearchBar.vue'
+
+const userImg = ref('https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp')
+const router = useRouter()
+const route = useRoute()
+
+const handleLogout = () => {
+  userStore.clearUser()
+  Cookies.remove('token')
+  router.push({ name: 'Login' })
+}
+
+const closeMenu = () => {
+  document.activeElement?.blur()
+}
+</script>
+
 <template>
   <nav v-if="!route.meta.hideNavbar" class="bg-base-200 text-primary">
     <div class="navbar bg-base-200 shadow-sm gap-6 inset-0">
@@ -54,26 +77,3 @@
     </div>
   </nav>
 </template>
-
-<script setup>
-import { ref } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
-
-import { userStore } from '@/stores/userStore'
-import Cookies from 'js-cookie'
-import SearchBar from './SearchBar.vue'
-
-const userImg = ref('https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp')
-const router = useRouter()
-const route = useRoute()
-
-const handleLogout = () => {
-  userStore.clearUser()
-  Cookies.remove('token')
-  router.push({ name: 'Login' })
-}
-
-const closeMenu = () => {
-  document.activeElement?.blur()
-}
-</script>

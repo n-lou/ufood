@@ -44,5 +44,3 @@ defineExpose({ showModal, closeModal })
     </div>
   </dialog>
 </template>
-
-<style scoped></style>

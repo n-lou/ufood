@@ -55,5 +55,3 @@ defineExpose({ openListModal })
     </form>
   </dialog>
 </template>
-
-<style scoped></style>

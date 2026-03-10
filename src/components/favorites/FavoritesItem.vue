@@ -24,5 +24,3 @@ const emit = defineEmits(['open', 'rename', 'delete'])
     </button>
   </div>
 </template>
-
-<style scoped></style>

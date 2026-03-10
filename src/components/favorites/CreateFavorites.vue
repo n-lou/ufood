@@ -57,5 +57,3 @@ defineExpose({ openCreateModal })
     "
   />
 </template>
-
-<style scoped></style>

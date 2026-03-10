@@ -6,6 +6,7 @@ defineProps({
 })
 const emit = defineEmits(['create', 'open', 'rename', 'delete'])
 </script>
+
 <template>
   <div class="dropdown">
     <div tabindex="0" role="button" class="btn bg-primary text-white m-1">Favorites</div>
@@ -28,5 +29,3 @@ const emit = defineEmits(['create', 'open', 'rename', 'delete'])
     </ul>
   </div>
 </template>
-
-<style scoped></style>
