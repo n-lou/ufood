@@ -45,6 +45,14 @@ If open by ip address, the geolocation will not work due to browser security res
 
 ### Basic Application Usage
 
+#### Accessing the application
+
+Log in or create an account to access the aplication.
+
+<p>
+    <img src="./docs/images/login.png" alt="Login form" width="300">
+</p>
+
 #### Searching for restaurants with the Home page search bar
 
 Enter a restaurant name into the search bar.
@@ -69,6 +77,24 @@ You can filter restaurants by price or meal type using the filters located at th
 <img src="./docs/images/searchFilter.png" alt="Filters Preview" width="500">
 </p>
 
+#### Adding a visit to a restaurant
+
+On the Home page, or the Restaurant page, click on the <img src="./docs/images/add_visit_icon.png"> icon to add a visit and leave a comment.
+
+You can also click the `Leave a review!` button on the restaurant page.
+
+#### Accessing the Restaurant Page
+
+To go to a restaurant's page, you can search for a restaurant in the search bar or click on one on the home page.
+
+On the restaurant's page, you will see the map. You can get directions from your current location by clicking on **Get directions**.
+
+#### Managing favorite lists
+
+On the user profile page, click on the `Favorites` button on the upper-left corner to create, modify or delete a list, or select a list to see its restaurants.
+
+To add or remove a restaurant on a favorite list, go the the restaurant page and click the <img src="./docs/images/add_favorite_icon.png"> icon and select or unselect the list(s).
+
 #### Accessing the user profile page
 
 To go to the current user's profile page, click on the profile image in the navigation bar and select `user profile`.
@@ -76,12 +102,6 @@ To go to the current user's profile page, click on the profile image in the navi
 <p>
 <img src="./docs/images/userMenu.png" alt="User Menu Preview" width="200">
 </p>
-
-#### Accessing the Restaurant Page
-
-To go to a restaurant's page, you can search for a restaurant in the search bar or click on one on the home page.
-
-On the restaurant's page, you will see the map. You can get directions from your current location by clicking on **Get directions**.
 
 ### Frameworks and Libraries Used
 
