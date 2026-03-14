@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue'
+import { ref, watch } from 'vue'
 
 const date = ref('')
 const rating = ref(0)
@@ -7,7 +7,7 @@ const comment = ref('')
 
 const emit = defineEmits(['addVisit', 'close'])
 
-/* const props =  */ defineProps({
+const props = defineProps({
   isAddVisitModalOpen: {
     type: Boolean,
     required: true,
@@ -20,7 +20,27 @@ const emit = defineEmits(['addVisit', 'close'])
     type: String,
     required: true,
   },
+  addVisitVisit: {
+    type: Object,
+    required: false,
+  },
 })
+
+watch(
+  () => [props.isAddVisitModalOpen, props.addVisitVisit],
+  ([isOpen, visit]) => {
+    if (isOpen && visit) {
+      date.value = visit.date ? new Date(visit.date).toISOString().split('T')[0] : ''
+      rating.value = visit.rating || 0
+      comment.value = visit.comment || ''
+    } else if (isOpen && !visit) {
+      date.value = ''
+      rating.value = 0
+      comment.value = ''
+    }
+  },
+  { immediate: true },
+)
 
 const addVisit = () => {
   emit('addVisit', {
@@ -38,11 +58,19 @@ const closeAddVisitModal = () => {
 <template>
   <dialog class="modal" :class="{ 'modal-open': isAddVisitModalOpen }">
     <div class="modal-box animate-fade-in">
-      <h2 class="text-2xl font-bold">Add a visit for {{ addVisitRestaurantName }}</h2>
+      <h2 class="text-2xl font-bold">
+        {{ addVisitVisit ? 'Visit for' : 'Add a visit for' }} {{ addVisitRestaurantName }}
+      </h2>
       <form @submit.prevent="addVisit">
         <div>
           <label for="date" class="text-primary">Date</label>
-          <input type="date" id="date" v-model="date" class="input input-bordered w-full" />
+          <input
+            type="date"
+            id="date"
+            v-model="date"
+            class="input input-bordered w-full"
+            :disabled="!!addVisitVisit"
+          />
         </div>
         <div>
           <label for="rating" class="text-primary">Rating</label>
@@ -64,18 +92,26 @@ const closeAddVisitModal = () => {
                 type="radio"
                 name="rating-5"
                 class="mask mask-star bg-warning cursor-default"
+                :disabled="!!addVisitVisit"
               />
             </div>
           </div>
         </div>
         <div>
           <label for="comment" class="text-primary">Comment</label>
-          <input type="text" id="comment" v-model="comment" class="input input-bordered w-full" />
+          <input
+            type="text"
+            id="comment"
+            v-model="comment"
+            class="input input-bordered w-full"
+            :disabled="!!addVisitVisit"
+          />
         </div>
         <button
           type="submit"
           class="btn btn-primary mt-4 disabled:opacity-50 disabled:cursor-not-allowed"
           :disabled="!date || rating === 0"
+          :hidden="addVisitVisit"
         >
           Add
         </button>

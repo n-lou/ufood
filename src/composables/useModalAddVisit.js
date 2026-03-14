@@ -9,11 +9,13 @@ export function useModalAddVisit() {
   const isAddVisitModalOpen = ref(false)
   const addVisitRestaurantId = ref(null)
   const addVisitRestaurantName = ref(null)
+  const addVisitVisit = ref(null)
 
   const openAddVisitModal = (data) => {
     isAddVisitModalOpen.value = true
     addVisitRestaurantId.value = data.restaurantId
     addVisitRestaurantName.value = data.restaurantName
+    addVisitVisit.value = data.visit
   }
 
   const closeAddVisitModal = () => {
@@ -43,6 +45,7 @@ export function useModalAddVisit() {
     addVisitRestaurantName,
     openAddVisitModal,
     closeAddVisitModal,
+    addVisitVisit,
     ModalAddVisit,
     submit,
   }

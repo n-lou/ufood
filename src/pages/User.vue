@@ -5,7 +5,35 @@ import { getRestaurants } from '@/services/restaurants.service.js'
 import { getRestaurantVisitsForUser, getUser } from '@/services/users.service.js'
 import RestaurantCard from '@/components/restaurant/RestaurantCard.vue'
 import FavoritesManager from '@/components/favorites/FavoritesManager.vue'
+import { useModalAddVisit } from '@/composables/useModalAddVisit.js'
 
+const {
+  isAddVisitModalOpen,
+  addVisitRestaurantId,
+  addVisitRestaurantName,
+  openAddVisitModal,
+  closeAddVisitModal,
+  addVisitVisit,
+  ModalAddVisit,
+  submit,
+} = useModalAddVisit()
+
+const handleOpenAddVisitModal = (restaurantId, restaurantName, visit) => {
+  openAddVisitModal({ restaurantId, restaurantName, visit })
+}
+
+const refreshVisitTriggers = ref({})
+
+const handleSubmit = async (formData) => {
+  const result = await submit(formData)
+  if (result && !result.error && addVisitRestaurantId.value) {
+    refreshVisitTriggers.value = {
+      ...refreshVisitTriggers.value,
+      [addVisitRestaurantId.value]: Date.now(),
+    }
+    await loadVisitedRestaurantsData()
+  }
+}
 const user = ref()
 const restaurants = ref([])
 const visitedRestaurants = ref([])
@@ -51,20 +79,19 @@ const loadUserData = async () => {
 }
 
 const visitedRestaurantsList = computed(() => {
-  const visitsMap = new Map(visitedRestaurants.value.map((visit) => [visit.restaurant_id, visit]))
+  const visitsByRestaurant = new Map()
+  for (const visit of visitedRestaurants.value) {
+    const existing = visitsByRestaurant.get(visit.restaurant_id) ?? []
+    existing.push(visit)
+    visitsByRestaurant.set(visit.restaurant_id, existing)
+  }
 
   return restaurants.value
-    .filter((restaurant) => visitsMap.has(restaurant.id))
-    .map((restaurant) => {
-      const visit = visitsMap.get(restaurant.id)
-
-      return {
-        ...restaurant,
-        commentOfVisit: visit.comment,
-        ratingOfVisit: visit.rating,
-        dateOfVisit: visit.date,
-      }
-    })
+    .filter((restaurant) => visitsByRestaurant.has(restaurant.id))
+    .map((restaurant) => ({
+      ...restaurant,
+      visits: visitsByRestaurant.get(restaurant.id),
+    }))
 })
 
 const formatDate = (dateString) => {
@@ -75,9 +102,6 @@ const formatDate = (dateString) => {
     year: 'numeric',
     month: 'long',
     day: 'numeric',
-    hour: 'numeric',
-    minute: 'numeric',
-    second: 'numeric',
   })
 }
 
@@ -100,79 +124,86 @@ watch(
 </script>
 
 <template>
-  <div v-if="user" class="bg-base-100 text-base-content main-page">
-    <div
-      class="user-info-container flex flex-row gap-2 items-center w-full rounded-full bg-linear-to-r/longer from-blue-100 to-yellow-500 p-2 justify-between"
-    >
-      <div class="flex items-center gap-2">
-        <div class="avatar shrink-0" style="user-select: none">
-          <img
-            class="rounded-full size-16"
-            src="https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp"
-            alt="user's profile picture"
-          />
+  <div>
+    <div v-if="user" class="bg-base-100 text-base-content main-page">
+      <div
+        class="user-info-container flex flex-row gap-2 items-center w-full rounded-full bg-linear-to-r/longer from-blue-100 to-yellow-500 p-2 justify-between"
+      >
+        <div class="flex items-center gap-2">
+          <div class="avatar shrink-0" style="user-select: none">
+            <img
+              class="rounded-full size-16"
+              src="https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp"
+              alt="user's profile picture"
+            />
+          </div>
+          <span class="text-2xl text-wrap min-w-0 w-fit break-all">{{ user.name }}</span>
         </div>
-        <span class="text-2xl text-wrap min-w-0 w-fit break-all">{{ user.name }}</span>
+        <div class="font-semibold w-fit text-right flex items-center">{{ user.rating }}pts</div>
       </div>
-      <div class="font-semibold w-fit text-right flex items-center">{{ user.rating }}pts</div>
-    </div>
-    <div class="user-favotires">
-      <FavoritesManager :user-id="route.params.id" />
-    </div>
-    <div class="divider divider-vertical divider-primary"></div>
-    <div
-      class="flex text-5xl p-5 text-primary text-shadow-lg shadow-primary-content bg-base-100 items-center justify-center text-center mb-4 w-full"
-      v-if="visitedRestaurantsList.length > 0"
-    >
-      {{ visitedRestaurantsList.length > 1 ? 'Visited Restaurants' : 'Visited Restaurant' }}
-    </div>
-    <div
-      class="visited-restaurant-container grid gap-4 grid-cols-[repeat(auto-fit,minmax(16rem,max-content))] justify-center"
-    >
-      <template v-if="visitedRestaurantsList.length > 0">
-        <div
-          v-for="restaurant in visitedRestaurantsList"
-          :key="restaurant.id"
-          class="w-full max-w-100"
-        >
-          <div class="flex flex-col w-full">
-            <RestaurantCard :restaurant="restaurant" />
+      <div class="user-favotires">
+        <FavoritesManager :user-id="route.params.id" />
+      </div>
+      <div class="divider divider-vertical divider-primary"></div>
+      <div
+        class="flex text-5xl p-5 text-primary text-shadow-lg shadow-primary-content bg-base-100 items-center justify-center text-center mb-4 w-full"
+        v-if="visitedRestaurantsList.length > 0"
+      >
+        {{ visitedRestaurantsList.length > 1 ? 'Visited Restaurants' : 'Visited Restaurant' }}
+      </div>
+      <div
+        class="visited-restaurant-container grid gap-4 grid-cols-[repeat(auto-fit,minmax(16rem,max-content))] justify-center"
+      >
+        <template v-if="visitedRestaurantsList.length > 0">
+          <div
+            v-for="restaurant in visitedRestaurantsList"
+            :key="restaurant.id"
+            class="w-full max-w-100"
+          >
+            <div class="flex flex-col w-full">
+              <RestaurantCard
+                :restaurant="restaurant"
+                :refreshVisitTrigger="refreshVisitTriggers[restaurant.id]"
+                @openAddVisitModal="handleOpenAddVisitModal(restaurant.id, restaurant.name)"
+              />
 
-            <div class="bg-base-200 p-4 rounded-b-lg shadow-md space-y-2 w-full">
-              <div class="text-sm">
-                <span class="font-semibold">Personal comment:</span>
-                <p class="text-base-content/80 whitespace-pre-line break-words">
-                  {{ restaurant.commentOfVisit || 'No comment' }}
-                </p>
-              </div>
-
-              <div class="text-sm">
-                <span class="font-semibold">Personal rating:</span>
-                ⭐ {{ restaurant.ratingOfVisit }}/5
-              </div>
-
-              <div class="flex items-center justify-between text-sm">
-                <span class="text-base-content/60">Visited on</span>
-
-                <span class="font-medium text-primary">
-                  {{ formatDate(restaurant.dateOfVisit) }}
-                </span>
+              <div class="bg-base-200 p-4 rounded-b-lg shadow-md space-y-4 w-full">
+                <div class="font-semibold text-sm">Lastest visits :</div>
+                <div
+                  v-for="(visit, visitIndex) in restaurant.visits.reverse().slice(0, 5)"
+                  :key="visit.id ?? `visit-${visitIndex}`"
+                  class="border-b border-base-300 last:border-0 cursor-pointer hover:bg-base-300"
+                  @click="handleOpenAddVisitModal(restaurant.id, restaurant.name, visit)"
+                >
+                  <div>
+                    <span>{{ visit.rating }}/5 ⭐</span> <span>{{ formatDate(visit.date) }}</span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
-        </div>
-      </template>
-      <div v-else>
-        <div class="text-center text-lg">
-          <p class="text-center font-semibold text-lg">
-            {{ user.name }} hasn't visited any restaurants…
-          </p>
-          <router-link to="/" class="text-primary hover:underline text-sm"> Home </router-link>
+        </template>
+        <div v-else>
+          <div class="text-center text-lg">
+            <p class="text-center font-semibold text-lg">
+              {{ user.name }} hasn't visited any restaurants…
+            </p>
+            <router-link to="/" class="text-primary hover:underline text-sm"> Home </router-link>
+          </div>
         </div>
       </div>
     </div>
-  </div>
-  <div v-else class="items-center justify-center flex h-96">
-    <span class="loading loading-ring loading-lg text-primary"></span>
+    <div v-else class="items-center justify-center flex h-96">
+      <span class="loading loading-ring loading-lg text-primary"></span>
+    </div>
+    <ModalAddVisit
+      v-if="isAddVisitModalOpen"
+      :isAddVisitModalOpen="isAddVisitModalOpen"
+      :addVisitRestaurantId="addVisitRestaurantId"
+      :addVisitRestaurantName="addVisitRestaurantName"
+      :addVisitVisit="addVisitVisit"
+      @close="closeAddVisitModal"
+      @addVisit="handleSubmit"
+    />
   </div>
 </template>

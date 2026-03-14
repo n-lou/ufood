@@ -10,7 +10,7 @@ export function getUser(id) {
 }
 
 export function getRestaurantVisitsForUser(id) {
-  return api.get(`/users/${id}/restaurants/visits`)
+  return api.get(`/users/${id}/restaurants/visits?limit=100`)
 }
 
 export function getFavorites(userId) {
