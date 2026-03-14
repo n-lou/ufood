@@ -55,6 +55,11 @@ const props = defineProps({
     type: Number,
     default: undefined,
   },
+  hideAddVisitButton: {
+    type: Boolean,
+    required: false,
+    default: false,
+  },
 })
 
 const totalVisits = ref(0)
@@ -163,6 +168,7 @@ onMounted(() => {
         <span
           class="flex items-center justify-center font-bold p-0 ml-2 h-fit w-fit origin-right tooltip tooltip-left tooltip-end tooltip-neutral z-90"
           style="user-select: none"
+          :hidden="hideAddVisitButton"
           @click.stop="openAddVisitModal"
           data-tip="Add a visit"
         >

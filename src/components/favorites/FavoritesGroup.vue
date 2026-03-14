@@ -20,28 +20,30 @@ const removeRestaurant = async (restaurantId) => {
 </script>
 
 <template>
-  <div class="flex items-center justify-between mb-6">
-    <h2 class="text-2xl font-bold text-primary">{{ props.group?.title ?? 'Favorites' }}</h2>
-  </div>
-  <div
-    v-if="props.group?.restaurants?.length > 0"
-    class="grid gap-4 grid-cols-[repeat(auto-fit,minmax(16rem,max-content))]"
-  >
-    <div
-      v-for="restaurant in props.group.restaurants"
-      :key="restaurant.id"
-      class="flex flex-col gap-2"
-    >
-      <RestaurantCard :restaurant="restaurant" />
-      <button
-        class="btn btn-sm btn-outline btn-error w-full mt-1"
-        @click="removeRestaurant(restaurant.id)"
-      >
-        Remove from favorites
-      </button>
+  <div>
+    <div class="flex items-center justify-between mb-6">
+      <h2 class="text-2xl font-bold text-primary">{{ props.group?.title ?? 'Favorites' }}</h2>
     </div>
-  </div>
-  <div v-else class="text-center py-10">
-    <p class="font-semibold text-lg">No restaurants in this list yet…</p>
+    <div
+      v-if="props.group?.restaurants?.length > 0"
+      class="grid gap-4 grid-cols-[repeat(auto-fit,minmax(16rem,max-content))]"
+    >
+      <div
+        v-for="restaurant in props.group.restaurants"
+        :key="restaurant.id"
+        class="flex flex-col gap-2"
+      >
+        <RestaurantCard :restaurant="restaurant" :hideAddVisitButton="true" />
+        <button
+          class="btn btn-sm btn-outline btn-error w-full mt-1"
+          @click="removeRestaurant(restaurant.id)"
+        >
+          Remove from favorites
+        </button>
+      </div>
+    </div>
+    <div v-else class="text-center py-10">
+      <p class="font-semibold text-lg">No restaurants in this list yet…</p>
+    </div>
   </div>
 </template>
