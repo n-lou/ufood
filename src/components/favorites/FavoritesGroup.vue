@@ -1,9 +1,22 @@
 <script setup>
 import RestaurantCard from '@/components/restaurant/RestaurantCard.vue'
+import { removeRestaurantFromFavorites as removeRestaurantFromFavoritesApi } from '@/services/favorites.service.js'
 
 const props = defineProps({
   group: { type: Object, default: null },
 })
+
+const emit = defineEmits(['restaurant-removed'])
+
+const removeRestaurant = async (restaurantId) => {
+  try {
+    await removeRestaurantFromFavoritesApi(props.group.id, restaurantId)
+    emit('restaurant-removed', restaurantId)
+  } catch (error) {
+    console.error('Error removing restaurant from favorites:', error)
+    alert('Impossible to remove restaurant from favorites. Please try again later.')
+  }
+}
 </script>
 
 <template>
@@ -14,11 +27,19 @@ const props = defineProps({
     v-if="props.group?.restaurants?.length > 0"
     class="grid gap-4 grid-cols-[repeat(auto-fit,minmax(16rem,max-content))]"
   >
-    <RestaurantCard
+    <div
       v-for="restaurant in props.group.restaurants"
       :key="restaurant.id"
-      :restaurant="restaurant"
-    />
+      class="flex flex-col gap-2"
+    >
+      <RestaurantCard :restaurant="restaurant" />
+      <button
+        class="btn btn-sm btn-outline btn-error w-full mt-1"
+        @click="removeRestaurant(restaurant.id)"
+      >
+        Remove from favorites
+      </button>
+    </div>
   </div>
   <div v-else class="text-center py-10">
     <p class="font-semibold text-lg">No restaurants in this list yet…</p>

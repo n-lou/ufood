@@ -39,6 +39,13 @@ const openListModal = async (favorite) => {
   listModalRef.value?.showModal()
 }
 
+const handleRestaurantRemoved = (restaurantId) => {
+  if (!selectedGroup.value) return
+  selectedGroup.value.restaurants = selectedGroup.value.restaurants.filter(
+    (restaurant) => restaurant.id !== restaurantId,
+  )
+}
+
 defineExpose({ openListModal })
 </script>
 
@@ -48,7 +55,11 @@ defineExpose({ openListModal })
       <form method="dialog" class="flex justify-end">
         <button class="btn btn-ghost btn-sm">✕</button>
       </form>
-      <FavoritesGroup v-if="selectedGroup" :group="selectedGroup" />
+      <FavoritesGroup
+        v-if="selectedGroup"
+        :group="selectedGroup"
+        @restaurant-removed="handleRestaurantRemoved"
+      />
     </div>
     <form method="dialog" class="modal-backdrop">
       <button>close</button>
