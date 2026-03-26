@@ -5,7 +5,10 @@ import { getRestaurants } from '@/services/restaurants.service.js'
 import { getRestaurantVisitsForUser, getUser } from '@/services/users.service.js'
 import RestaurantCard from '@/components/restaurant/RestaurantCard.vue'
 import FavoritesManager from '@/components/favorites/FavoritesManager.vue'
+import FollowerManager from '@/components/followers/FollowerManager.vue'
 import { useModalAddVisit } from '@/composables/useModalAddVisit.js'
+
+const followersModal = ref(false)
 
 const {
   isAddVisitModalOpen,
@@ -121,6 +124,14 @@ watch(
     loadData()
   },
 )
+
+const openFollowersModal = () => {
+  followersModal.value = true
+}
+
+const closeFollowersModal = () => {
+  followersModal.value = false
+}
 </script>
 
 <template>
@@ -144,6 +155,16 @@ watch(
       <div class="user-favotires">
         <FavoritesManager :user-id="route.params.id" />
       </div>
+      <div class="user-followers">
+        <button class="btn" @click="openFollowersModal">Followers</button>
+      </div>
+
+      <FollowerManager
+        v-if="followersModal"
+        :user-id="route.params.id"
+        @close="closeFollowersModal"
+      />
+
       <div class="divider divider-vertical divider-primary"></div>
       <div
         class="flex text-5xl p-5 text-primary text-shadow-lg shadow-primary-content bg-base-100 items-center justify-center text-center mb-4 w-full"
