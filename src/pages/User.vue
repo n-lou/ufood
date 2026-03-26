@@ -8,7 +8,7 @@ import FavoritesManager from '@/components/favorites/FavoritesManager.vue'
 import FollowerManager from '@/components/followers/FollowerManager.vue'
 import { useModalAddVisit } from '@/composables/useModalAddVisit.js'
 
-const followersModal = ref(false)
+const followersModalRef = ref(null)
 
 const {
   isAddVisitModalOpen,
@@ -126,11 +126,7 @@ watch(
 )
 
 const openFollowersModal = () => {
-  followersModal.value = true
-}
-
-const closeFollowersModal = () => {
-  followersModal.value = false
+  followersModalRef.value?.openFollowerModal()
 }
 </script>
 
@@ -152,18 +148,16 @@ const closeFollowersModal = () => {
         </div>
         <div class="font-semibold w-fit text-right flex items-center">{{ user.rating }}pts</div>
       </div>
-      <div class="user-favotires">
-        <FavoritesManager :user-id="route.params.id" />
-      </div>
-      <div class="user-followers">
-        <button class="btn" @click="openFollowersModal">Followers</button>
-      </div>
+      <div class="flex flex-row gap-4 items-center mt-4 mb-6">
+        <div class="user-favotires">
+          <FavoritesManager :user-id="route.params.id" />
+        </div>
+        <div class="user-followers">
+          <button class="btn" @click="openFollowersModal">Followers</button>
+        </div>
 
-      <FollowerManager
-        v-if="followersModal"
-        :user-id="route.params.id"
-        @close="closeFollowersModal"
-      />
+        <FollowerManager ref="followersModalRef" />
+      </div>
 
       <div class="divider divider-vertical divider-primary"></div>
       <div
