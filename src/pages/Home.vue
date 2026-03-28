@@ -1,9 +1,11 @@
 <script setup>
-import { onMounted, ref, computed } from 'vue'
+import { onMounted, ref, watch, computed, nextTick } from 'vue'
 import RestaurantCard from '@/components/restaurant/RestaurantCard.vue'
 import SearchBar from '@/components/SearchBar.vue'
 import { getRestaurants } from '@/services/restaurants.service.js'
 import { useModalAddVisit } from '@/composables/useModalAddVisit.js'
+import leaflet from 'leaflet'
+import 'leaflet/dist/leaflet.css'
 
 const {
   isAddVisitModalOpen,
@@ -37,6 +39,11 @@ const loadingRestaurants = ref(true)
 const price = ref('')
 const foodType = ref('')
 
+const viewMode = ref('list')
+const mapContainer = ref(null)
+const leafletMap = ref(null)
+const markers = ref([])
+
 const loadRestaurantsData = async () => {
   try {
     loadingRestaurants.value = true
@@ -58,6 +65,71 @@ const restaurantsList = computed(() => {
     return matchPrice && matchFood
   })
 })
+
+watch(viewMode, async (mode) => {
+  if (mode === 'map') {
+    await nextTick()
+
+    await initMap()
+
+    setTimeout(() => {
+      leafletMap.value?.invalidateSize()
+      updateMapMarkers()
+    }, 100)
+  }
+})
+
+watch(restaurantsList, () => {
+  if (viewMode.value === 'map') {
+    updateMapMarkers()
+  }
+})
+
+const initMap = async () => {
+  await nextTick()
+
+  if (!mapContainer.value) return
+
+  if (leafletMap.value) return
+
+  const centerOfTheUniverse = [46.78008805239253, -71.27655913471872]
+  leafletMap.value = leaflet.map(mapContainer.value).setView(centerOfTheUniverse, 13)
+
+  leaflet
+    .tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: 'OpenStreetMap',
+    })
+    .addTo(leafletMap.value)
+}
+
+const updateMapMarkers = () => {
+  if (!leafletMap.value) return
+
+  markers.value.forEach((marker) => {
+    leafletMap.value.removeLayer(marker)
+  })
+  markers.value = []
+
+  restaurantsList.value.forEach((restaurant) => {
+    const restaurantCoordinates = [
+      restaurant.location.coordinates[1],
+      restaurant.location.coordinates[0],
+    ]
+
+    const marker = leaflet
+      .marker(restaurantCoordinates)
+      .addTo(leafletMap.value)
+      .bindPopup(`<b>${restaurant.name}</b>`)
+
+    markers.value.push(marker)
+  })
+
+  if (markers.value.length > 0) {
+    const group = leaflet.featureGroup(markers.value)
+    leafletMap.value.fitBounds(group.getBounds(), { padding: [50, 50] })
+  }
+}
 
 onMounted(async () => {
   loadRestaurantsData()
@@ -96,18 +168,45 @@ onMounted(async () => {
           <option value="ambiance">ambiance</option>
           <option value="fast-food">fast-food</option>
         </select>
+
+        <div class="flex border border-primary rounded-lg overflow-hidden">
+          <button
+            class="px-4 py-2"
+            :class="viewMode === 'list' ? 'bg-primary text-white' : 'bg-transparent text-primary'"
+            @click="viewMode = 'list'"
+          >
+            Liste
+          </button>
+          <button
+            class="px-4 py-2"
+            :class="viewMode === 'map' ? 'bg-primary text-white' : 'bg-transparent text-primary'"
+            @click="viewMode = 'map'"
+          >
+            Carte
+          </button>
+        </div>
       </div>
+
       <div
+        v-show="viewMode === 'list'"
         class="restaurant-container grid gap-4 grid-cols-[repeat(auto-fit,minmax(16rem,max-content))] justify-center w-full"
       >
         <div v-for="restaurant in restaurantsList" :key="restaurant.id">
           <RestaurantCard
             :restaurant="restaurant"
-            :key="restaurant.id"
             :refreshVisitTrigger="refreshVisitTriggers[restaurant.id]"
             @openAddVisitModal="handleOpenAddVisitModal(restaurant.id, restaurant.name)"
           />
         </div>
+      </div>
+
+      <!-- CARTE -->
+      <div
+        v-show="viewMode === 'map'"
+        class="w-full h-[500px] flex items-center justify-center border rounded-lg"
+      >
+        <!-- Leaflet map container (ratio 16:9 conservé au redimensionnement) -->
+        <div ref="mapContainer" class="w-full h-full"></div>
       </div>
     </div>
     <ModalAddVisit
