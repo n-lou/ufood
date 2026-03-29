@@ -5,6 +5,8 @@ export const userStore = reactive({
   name: null,
   email: null,
   isLoggedIn: false,
+  followers: [],
+  following: [],
 
   getUserId() {
     return this.userId
@@ -34,5 +36,38 @@ export const userStore = reactive({
     this.name = null
     this.email = null
     this.isLoggedIn = false
+  },
+
+  getFollowers() {
+    return this.followers || []
+  },
+
+  getFollowing() {
+    return this.following || []
+  },
+
+  setFollowersAndFollowing(data) {
+    this.followers = data.followers || []
+    this.following = data.following || []
+  },
+
+  addFollower(followerData) {
+    if (!this.followers.find((f) => f.id === followerData.id)) {
+      this.followers.push(followerData)
+    }
+  },
+
+  removeFollower(followerId) {
+    this.followers = this.followers.filter((f) => f.id !== followerId)
+  },
+
+  addFollowing(followingData) {
+    if (!this.following.find((f) => f.id === followingData.id)) {
+      this.following.push(followingData)
+    }
+  },
+
+  removeFollowing(followingId) {
+    this.following = this.following.filter((f) => f.id !== followingId)
   },
 })

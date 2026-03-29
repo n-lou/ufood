@@ -16,3 +16,15 @@ export function getRestaurantVisitsForUser(id) {
 export function getFavorites(userId) {
   return api.get(`/users/${userId}/favorites`)
 }
+
+export function getFollowersAndFollowing(id) {
+  return api.get(`/follow/${id}`)
+}
+
+export function followUser(targetUserId) {
+  return api.post(`/follow`, { id: targetUserId })
+}
+
+export function unfollowUser(targetUserId) {
+  return api.delete(`/follow/${targetUserId}`)
+}
