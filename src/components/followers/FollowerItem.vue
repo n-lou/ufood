@@ -8,9 +8,13 @@ defineProps({
     type: Boolean,
     default: false,
   },
+  isSelf: {
+    type: Boolean,
+    default: false,
+  },
 })
 
-const emit = defineEmits(['follow', 'unfollow'])
+const emit = defineEmits(['toggle-follow'])
 </script>
 
 <template>
@@ -33,22 +37,29 @@ const emit = defineEmits(['follow', 'unfollow'])
       </div>
       <div class="flex flex-col min-w-0">
         <span class="text-sm font-semibold text-base-content truncate">{{ user.name }}</span>
-        <span class="text-xs text-base-content/60 truncate">{{ user.handle }}</span>
+        <span class="text-xs text-base-content/60 truncate"
+          >@{{ user.handle || user.name.replace(/\s+/g, '').toLowerCase() }}</span
+        >
       </div>
     </div>
-    <button
-      v-if="!isFollowing"
-      class="btn btn-outline btn-primary btn-sm rounded-xl px-4 normal-case font-bold transition-all active:scale-95"
-      @click="emit('follow', user)"
-    >
-      Follow back
-    </button>
-    <button
-      v-else
-      class="btn btn-outline btn-sm rounded-xl px-4 normal-case font-bold transition-all active:scale-95"
-      @click="emit('unfollow', user)"
-    >
-      Following
-    </button>
+
+    <div v-if="!isSelf">
+      <button
+        v-if="!isFollowing"
+        class="btn btn-primary btn-sm rounded-xl px-4 normal-case font-bold transition-all active:scale-95"
+        @click="emit('toggle-follow')"
+      >
+        Follow
+      </button>
+
+      <button
+        v-else
+        class="btn btn-outline btn-sm rounded-xl px-4 normal-case font-bold transition-all active:scale-95 hover:btn-error hover:text-white group/btn"
+        @click="emit('toggle-follow')"
+      >
+        <span class="group-hover/btn:hidden">Following</span>
+        <span class="hidden group-hover/btn:inline">Unfollow</span>
+      </button>
+    </div>
   </div>
 </template>

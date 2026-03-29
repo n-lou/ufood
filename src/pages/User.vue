@@ -2,11 +2,17 @@
 import { onMounted, ref, computed, watch } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import { getRestaurants } from '@/services/restaurants.service.js'
-import { getRestaurantVisitsForUser, getUser } from '@/services/users.service.js'
+import {
+  getRestaurantVisitsForUser,
+  getUser,
+  followUser,
+  unfollowUser,
+} from '@/services/users.service.js'
 import RestaurantCard from '@/components/restaurant/RestaurantCard.vue'
 import FavoritesManager from '@/components/favorites/FavoritesManager.vue'
 import FollowerManager from '@/components/followers/FollowerManager.vue'
 import { useModalAddVisit } from '@/composables/useModalAddVisit.js'
+import { userStore } from '@/stores/userStore.js'
 
 const followersModalRef = ref(null)
 
@@ -116,6 +122,18 @@ const loadData = () => {
 
 onMounted(async () => {
   loadData()
+
+  if (userStore.userId && userStore.following.length === 0) {
+    try {
+      const response = await getUser(userStore.userId)
+      userStore.setFollowersAndFollowing({
+        followers: response.data.followers,
+        following: response.data.following,
+      })
+    } catch (error) {
+      console.error('Erreur lors de la récupération du profil connecté:', error)
+    }
+  }
 })
 
 watch(
@@ -127,6 +145,30 @@ watch(
 
 const openFollowersModal = () => {
   followersModalRef.value?.openFollowerModal()
+}
+
+const isMyProfile = computed(() => {
+  return route.params.id === userStore.userId
+})
+
+const isFollowingThisUser = computed(() => {
+  return userStore.following.some((u) => u.id === route.params.id)
+})
+
+const handleFollowTopLevel = async () => {
+  try {
+    if (isFollowingThisUser.value) {
+      await unfollowUser(route.params.id)
+      userStore.removeFollowing(route.params.id)
+    } else {
+      await followUser(route.params.id)
+      userStore.addFollowing(user.value)
+    }
+
+    await loadUserData()
+  } catch (error) {
+    console.error('Error on action follow:', error)
+  }
 }
 </script>
 
@@ -149,14 +191,34 @@ const openFollowersModal = () => {
         <div class="font-semibold w-fit text-right flex items-center">{{ user.rating }}pts</div>
       </div>
       <div class="flex flex-row gap-4 items-center mt-4 mb-6">
-        <div class="user-favotires">
+        <div class="user-favorites">
           <FavoritesManager :user-id="route.params.id" />
         </div>
+
         <div class="user-followers">
-          <button class="btn" @click="openFollowersModal">Followers</button>
+          <button v-if="isMyProfile" class="btn" @click="openFollowersModal">Follower List</button>
+
+          <template v-else>
+            <button
+              class="btn shadow-md transition-all mr-2"
+              :class="isFollowingThisUser ? 'btn-success text-white' : 'btn-primary'"
+              @click="handleFollowTopLevel"
+            >
+              {{ isFollowingThisUser ? 'Unfollow' : 'Follow' }}
+            </button>
+
+            <button class="btn btn-ghost btn-sm gap-4" @click="openFollowersModal">
+              View his network
+            </button>
+          </template>
         </div>
 
-        <FollowerManager ref="followersModalRef" />
+        <FollowerManager
+          v-if="user"
+          ref="followersModalRef"
+          :followers="user.followers"
+          :following="user.following"
+        />
       </div>
 
       <div class="divider divider-vertical divider-primary"></div>

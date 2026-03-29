@@ -2,6 +2,17 @@
 import { ref } from 'vue'
 import FollowerList from './FollowerList.vue'
 
+const props = defineProps({
+  followers: {
+    type: Array,
+    default: () => [],
+  },
+  following: {
+    type: Array,
+    default: () => [],
+  },
+})
+
 const followerModalRef = ref(null)
 
 const openFollowerModal = () => {
@@ -28,7 +39,7 @@ defineExpose({ openFollowerModal })
       </header>
 
       <div class="p-8">
-        <FollowerList />
+        <FollowerList :followers="props.followers" :following="props.following" />
       </div>
     </div>
     <form method="dialog" class="modal-backdrop">
