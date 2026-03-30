@@ -13,6 +13,7 @@ import FavoritesManager from '@/components/favorites/FavoritesManager.vue'
 import FollowerManager from '@/components/followers/FollowerManager.vue'
 import { useModalAddVisit } from '@/composables/useModalAddVisit.js'
 import { userStore } from '@/stores/userStore.js'
+import { DEFAULT_AVATAR } from '@/services/gravatar.service.js'
 
 const followersModalRef = ref(null)
 
@@ -151,6 +152,10 @@ const isMyProfile = computed(() => {
   return route.params.id === userStore.userId
 })
 
+const profileAvatar = computed(() =>
+  isMyProfile.value && userStore.avatarUrl ? userStore.avatarUrl : DEFAULT_AVATAR,
+)
+
 const isFollowingThisUser = computed(() => {
   return userStore.following.some((u) => u.id === route.params.id)
 })
@@ -182,8 +187,9 @@ const handleFollowTopLevel = async () => {
           <div class="avatar shrink-0" style="user-select: none">
             <img
               class="rounded-full size-16"
-              src="https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp"
+              :src="profileAvatar"
               alt="user's profile picture"
+              @error="userStore.avatarUrl = null"
             />
           </div>
           <span class="text-2xl text-wrap min-w-0 w-fit break-all">{{ user.name }}</span>
