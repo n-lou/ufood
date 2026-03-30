@@ -83,7 +83,12 @@ const navigateDown = () => {
 
 // Select the highlighted suggestion
 const handleSelectItem = (suggestion = null) => {
-  const selected = suggestion ?? suggestions.value[selectIndex.value]
+  let selected
+  if (suggestions.value.length === 1) {
+    selected = suggestions.value[0]
+  } else {
+    selected = suggestion ?? suggestions.value[selectIndex.value]
+  }
 
   if (selected) {
     if (selected.type === 'restaurant') {
@@ -137,6 +142,27 @@ const suggestions = computed(() => {
 
   return suggestions.slice(0, 5)
 })
+
+// Compute the ghost text for autocomplete
+const ghostText = computed(() => {
+  if (suggestions.value.length === 0) {
+    return ''
+  }
+
+  const firstSuggestion = suggestions.value[0].name
+  const query = searchQuery.value
+
+  if (firstSuggestion.toLowerCase().startsWith(query.toLowerCase())) {
+    return firstSuggestion.substring(query.length)
+  }
+
+  return ''
+})
+
+// Complete the search query with the ghost text
+const complete = () => {
+  searchQuery.value = suggestions.value[0].name
+}
 </script>
 
 <template>
@@ -145,7 +171,14 @@ const suggestions = computed(() => {
     @keydown.up.prevent="navigateUp"
     @keydown.down.prevent="navigateDown"
     @keydown.enter.prevent="handleSelectItem()"
+    @keydown.tab.prevent="complete()"
   >
+    <div
+      class="input border-transparent bg-transparent px-1 absolute inset-0 flex items-center pointer-events-none select-none overflow-hidden z-10"
+    >
+      <span class="text-transparent">{{ searchQuery }}</span>
+      <span class="text-gray-400/50">{{ ghostText }}</span>
+    </div>
     <input
       v-model="searchQuery"
       type="text"
