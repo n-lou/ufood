@@ -4,6 +4,7 @@ export const userStore = reactive({
   userId: null,
   name: null,
   email: null,
+  avatarUrl: null,
   isLoggedIn: false,
   followers: [],
   following: [],
@@ -35,6 +36,7 @@ export const userStore = reactive({
     this.userId = null
     this.name = null
     this.email = null
+    this.avatarUrl = null
     this.isLoggedIn = false
   },
 
