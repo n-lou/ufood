@@ -1,4 +1,6 @@
 import { reactive } from 'vue'
+import Cookies from 'js-cookie'
+import { getUserInfo } from '@/services/auth.service.js'
 
 export const userStore = reactive({
   userId: null,
@@ -8,6 +10,26 @@ export const userStore = reactive({
   isLoggedIn: false,
   followers: [],
   following: [],
+  isInitialized: false,
+
+  async fetchUser() {
+    const token = Cookies.get('token')
+
+    if (!token) {
+      this.isInitialized = true
+      return
+    }
+
+    try {
+      const response = await getUserInfo()
+      this.setUser(response.data)
+    } catch {
+      Cookies.remove('token')
+      this.clearUser()
+    } finally {
+      this.isInitialized = true
+    }
+  },
 
   getUserId() {
     return this.userId
