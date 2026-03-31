@@ -60,7 +60,11 @@ export const router = createRouter({
   routes,
 })
 
-router.beforeEach((to) => {
+router.beforeEach(async (to) => {
+  if (!userStore.isInitialized) {
+    await userStore.fetchUser()
+  }
+
   if (to.meta.requiresAuth && !userStore.getIsLoggedIn()) {
     return { name: 'Login' }
   }
