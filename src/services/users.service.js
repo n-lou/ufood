@@ -13,8 +13,8 @@ export function getRestaurantVisitsForUser(id) {
   return api.get(`/users/${id}/restaurants/visits?limit=100`)
 }
 
-export function getFavorites(userId) {
-  return api.get(`/users/${userId}/favorites`)
+export function getFavorites(userId, params = {}) {
+  return api.get(`/users/${userId}/favorites`, { params })
 }
 
 export function getFollowersAndFollowing(id) {
