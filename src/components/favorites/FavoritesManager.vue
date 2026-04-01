@@ -26,35 +26,34 @@ const MAX_LENGTH = 30
 
 const targetId = computed(() => props.userId || userStore.userId)
 
-const loadFavorites = async (userId) => {
-  const res = await getFavorites(userId)
-  const data = res?.data
-  if (data && data.items) {
-    favorites.value = data.items
-      .filter((item) => String(item.owner?.id) === String(userId))
-      .map((item) => ({
-        id: item.id,
-        title: item.name || 'Untitled List',
-        restaurants: item.restaurants ?? [],
-      }))
-    emit('update:favorites', favorites.value)
-  }
-}
-
+// const loadFavorites = async (userId) => {
+//   const res = await getFavorites(userId, { limit: 1, page: 1 })
+//   const data = res?.data
+//   if (data && data.items) {
+//     favorites.value = data.items
+//       .filter((item) => String(item.owner?.id) === String(userId))
+//       .map((item) => ({
+//         id: item.id,
+//         title: item.name || 'Untitled List',
+//         restaurants: item.restaurants ?? [],
+//       }))
+//     emit('update:favorites', favorites.value)
+//   }
+// }
+let pageUserId
 onMounted(async () => {
-  let userId = userStore.userId
+  pageUserId = userStore.userId
 
-  if (!userId) {
+  if (!pageUserId) {
     try {
       const res = await getUserInfo()
       userStore.setUser(res.data)
-      userId = userStore.userId
+      pageUserId = userStore.userId
     } catch {
       return
     }
   }
-
-  await loadFavorites(userId)
+  favorites.value = []
 })
 
 const deleteFavorite = async (favoriteId) => {
@@ -106,22 +105,43 @@ const handleFavoriteCreated = (newFavorite) => {
 const openCreateModal = () => {
   createFormRef.value.openCreateModal()
 }
-
 watch(
   targetId,
   async (newId) => {
     favorites.value = []
+    pageUserId = newId
     emit('update:favorites', [])
-    await loadFavorites(newId)
   },
   { immediate: true },
 )
+const onLoadMore = async (page, limit) => {
+  try {
+    const res = await getFavorites(pageUserId, { limit, page })
+    const newFavorites = res.data.items
+      .filter((item) => String(item.owner?.id) === String(pageUserId))
+      .map((item) => ({
+        id: item.id,
+        title: item.name || 'Untitled List',
+        restaurants: item.restaurants ?? [],
+      }))
+      .filter((item) => !favorites.value.some((f) => String(f.id) === String(item.id)))
+    let oldCount = favorites.value.length
+    favorites.value = [...favorites.value, ...newFavorites]
+    emit('update:favorites', favorites.value)
+    return { nLoad: newFavorites.length, nMatch: favorites.value.length - oldCount }
+  } catch (error) {
+    console.error('Error loading favorites', error)
+    return { nLoad: 0, nMatch: 0 }
+  }
+}
 </script>
 
 <template>
   <div class="favorites-manager">
     <FavoritesDropdown
+      :key="targetId"
       :favorites="favorites"
+      :onLoadMore="onLoadMore"
       @create="openCreateModal"
       @open="listModalRef.openListModal($event)"
       @delete="deleteFavorite"

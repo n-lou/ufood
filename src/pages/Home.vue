@@ -2,6 +2,7 @@
 import { onMounted, ref, watch, computed, nextTick, createApp } from 'vue'
 import RestaurantCard from '@/components/restaurant/RestaurantCard.vue'
 import SearchBar from '@/components/SearchBar.vue'
+import Pagination from '@/components/Pagination.vue'
 import { getRestaurants } from '@/services/restaurants.service.js'
 import { useModalAddVisit } from '@/composables/useModalAddVisit.js'
 import leaflet from 'leaflet'
@@ -46,17 +47,17 @@ const leafletMap = ref(null)
 const markers = ref([])
 const markerApps = ref([])
 
-const loadRestaurantsData = async () => {
-  try {
-    loadingRestaurants.value = true
-    const response = await getRestaurants({ limit: 200 })
-    restaurants.value = response.data.items
-  } catch (error) {
-    console.error('Failed to load restaurants:', error)
-  } finally {
-    loadingRestaurants.value = false
-  }
-}
+// const loadRestaurantsData = async () => {
+//   try {
+//     loadingRestaurants.value = true
+//     const response = await getRestaurants({ limit: 200 })
+//     restaurants.value = response.data.items
+//   } catch (error) {
+//     console.error('Failed to load restaurants:', error)
+//   } finally {
+//     loadingRestaurants.value = false
+//   }
+// }
 
 const restaurantsList = computed(() => {
   return restaurants.value.filter((item) => {
@@ -153,8 +154,23 @@ const updateMapMarkers = () => {
   }
 }
 
+const onLoadMore = async (page, pageSize) => {
+  try {
+    loadingRestaurants.value = true
+    let oldMatch = restaurantsList.value.length
+    const response = await getRestaurants({ limit: pageSize, page })
+    restaurants.value = [...restaurants.value, ...response.data.items]
+    return { nLoad: response.data.items.length, nMatch: restaurantsList.value.length - oldMatch }
+  } catch (error) {
+    console.error('Failed to load restaurants:', error)
+    return { nLoad: 0, nMatch: 0 }
+  } finally {
+    loadingRestaurants.value = false
+  }
+}
+
 onMounted(async () => {
-  loadRestaurantsData()
+  restaurants.value = []
 })
 </script>
 
@@ -208,20 +224,23 @@ onMounted(async () => {
           <option value="fast-food">fast-food</option>
         </select>
       </div>
-
-      <div
-        v-show="viewMode === 'list'"
-        class="restaurant-container grid gap-4 grid-cols-[repeat(auto-fit,minmax(16rem,max-content))] justify-center w-full"
-      >
-        <div v-for="restaurant in restaurantsList" :key="restaurant.id">
-          <RestaurantCard
-            :restaurant="restaurant"
-            :refreshVisitTrigger="refreshVisitTriggers[restaurant.id]"
-            @openAddVisitModal="handleOpenAddVisitModal(restaurant.id, restaurant.name)"
-          />
-        </div>
-      </div>
-
+      <Pagination :loadMore="onLoadMore" :view-more-text="'View more restaurants'" :page-size="20">
+        <template #default>
+          <div
+            v-show="viewMode === 'list'"
+            class="restaurant-container grid gap-4 grid-cols-[repeat(auto-fit,minmax(16rem,max-content))] justify-center w-full"
+          >
+            <div v-for="restaurant in restaurantsList" :key="restaurant.id">
+              <RestaurantCard
+                :restaurant="restaurant"
+                :refreshVisitTrigger="refreshVisitTriggers[restaurant.id]"
+                @openAddVisitModal="handleOpenAddVisitModal(restaurant.id, restaurant.name)"
+              />
+            </div>
+          </div>
+        </template>
+      </Pagination>
+      <!-- CARTE -->
       <div
         v-show="viewMode === 'map'"
         class="w-full h-[500px] flex items-center justify-center border rounded-lg"
