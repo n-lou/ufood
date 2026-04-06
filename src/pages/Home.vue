@@ -1,11 +1,12 @@
 <script setup>
-import { onMounted, ref, watch, computed, nextTick } from 'vue'
+import { onMounted, ref, watch, computed, nextTick, createApp } from 'vue'
 import RestaurantCard from '@/components/restaurant/RestaurantCard.vue'
 import SearchBar from '@/components/SearchBar.vue'
 import { getRestaurants } from '@/services/restaurants.service.js'
 import { useModalAddVisit } from '@/composables/useModalAddVisit.js'
 import leaflet from 'leaflet'
 import 'leaflet/dist/leaflet.css'
+import router from '@/router'
 
 const {
   isAddVisitModalOpen,
@@ -43,6 +44,7 @@ const viewMode = ref('list')
 const mapContainer = ref(null)
 const leafletMap = ref(null)
 const markers = ref([])
+const markerApps = ref([])
 
 const loadRestaurantsData = async () => {
   try {
@@ -106,6 +108,9 @@ const initMap = async () => {
 const updateMapMarkers = () => {
   if (!leafletMap.value) return
 
+  markerApps.value.forEach((app) => app.unmount())
+  markerApps.value = []
+
   markers.value.forEach((marker) => {
     leafletMap.value.removeLayer(marker)
   })
@@ -117,12 +122,29 @@ const updateMapMarkers = () => {
       restaurant.location.coordinates[0],
     ]
 
+    const container = document.createElement('div')
+
+    const app = createApp(RestaurantCard, {
+      restaurant,
+      refreshVisitTrigger: refreshVisitTriggers.value[restaurant.id],
+      onOpenAddVisitModal: () => handleOpenAddVisitModal(restaurant.id, restaurant.name),
+    })
+
+    app.use(router)
+
+    app.mount(container)
+
     const marker = leaflet
       .marker(restaurantCoordinates)
       .addTo(leafletMap.value)
-      .bindPopup(`<b>${restaurant.name}</b>`)
+      .bindPopup(container, {
+        maxWidth: 300,
+        minWidth: 250,
+      })
 
     markers.value.push(marker)
+
+    markerApps.value.push(app)
   })
 
   if (markers.value.length > 0) {
@@ -142,12 +164,29 @@ onMounted(async () => {
     <p class="text-neutral text-lg text-center">Find the best restaurants in your area</p>
     <div class="my-4 border-b-2 border-primary w-1/2 mx-auto"></div>
     <div class="my-4 px-5 flex flex-col gap-4 items-center justify-center">
-      <SearchBar
-        :searchRestaurants="true"
-        :searchUsers="false"
-        :textHint="'Search for a restaurant'"
-        class="w-96"
-      />
+      <div class="flex items-center gap-4 w-full max-w-3xl justify-center">
+        <SearchBar
+          :searchRestaurants="true"
+          :searchUsers="false"
+          :textHint="'Search for a restaurant'"
+        />
+        <div class="flex border border-primary rounded-lg overflow-hidden">
+          <button
+            class="px-4 py-2"
+            :class="viewMode === 'list' ? 'bg-primary text-white' : 'bg-transparent text-primary'"
+            @click="viewMode = 'list'"
+          >
+            Liste
+          </button>
+          <button
+            class="px-4 py-2"
+            :class="viewMode === 'map' ? 'bg-primary text-white' : 'bg-transparent text-primary'"
+            @click="viewMode = 'map'"
+          >
+            Carte
+          </button>
+        </div>
+      </div>
       <div class="filter-container flex flex-row gap-2 items-center justify-center self-stretch">
         <label for="price-filter" class="text-primary">Filter by Price: </label>
         <select id="price-filter" class="select select-primary" v-model="price">
@@ -168,23 +207,6 @@ onMounted(async () => {
           <option value="ambiance">ambiance</option>
           <option value="fast-food">fast-food</option>
         </select>
-
-        <div class="flex border border-primary rounded-lg overflow-hidden">
-          <button
-            class="px-4 py-2"
-            :class="viewMode === 'list' ? 'bg-primary text-white' : 'bg-transparent text-primary'"
-            @click="viewMode = 'list'"
-          >
-            Liste
-          </button>
-          <button
-            class="px-4 py-2"
-            :class="viewMode === 'map' ? 'bg-primary text-white' : 'bg-transparent text-primary'"
-            @click="viewMode = 'map'"
-          >
-            Carte
-          </button>
-        </div>
       </div>
 
       <div
@@ -200,7 +222,6 @@ onMounted(async () => {
         </div>
       </div>
 
-      <!-- CARTE -->
       <div
         v-show="viewMode === 'map'"
         class="w-full h-[500px] flex items-center justify-center border rounded-lg"
