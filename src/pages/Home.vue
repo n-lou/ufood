@@ -192,14 +192,14 @@ onMounted(async () => {
             :class="viewMode === 'list' ? 'bg-primary text-white' : 'bg-transparent text-primary'"
             @click="viewMode = 'list'"
           >
-            Liste
+            List
           </button>
           <button
             class="px-4 py-2"
             :class="viewMode === 'map' ? 'bg-primary text-white' : 'bg-transparent text-primary'"
             @click="viewMode = 'map'"
           >
-            Carte
+            Map
           </button>
         </div>
       </div>
@@ -238,16 +238,16 @@ onMounted(async () => {
               />
             </div>
           </div>
+          <div
+            v-show="viewMode === 'map'"
+            class="w-full h-[500px] flex items-center justify-center border rounded-lg"
+          >
+            <!-- Leaflet map container (ratio 16:9 conservé au redimensionnement) -->
+            <div ref="mapContainer" class="w-full h-full"></div>
+          </div>
         </template>
       </Pagination>
       <!-- CARTE -->
-      <div
-        v-show="viewMode === 'map'"
-        class="w-full h-[500px] flex items-center justify-center border rounded-lg"
-      >
-        <!-- Leaflet map container (ratio 16:9 conservé au redimensionnement) -->
-        <div ref="mapContainer" class="w-full h-full"></div>
-      </div>
     </div>
     <ModalAddVisit
       v-if="isAddVisitModalOpen"
