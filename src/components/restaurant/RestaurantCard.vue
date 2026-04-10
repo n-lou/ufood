@@ -3,6 +3,8 @@ import { Utensils, Plus } from 'lucide-vue-next'
 import { ref, onMounted, watch } from 'vue'
 import { getRestaurantVisits } from '@/services/visits.service.js'
 
+const cardRef = ref(null)
+
 const autoScrollSpeed = 100 // pixels per second
 const edgeDelay = 1 // seconds
 let scrollLooping = new WeakMap()
@@ -85,7 +87,13 @@ watch(
 )
 
 onMounted(() => {
-  loadTotalVisits()
+  const observer = new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) {
+      loadTotalVisits()
+      observer.disconnect()
+    }
+  })
+  observer.observe(cardRef.value)
 })
 </script>
 
@@ -93,6 +101,7 @@ onMounted(() => {
   <div
     class="restaurant-card card bg-base-100 shadow-lg h-full w-full max-h-100 max-w-100 transition-transform transition-box-shadow duration-300 hover:scale-103 hover:shadow-xl cursor-pointer"
     @click="$router.push(`/restaurant/${restaurant.id}`)"
+    ref="cardRef"
   >
     <figure class="card-image-container h-full">
       <img
