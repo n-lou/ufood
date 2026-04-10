@@ -17,9 +17,6 @@ const props = defineProps({
     default: 1,
   },
 })
-defineExpose({
-  moreToLoad,
-})
 
 onMounted(() => {
   pageLoaded = 0
@@ -36,6 +33,14 @@ const onLoadMore = async () => {
   } while (lastLoadCount > 0 && matched < props.pageSize)
   if (lastLoadCount === 0) moreToLoad.value = false
 }
+const forceLoadMore = async () => {
+  await onLoadMore()
+}
+
+defineExpose({
+  moreToLoad,
+  forceLoadMore,
+})
 </script>
 
 <template>

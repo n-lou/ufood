@@ -24,6 +24,8 @@ const handleOpenAddVisitModal = (restaurantId, restaurantName) => {
 }
 
 const refreshVisitTriggers = ref({})
+const paginationRef = ref()
+const pageSize = 20
 
 const handleSubmit = async (formData) => {
   const result = await submit(formData)
@@ -67,6 +69,11 @@ const restaurantsList = computed(() => {
 
     return matchPrice && matchFood
   })
+})
+watch([foodType, price], async () => {
+  if (restaurantsList.value.length < pageSize) {
+    await paginationRef.value.forceLoadMore()
+  }
 })
 
 watch(viewMode, async (mode) => {
@@ -224,8 +231,19 @@ onMounted(async () => {
           <option value="fast-food">fast-food</option>
         </select>
       </div>
-      <Pagination :loadMore="onLoadMore" :view-more-text="'View more restaurants'" :page-size="20">
+      <Pagination
+        ref="paginationRef"
+        :loadMore="onLoadMore"
+        :view-more-text="'View more restaurants'"
+        :page-size="pageSize"
+      >
         <template #default>
+          <div
+            v-if="restaurantsList.length === 0"
+            class="text-primary text-center w-full h-fit text-xl"
+          >
+            No restaurants were found...
+          </div>
           <div
             v-show="viewMode === 'list'"
             class="restaurant-container grid gap-4 grid-cols-[repeat(auto-fit,minmax(16rem,max-content))] justify-center w-full"
