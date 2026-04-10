@@ -23,6 +23,11 @@ const goToProfile = () => {
 }
 
 const emit = defineEmits(['toggle-follow'])
+
+const clickFollowButton = (event) => {
+  event.stopPropagation()
+  emit('toggle-follow')
+}
 </script>
 
 <template>
@@ -55,7 +60,7 @@ const emit = defineEmits(['toggle-follow'])
       <button
         v-if="!props.isFollowing"
         class="btn btn-primary btn-sm rounded-xl px-4 normal-case font-bold transition-all active:scale-95"
-        @click="emit('toggle-follow')"
+        @click="clickFollowButton"
       >
         Follow
       </button>
@@ -63,10 +68,9 @@ const emit = defineEmits(['toggle-follow'])
       <button
         v-else
         class="btn btn-outline btn-sm rounded-xl px-4 normal-case font-bold transition-all active:scale-95 hover:btn-error hover:text-white group/btn"
-        @click="emit('toggle-follow')"
+        @click="clickFollowButton"
       >
-        <span class="group-hover/btn:hidden">Following</span>
-        <span class="hidden group-hover/btn:inline">Unfollow</span>
+        {{ !props.isFollowing ? 'Following' : 'Unfollow' }}
       </button>
     </div>
   </div>

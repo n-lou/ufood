@@ -47,8 +47,8 @@ defineExpose({
   <div class="w-full flex-col flex gap-4">
     <slot />
     <button
+      v-if="moreToLoad"
       class="w-full btn m-1 btn-primary btn-soft"
-      :class="{ 'btn-disabled': !moreToLoad }"
       @mousedown.prevent
       @click="onLoadMore"
     >

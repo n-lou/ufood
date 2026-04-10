@@ -1,6 +1,14 @@
 <script setup>
 import RestaurantCard from '@/components/restaurant/RestaurantCard.vue'
 import { removeRestaurantFromFavorites as removeRestaurantFromFavoritesApi } from '@/services/favorites.service.js'
+import { userStore } from '@/stores/userStore.js'
+import { useRoute } from 'vue-router'
+import { computed } from 'vue'
+
+const route = useRoute()
+const isOtherUser = computed(
+  () => String(route.params.id) !== String(userStore.userId) && userStore.userId !== null,
+)
 
 const props = defineProps({
   group: { type: Object, default: null },
@@ -36,6 +44,7 @@ const removeRestaurant = async (restaurantId) => {
         <RestaurantCard :restaurant="restaurant" :hideAddVisitButton="true" />
         <button
           class="btn btn-sm btn-outline btn-error w-full mt-1"
+          v-if="!isOtherUser"
           @click="removeRestaurant(restaurant.id)"
         >
           Remove from favorites
