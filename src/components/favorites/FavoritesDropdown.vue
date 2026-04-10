@@ -42,6 +42,11 @@ const emit = defineEmits(['create', 'open', 'rename', 'delete'])
             @delete="emit('delete', favorite.id)"
           />
         </li>
+        <li v-if="favorites.length === 0">
+          <div class="text-center py-10">
+            <p class="font-semibold text-lg">No favorites lists yet…</p>
+          </div>
+        </li>
       </Pagination>
     </ul>
   </div>
