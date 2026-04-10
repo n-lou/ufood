@@ -1,6 +1,14 @@
 <script setup>
 import FavoritesItem from '@/components/favorites/FavoritesItem.vue'
 import Pagination from '@/components/Pagination.vue'
+import { userStore } from '@/stores/userStore.js'
+import { useRoute } from 'vue-router'
+import { computed } from 'vue'
+
+const route = useRoute()
+const isOtherUser = computed(
+  () => String(route.params.id) !== String(userStore.userId) && userStore.userId !== null,
+)
 
 defineProps({
   favorites: { type: Array, default: () => [] },
@@ -20,7 +28,7 @@ const emit = defineEmits(['create', 'open', 'rename', 'delete'])
       tabindex="-1"
       class="dropdown-content menu bg-base-100 rounded-box z-1 min-w-60 w-max max-w-xs p-2 shadow-sm"
     >
-      <li>
+      <li v-if="!isOtherUser">
         <a class="text-base" @click="emit('create')">Create new favorite list</a>
       </li>
       <div class="divider my-0 h-0" />
