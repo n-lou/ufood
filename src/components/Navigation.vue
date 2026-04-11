@@ -44,7 +44,7 @@ const connectGravatar = () => {
 </script>
 
 <template>
-  <nav class="bg-base-200 text-primary">
+  <nav class="bg-base-200 text-primary" data-testid="navigation">
     <div class="navbar bg-base-200 shadow-sm gap-6 inset-0">
       <div class="logo w-15 h-15 m-1 cursor-pointer" @click="router.push('/')">
         <img src="../assets/ufood.svg" alt="logo" />
@@ -63,6 +63,7 @@ const connectGravatar = () => {
             tabindex="0"
             role="button"
             class="btn btn-ghost btn-circle avatar border-2 border-transparent focus:border-primary transition-all"
+            data-testid="user-menu"
           >
             <div class="w-10 rounded-full">
               <img alt="User Menu" :src="userImg" @error="userStore.avatarUrl = null" />
@@ -71,6 +72,7 @@ const connectGravatar = () => {
           <ul
             tabindex="-1"
             class="menu menu-sm dropdown-content bg-base-200 rounded-box z-1 mt-3 w-52 p-2 border"
+            data-testid="user-menu-dropdown"
           >
             <li class="px-4 py-3 pointer-events-none">
               <div class="flex flex-col p-0">

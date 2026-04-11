@@ -168,6 +168,7 @@ const complete = () => {
 <template>
   <div
     class="relative"
+    data-testid="search-bar"
     @keydown.up.prevent="navigateUp"
     @keydown.down.prevent="navigateDown"
     @keydown.enter.prevent="handleSelectItem()"
@@ -187,6 +188,7 @@ const complete = () => {
       @focus="searchFocused = true"
       @blur="searchFocused = false"
       v-bind="$attrs"
+      data-testid="search-input"
     />
     <ul
       v-if="searchQuery.length > 0 && searchFocused"

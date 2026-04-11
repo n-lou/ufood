@@ -53,6 +53,7 @@ function close() {
   >
     <div
       v-if="visible"
+      data-testid="toast"
       role="alert"
       class="fixed inset-x-0 top-4 z-50 flex justify-end px-4 sm:px-6"
     >

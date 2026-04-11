@@ -44,7 +44,7 @@ defineExpose({
 </script>
 
 <template>
-  <div class="w-full flex-col flex gap-4">
+  <div class="w-full flex-col flex gap-4" data-testid="pagination">
     <slot />
     <button
       v-if="moreToLoad"
