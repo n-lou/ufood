@@ -1,7 +1,20 @@
 <script setup>
-import { ref, watch } from 'vue'
+import { ref, watch, computed } from 'vue'
 
 const date = ref('')
+
+const todayStr = computed(() => {
+  const d = new Date()
+  const y = d.getFullYear()
+  const m = String(d.getMonth() + 1).padStart(2, '0')
+  const day = String(d.getDate()).padStart(2, '0')
+  return `${y}-${m}-${day}`
+})
+
+const isDateNotInFuture = computed(() => {
+  if (!date.value) return false
+  return date.value <= todayStr.value
+})
 const rating = ref(0)
 const comment = ref('')
 
@@ -43,6 +56,7 @@ watch(
 )
 
 const addVisit = () => {
+  if (!isDateNotInFuture.value) return
   emit('addVisit', {
     date: date.value,
     rating: rating.value,
@@ -69,6 +83,7 @@ const closeAddVisitModal = () => {
             id="date"
             v-model="date"
             class="input input-bordered w-full"
+            :max="todayStr"
             :disabled="!!addVisitVisit"
           />
         </div>
@@ -110,7 +125,7 @@ const closeAddVisitModal = () => {
         <button
           type="submit"
           class="btn btn-primary mt-4 disabled:opacity-50 disabled:cursor-not-allowed"
-          :disabled="!date || rating === 0"
+          :disabled="!date || rating === 0 || !isDateNotInFuture"
           :hidden="addVisitVisit"
         >
           Add

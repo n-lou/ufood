@@ -120,7 +120,7 @@ describe('SearchBar', () => {
     await flushPromises()
 
     const input = wrapper.find('[data-testid="search-input"]')
-    await input.setValue('pau')
+    await input.setValue('pa')
     await input.trigger('focus')
 
     expect(wrapper.text()).toContain('Paul User')
