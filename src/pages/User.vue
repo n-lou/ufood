@@ -253,7 +253,7 @@ const handleFollowTopLevel = async () => {
               <div class="bg-base-200 p-4 rounded-b-lg shadow-md space-y-4 w-full">
                 <div class="font-semibold text-sm">Lastest visits :</div>
                 <div
-                  v-for="(visit, visitIndex) in restaurant.visits.reverse().slice(0, 5)"
+                  v-for="(visit, visitIndex) in restaurant.visits.slice().reverse().slice(0, 5)"
                   :key="visit.id ?? `visit-${visitIndex}`"
                   class="border-b border-base-300 last:border-0 cursor-pointer hover:bg-base-300"
                   @click="handleOpenAddVisitModal(restaurant.id, restaurant.name, visit)"
