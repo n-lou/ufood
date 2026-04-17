@@ -31,7 +31,7 @@ npm install
 npm run dev
 ```
 
-## Delivery 2
+## Delivery 3
 
 To launch the application, run the following commands:
 
@@ -113,4 +113,6 @@ To go to the current user's profile page, click on the profile image in the navi
 - **daisyui**: 5.5.14
 - **tailwindcss**: 4.1.18
 
-## Notes
+### Unit Tests
+
+Run `npm run test:unit` to launch all the unit tests.
