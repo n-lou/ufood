@@ -69,6 +69,14 @@ You can navigate through the suggestions using the **arrow keys** and select a r
 
 Users are identified by the <img src="./docs/images/user_icon.png" alt="user icon" width="50"> icon and restaurants by the <img src="./docs/images/restaurant_icon.png" alt="restaurant icon" width="50" > icon in the suggestions.
 
+#### Using the autocomplete feature
+
+To use the autocomplete feature, start typing in the search bar and the first suggestion will be autocompleted in the search bar. Tap on `Tab` on your keyboard to accept the autocompletion. Press `enter` to navigate to the restaurant or user.
+
+<p>
+<img src="./docs/images/autocomplete.png" alt="Autocomplete Preview" width="200">
+</p>
+
 #### Filtering by price or meal type
 
 You can filter restaurants by price or meal type using the filters located at the top of the `home` page.
@@ -76,6 +84,10 @@ You can filter restaurants by price or meal type using the filters located at th
 <p>
 <img src="./docs/images/searchFilter.png" alt="Filters Preview" width="500">
 </p>
+
+#### Map View
+
+Click on the `List / Map` toggle to view the map of the filtered restaurants.
 
 #### Adding a visit to a restaurant
 
@@ -103,6 +115,35 @@ To go to the current user's profile page, click on the profile image in the navi
 <img src="./docs/images/userMenu.png" alt="User Menu Preview" width="200">
 </p>
 
+#### Use Gravatar profile picture
+
+To fetch the profile picture from a Gravatar profile, click on tha profile image in the navigation bar and select `Connect Gravatar Profile`
+
+<p>
+<img src="./docs/images/gravatar.png" alt="Connect to Gravatar" width="200">
+</p>
+
+Enter an email address corresponding to a valid Gravatar profile.
+
+#### Accessing follower and following lists
+
+To access the list of followers or following of a user, go to user profile page and click on the `Follower List` button.
+From there, you can see the list of followers and following, and click on any user to go to their profile page.
+You must switch between the two tabs to see the list of followers or following.
+
+<p>
+<img src="./docs/images/FollowerMenu.png" alt="Follower Preview" width="200">
+</p>
+
+You can follow or unfollow a user by clicking on the `Follow` or `Unfollow` next to the user's name.
+
+To follow a new user, go to the search bar and search for the user you want to follow.
+On their user profile page, you can click on the `Follow` button to follow the user.
+
+<p>
+<img src="./docs/images/autocomplete.png" alt="Autocomplete Preview" width="200">
+</p>
+
 ### Frameworks and Libraries Used
 
 - **axios**: 1.13.4
@@ -112,7 +153,18 @@ To go to the current user's profile page, click on the profile image in the navi
 - **lucide-vue-next**: 0.563.0
 - **daisyui**: 5.5.14
 - **tailwindcss**: 4.1.18
+- **md5**: 2.3.0
 
 ### Unit Tests
 
-Run `npm run test:unit` to launch all the unit tests.
+To launch all the unit tests, run:
+
+```bash
+npm run test:unit
+```
+
+## Note
+
+### Pagination
+
+An additional feature we have implemented is pagination. Pagination is available on the Home page and in the user lists. The button to view more items is located at the end of the container holding the paginated items (at the bottom of the restaurants section on the Home page and after the user lists). When the button to view more items is clicked, we fetch data from the API until a certain number of items matching the filters have been added, to avoid a situation where clicking "View More" does not display any new items that match the filter.
